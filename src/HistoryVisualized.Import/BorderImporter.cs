@@ -38,7 +38,7 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string modernBorders, string riverList, string riverLines, string output, string ohmOutput)
+    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -58,10 +58,15 @@ public static class BorderImporter
             var g = geometries[i] = GeoJson.ToGeometry(features[i].GetProperty("geometry"));
             shapes[i] = (g.EnvelopeInternal, GeoJson.LabelPoint(g));
         });
+        var modernLines = BorderSnapper.ReadLines(modernBorders);
         var rivers = RiverBorders.ReadList(File.ReadLines(riverList));
         var (onRivers, riverPoints, riversOf) = RiverBorders.Fit(geometries, raw.Select(r => (r.From, r.To)).ToList(), rivers, RiverBorders.Trace(rivers, BorderSnapper.ReadLines(riverLines)));
-        var snapped = new BorderSnapper(BorderSnapper.ReadLines(modernBorders)).Snap(onRivers, riverPoints);
-        var fitted = CoastFitter.Extend(raw.Select((r, i) => new CoastFitter.Shape(snapped[i], r.From, r.To, shapes[i].Label)).ToArray(), [.. ReadOcean(ocean), .. ReadLakes(lakes)]);
+        var snapped = new BorderSnapper(modernLines).Snap(onRivers, riverPoints);
+        var land = raw.Select((r, i) => new CoastFitter.Shape(snapped[i], r.From, r.To, shapes[i].Label)).ToArray();
+        var fitted = CoastFitter.Extend(land, [.. ReadOcean(ocean), .. ReadLakes(lakes)]);
+        var dated = DatedLake.Read(oldLakes);
+        fitted = DatedLake.ExtendToOldShores(land.Select((s, i) => s with { Geometry = fitted[i] }).ToArray(), dated);
+        fitted = DatedLake.FillDriedBeds(land.Select((s, i) => s with { Geometry = fitted[i] }).ToArray(), dated, modernLines);
 
         int firstYear = raw.Min(r => r.From), lastYear = raw.Max(r => r.To);
         var ohm = OhmImporter.ReadBorders(ohmInput, commons, firstYear, lastYear);

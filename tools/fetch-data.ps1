@@ -18,7 +18,7 @@ Get-DataFile 'https://github.com/Seshat-Global-History-Databank/cliopatria/raw/v
 if (-not (Test-Path (Join-Path $cliopatria 'cliopatria.geojson'))) { Expand-Archive $zip $cliopatria }
 
 $base = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
-foreach ($name in 'ne_50m_ocean', 'ne_10m_ocean', 'ne_50m_lakes', 'ne_10m_lakes',
+foreach ($name in 'ne_50m_ocean', 'ne_10m_ocean', 'ne_50m_lakes', 'ne_10m_lakes', 'ne_10m_lakes_historic',
     'ne_50m_rivers_lake_centerlines', 'ne_10m_rivers_lake_centerlines',
     'ne_50m_admin_0_boundary_lines_land', 'ne_10m_admin_0_boundary_lines_land', 'ne_10m_populated_places_simple') {
     Get-DataFile "$base/$name.geojson" (Join-Path $ne "$name.geojson")

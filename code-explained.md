@@ -104,6 +104,9 @@ little way out to sea. That looks wrong on its own, but the map draws the sea on
 
 The world is handled in squares of 5 degrees, because shapes on a globe can only be measured simply within a small area.
 
+`DatedLakes.cs` does the same once more for the old shore of the Aral Sea, only for records that start before 1987.
+Later records get the dried seabed, split along Natural Earth's modern border: each part goes to the state that holds most of the shore around it.
+
 #### States in both sources: `TwinFitter`
 
 The detailed OHM border is drawn on top of the rough one, so the rough one can stick out as a strip. Strips up to 25 km wide go to the
@@ -151,6 +154,7 @@ joins it into *places*. A place is one spot on the map, with its dated names, it
 
 - `OceanCutter.cs` cuts the sea into pieces of at most about 1,500 points. As one huge shape with thousands of islands, it was drawn wrongly, with strips
   of sea across India.
+- `DatedLakes.cs` gives the old Aral Sea its last year, and the lakes left of it their first year. The page shows a lake only in its years.
 - `ReliefTiler.cs` cuts one large relief picture into 512-pixel tiles for zoom levels 0 to 5. The tiles use the usual web map grid, but the page
   bends them around a globe.
 
@@ -173,13 +177,14 @@ The map is a stack of layers. The order matters, because later layers cover earl
 1. Relief picture
 2. Cliopatria's umbrellas and states
 3. OHM's states, then their territories
-4. The relief picture again, partly see-through
-5. Sea, lakes and rivers
-6. Modern borders and cities, if turned on
-7. City and state names
+4. The sea
+5. The relief picture again, partly see-through
+6. Lakes and rivers
+7. Modern borders and cities, if turned on
+8. City and state names
 
-State colors are solid, so detailed borders fully hide the rough ones below. The second relief picture brings the mountains back on top. The
-"Color strength" slider changes how see-through that picture is.
+State colors are solid, so detailed borders fully hide the rough ones below. The second relief picture brings the mountains and the sea floor back on top.
+The "Color strength" slider changes how see-through that picture is. It shows no lakes, so lakes lie above it, tinted to match the sea.
 
 The projection is `vertical-perspective`, a true globe at every zoom level. MapLibre's setting named `globe` would change to flat Mercator
 when zoomed in.
@@ -189,7 +194,7 @@ when zoomed in.
 Everything goes through this one function: the slider, the buttons, playback and the start of the page. It:
 
 1. Finds the records whose years include the shown year.
-2. Updates the cities.
+2. Updates the cities, and the lakes that changed over time.
 3. Stops if the borders are the same as those already on the map.
 4. Loads the chunks it does not have yet.
 5. Stops if a newer year was asked for in the meantime. Without this, a slow download could overwrite a later year.
@@ -230,6 +235,7 @@ importer, also look at the map.
 | The population of a city outside Europe | `data/populations/cited.csv` (each line needs a citation) |
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
+| A lake that changed | `LastYears` in `DatedLakes.cs` (the old outline must be in Natural Earth's historic lakes) |
 | How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |
 | The colors of states | `Palette.Build` |
 | The region with detailed borders | The OpenHistoricalMap query in `tools/fetch-data.ps1` |
@@ -243,4 +249,5 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 - Borders on rivers that are no longer borders are as rough as Cliopatria, unless OHM covers them or the river is in `river-borders.csv`.
 - At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
 - Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
+- The Aral Sea changes in one step in 1987, although it really shrank from the 1960s on.
 - After 2024 the borders are assumed, not known.

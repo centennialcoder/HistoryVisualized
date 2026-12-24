@@ -24,6 +24,9 @@ public static class BaseImporter
         var source = Sources.NaturalEarth;
         Sources.Require(source);
         Directory.CreateDirectory(output);
+        var dated = DatedLake.Read(Path.Combine(input, "ne_10m_lakes_historic.geojson"));
+        // The page changes its lakes only in these years.
+        File.WriteAllText(Path.Combine(output, "lake-years.json"), JsonSerializer.Serialize(dated.Select(d => Timeline.Next(d.To)).Distinct().Order()));
         Parallel.ForEach(Layers, layer =>
         {
             using var doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(input, layer.File + ".geojson")));
@@ -32,6 +35,7 @@ public static class BaseImporter
             w.WriteStartObject();
             w.WriteString("type", "FeatureCollection");
             w.WriteStartArray("features");
+            bool lakes = layer.Output.StartsWith("lakes");
             foreach (var f in doc.RootElement.GetProperty("features").EnumerateArray())
             {
                 if (GeoJson.IsEmpty(f.GetProperty("geometry"))) continue;
@@ -44,18 +48,37 @@ public static class BaseImporter
                         w.WritePropertyName(p.Name.ToLowerInvariant());
                         p.Value.WriteTo(w);
                     }
-                w.WriteString("source", source.Id);
-                w.WriteString("sourceVersion", source.Version);
-                w.WriteString("license", source.License);
-                w.WriteEndObject();
+                if (lakes && DatedLake.FirstYear(GeoJson.ToGeometry(f.GetProperty("geometry")), dated) is { } from) w.WriteNumber("from", from);
+                WriteSource(w);
                 w.WritePropertyName("geometry");
                 if (layer.Output.StartsWith("ocean")) GeoJson.Write(w, new MultiPolygon([.. OceanCutter.Cut(GeoJson.ToGeometry(f.GetProperty("geometry")))]), GeoJson.Decimals);
                 else GeoJson.WriteRounded(w, f.GetProperty("geometry"));
                 w.WriteEndObject();
             }
+            if (lakes)
+                foreach (var lake in dated)
+                {
+                    w.WriteStartObject();
+                    w.WriteString("type", "Feature");
+                    w.WriteStartObject("properties");
+                    w.WriteString("name", lake.Name);
+                    w.WriteNumber("to", lake.To);
+                    WriteSource(w);
+                    w.WritePropertyName("geometry");
+                    GeoJson.Write(w, Shapes.Areas(lake.Shape), GeoJson.Decimals);
+                    w.WriteEndObject();
+                }
             w.WriteEndArray();
             w.WriteEndObject();
         });
         Console.WriteLine($"base: {Layers.Length} layers");
+
+        void WriteSource(Utf8JsonWriter w)
+        {
+            w.WriteString("source", source.Id);
+            w.WriteString("sourceVersion", source.Version);
+            w.WriteString("license", source.License);
+            w.WriteEndObject();
+        }
     }
 }

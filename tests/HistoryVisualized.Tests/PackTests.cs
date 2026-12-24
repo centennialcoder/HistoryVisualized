@@ -21,7 +21,7 @@ public sealed class PackTests : IDisposable
 
     private void PutAll()
     {
-        foreach (string name in new[] { "borders/index.json", "cities/places.json", "cities/others.json", "base/ocean-10m.json", "relief/0/0/0.webp" })
+        foreach (string name in new[] { "borders/index.json", "cities/places.json", "cities/others.json", "base/ocean-10m.json", "base/lake-years.json", "relief/0/0/0.webp" })
             Put(name, "{}");
         Put("sources.json", JsonSerializer.Serialize(Sources.All, BorderImporter.Json));
         Put("ohm/index.json", """{"credits":["Mapper A"]}""");

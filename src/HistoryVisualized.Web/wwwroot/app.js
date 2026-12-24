@@ -10,8 +10,8 @@ const getJson = async url => {
 };
 const collection = features => ({ type: 'FeatureCollection', features });
 
-const [index, detail, sources, cityCredits, cityData] = await Promise.all(
-  ['data/borders/index.json', 'data/ohm/index.json', 'data/sources.json', 'data/ohm/city-credits.json', 'data/cities/places.json'].map(getJson));
+const [index, detail, sources, cityCredits, cityData, lakeYears] = await Promise.all(
+  ['data/borders/index.json', 'data/ohm/index.json', 'data/sources.json', 'data/ohm/city-credits.json', 'data/cities/places.json', 'data/base/lake-years.json'].map(getJson));
 const sourceById = new Map(sources.map(s => [s.id, s]));
 const changeYears = [...new Set([...index.changeYears, ...detail.changeYears])].sort((a, b) => a - b);
 
@@ -81,9 +81,10 @@ const map = new maplibregl.Map({
       { id: 'territory-fill', type: 'fill', source: 'detail', filter: ['==', ['get', 'kind'], 'territory'], layout: { 'fill-sort-key': ['-', 0, ['get', 'area']] }, paint: { 'fill-color': ['get', 'color'], 'fill-antialias': false } },
       { id: 'territory-line', type: 'line', source: 'detail', filter: ['==', ['get', 'kind'], 'territory'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#000000', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.3, 5, 0.9, 8, 1.8] } },
       { id: 'detail-umbrella-line', type: 'line', source: 'detail', filter: ['==', ['get', 'kind'], 'umbrella'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#6b0014', 'line-dasharray': [3, 2], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 4, 2, 8, 3.2] } },
-      { id: 'relief-over', type: 'raster', source: 'relief', paint: { 'raster-opacity': 0.4 } },
       // The border shapes have rough coasts, so the sea is drawn over them to give a true coastline.
       ...byDetail('ocean', 'ocean', { type: 'fill', paint: { 'fill-color': '#9db8cc' } }),
+      // Laid over land and sea alike, so the slider shows the mountains and the sea floor. The picture has no lakes, so they go on top.
+      { id: 'relief-over', type: 'raster', source: 'relief', paint: { 'raster-opacity': 0.4 } },
       ...byDetail('lakes', 'lakes', { type: 'fill', paint: { 'fill-color': '#9db8cc' } }),
       ...byDetail('rivers', 'rivers', { type: 'line', filter: ['<=', ['get', 'scalerank'], ['step', ['zoom'], 3, 3, 5, 5, 7, 6, 9, 8, 12]], paint: { 'line-color': '#4f86ad', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.4, 5, 1, 8, 2] } }),
       ...byDetail('modern-borders', 'modern-borders', { type: 'line', layout: { visibility: 'none' }, paint: { 'line-color': '#ffffff', 'line-dasharray': [2, 1.5], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.7, 8, 2] } }),
@@ -140,6 +141,18 @@ function showCities() {
     type: 'Feature', geometry: { type: 'Point', coordinates: c.at },
     properties: { id: c.id, name: c.name, minZoom: c.minZoom, size: c.size, capital: c.capital, top: c.top, order: c.order },
   }))));
+}
+
+// ---- Lakes for a year ----
+
+let shownLakes = null;
+/** Some lakes, such as the Aral Sea, changed. The filter is set only when that happens, because it makes the map redraw them. */
+function showLakes() {
+  const period = lakeYears.filter(y => y <= year).length;
+  if (period === shownLakes) return;
+  shownLakes = period;
+  for (const id of ['lakes-50m', 'lakes-10m'])
+    map.setFilter(id, ['all', ['<=', ['coalesce', ['get', 'from'], year], year], ['>=', ['coalesce', ['get', 'to'], year], year]]);
 }
 
 // ---- Borders for a year ----
@@ -207,6 +220,7 @@ async function showYear(newYear) {
   if (popup?.year !== year && popup?.hasCity) popup.remove(); // it gave the population of another year
   let active = activeIn(year);
   showCities();
+  showLakes();
   const key = active.map(b => b.key).join();
   if (key === shown) return true;
   const ids = [...new Set(active.map(chunkOf))];
@@ -301,7 +315,7 @@ for (const y of [-3400, -2000, -1000, -500, 1, 500, 1000, 1500, 1700, 1800, 1900
 
 const pair = id => [`${id}-50m`, `${id}-10m`];
 const groups = {
-  polities: ['polity-fill', 'polity-line', 'detail-fill', 'detail-line', 'territory-fill', 'territory-line', 'relief-over'],
+  polities: ['polity-fill', 'polity-line', 'detail-fill', 'detail-line', 'territory-fill', 'territory-line'],
   detail: [], // handled when the year is drawn, because labels and rough borders depend on it
   names: ['names'], cities: ['cities', 'major-cities', 'top-cities'], umbrellas: ['umbrella-fill', 'umbrella-line', 'detail-umbrella-line'],
   rivers: pair('rivers'), modernBorders: pair('modern-borders'), modernCities: ['modern-cities'],
@@ -310,7 +324,12 @@ const setGroup = (name, on) => {
   for (const id of groups[name]) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
   if (name === 'detail' && year !== null) showYear(year);
 };
-const setOpacity = value => map.setPaintProperty('relief-over', 'raster-opacity', 1 - value);
+const setOpacity = value => {
+  map.setPaintProperty('relief-over', 'raster-opacity', 1 - value);
+  // The same mix as the sea gets: its own color with the relief picture's shallow water over it.
+  const color = [[157, 115], [184, 172], [204, 212]].map(([sea, relief]) => Math.round(sea * value + relief * (1 - value)));
+  for (const id of pair('lakes')) map.setPaintProperty(id, 'fill-color', `rgb(${color})`);
+};
 for (const box of document.querySelectorAll('[data-group]')) box.onchange = () => setGroup(box.dataset.group, box.checked);
 $('opacity').oninput = e => setOpacity(e.target.value / 100);
 

@@ -61,6 +61,12 @@ Natural Earth's shoreline, including natural lakes over 1,000 km² (`CoastFitter
 - Neighbors keep their own land.
 - The areas shown in km² are still Cliopatria's.
 
+## Lakes that changed
+
+Until 1986 the map shows the Aral Sea at its full size of the 1960s, and from 1987, when it split in two, what is left of it today
+(`DatedLakes.cs`). Both outlines come from Natural Earth. The real sea shrank step by step, but there are no free outlines for the years between.
+Borders before 1987 reach the old shore. After that, the dried seabed is divided along the exact modern border.
+
 ## Borders that still exist today
 
 Many old borders ran where a border runs today, often along a river. Where one of Cliopatria's borders stays within 12 km of

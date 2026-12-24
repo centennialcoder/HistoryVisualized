@@ -11,7 +11,7 @@ public static class DataPacker
     private static readonly string[] Needed =
     [
         "sources.json", "borders/index.json", "ohm/index.json", "ohm/city-credits.json", "cities/places.json",
-        "cities/others.json", "base/ocean-10m.json", "relief/0/0/0.webp",
+        "cities/others.json", "base/ocean-10m.json", "base/lake-years.json", "relief/0/0/0.webp",
     ];
 
     public static void Run(string data, string zip)
