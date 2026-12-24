@@ -1,0 +1,56 @@
+city,country,longitude,latitude,reason
+Aalborg,Denmark,9.92,57.05,wrong latitude
+Altona,Germany,9.94,53.55,wrong latitude
+Annaberg,Germany,13.00,50.58,lost decimal comma
+Atessa,Italy,14.45,42.07,wrong latitude
+Belgorod,Ukraine,30.22,50.38,lost decimal comma
+Bochnia,Poland,20.43,49.97,wrong latitude
+Bolgary,Russia,49.04,54.97,lost decimal comma
+Carrara,Italy,10.10,44.08,wrong longitude
+Carrickfergus,Ireland,-5.82,54.72,lost decimal comma
+Castellammare del Golfo,Italy,12.88,38.02,lost decimal comma
+Cervinara,Italy,14.61,41.02,wrong latitude
+Cheb,Czech rep.,12.37,50.08,wrong longitude
+Coutances,France,-1.44,49.05,wrong latitude
+Coventry,UK,-1.51,52.41,lost decimal comma
+Frankenthal,Germany,,,left out: its row is a copy of Frankfurt am Main
+Gibraltar,UK,-5.35,36.14,lost decimal comma
+Iglesias,Italy,8.53,39.31,wrong latitude
+Itri,Italy,13.53,41.29,lost decimal comma
+Kielce,Poland,20.62,50.87,wrong latitude
+Krefeld,Germany,6.57,51.33,lost decimal comma
+Kungur,Russia,56.93,57.43,wrong latitude
+Larisa,Greece,22.42,39.64,wrong latitude
+Lokeren,Belgium,3.99,51.10,lost decimal comma
+Maladsetschna,Belarus,26.85,54.32,wrong longitude
+Micurinsk,Russia,40.49,52.89,wrong place
+Minsk,Belarus,27.56,53.90,wrong longitude
+Montelimar,France,4.75,44.56,lost decimal comma
+Murom,Russia,42.07,55.57,wrong latitude
+Neftekamsk,Russia,54.25,56.08,wrong latitude
+Nis,Serbia,21.90,43.32,lost decimal comma
+Niznij-Lomov,Russia,43.68,53.53,lost decimal comma
+North Shields,UK,-1.44,55.01,lost decimal comma
+Nuneaton,UK,-1.47,52.52,lost decimal comma
+Orekhovo-Zuyevo,Russia,38.98,55.80,wrong longitude
+Oristano,Italy,8.59,39.90,wrong latitude
+Palmanova,Italy,13.31,45.91,wrong latitude
+Perpignan,France,2.90,42.70,wrong latitude
+Pest,Hungary,19.06,47.50,lost decimal comma
+Piatra Neamt,Romenia,26.37,46.93,wrong latitude
+Poltava,Ukraine,34.55,49.59,wrong latitude
+Poole,UK,-1.98,50.72,wrong longitude
+Riga,Latvia,24.11,56.95,wrong longitude
+Sheffield,UK,-1.47,53.38,lost decimal comma
+Sighisoara,Romenia,24.80,46.22,lost decimal comma
+Southend on Sea,UK,0.71,51.54,lost decimal comma
+Starokonstantinov,Ukraine,27.21,49.76,wrong longitude
+Sterlitamak,Russia,55.95,53.63,wrong latitude
+Sverdlovsk,Russia,60.60,56.84,lost decimal comma
+Szombathely,Hungary,16.62,47.24,lost decimal comma
+Thionville,France,6.17,49.36,lost decimal comma
+Tirgu Mures,Romenia,24.56,46.55,lost decimal comma
+Valognes,France,-1.47,49.51,lost decimal comma
+Vila Nova de Gaia,Portugal,-8.62,41.13,lost decimal comma
+Volos,Greece,22.95,39.37,wrong latitude and longitude
+Windsor,UK,-0.61,51.48,lost decimal comma

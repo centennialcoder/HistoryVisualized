@@ -24,7 +24,7 @@ public static class OhmImporter
 
     public sealed record Shape(
         string Name, string LocalName, int From, int To, string Kind, string Wikidata, long Relation,
-        MultiPolygon Geometry, string License, string[] Upstream, string[] Credits);
+        MultiPolygon Geometry, string License, string[] Upstream, string[] Credits, string[] Centers);
 
     public sealed record Refusal(string Record, string Name, string Start, string End, string Reason);
 
@@ -119,7 +119,9 @@ public static class OhmImporter
         var upstream = used.SelectMany(w => w.Sources).Concat(tags.TryGetValue("source", out var s) ? [s.Trim()] : [])
             .Distinct().Order().ToArray();
         return (new Shape(name, local, from, to, category, wikidata, id, shape, license, upstream,
-            used.Where(w => w.License == "CC-BY-4.0").Select(w => w.Credit).Concat(ownCredit).Distinct().ToArray()), null);
+            used.Where(w => w.License == "CC-BY-4.0").Select(w => w.Credit).Concat(ownCredit).Distinct().ToArray(),
+            e.GetProperty("members").EnumerateArray().Where(m => m.GetProperty("role").GetString() == "admin_centre" && m.GetProperty("type").GetString() == "node")
+                .Select(m => $"node/{m.GetProperty("ref").GetInt64()}").ToArray()), null);
 
         List<Coordinate[]>? Join(HashSet<long> ids)
         {
@@ -186,65 +188,42 @@ public static class OhmImporter
         foreach (var g in refused.GroupBy(r => r.Reason).OrderByDescending(g => g.Count())) Console.WriteLine($"  {g.Count()} refused: {g.Key}");
     }
 
-    public static void RunCities(string input, CommonsLicenses commons, string output, int firstYear, int lastYear)
+    /// <summary>Reads the cities that pass the license check, and writes the credits they need and the list of refusals.</summary>
+    public static List<City> ReadCities(
+        string input, CommonsLicenses commons, IReadOnlyDictionary<string, string> labels, string output, int firstYear, int lastYear)
     {
-        var source = Sources.OpenHistoricalMap;
-        Sources.Require(source);
         using var doc = JsonDocument.Parse(File.ReadAllBytes(input));
         string version = Version(doc);
         var refused = new List<Refusal>();
-        var credits = new SortedSet<string>(StringComparer.Ordinal);
-        int count = 0;
-        Directory.CreateDirectory(output);
-        using (var file = File.Create(Path.Combine(output, "cities.json")))
-        using (var w = new Utf8JsonWriter(file))
+        var cities = new List<City>();
+        foreach (var e in doc.RootElement.GetProperty("elements").EnumerateArray())
         {
-            w.WriteStartObject();
-            w.WriteString("type", "FeatureCollection");
-            w.WriteStartArray("features");
-            foreach (var e in doc.RootElement.GetProperty("elements").EnumerateArray())
-            {
-                var tags = Tags(e);
-                string record = $"node/{e.GetProperty("id").GetInt64()}";
-                string local = tags.GetValueOrDefault("name", "").Trim(), name = tags.GetValueOrDefault("name:en", local).Trim();
-                string? start = tags.GetValueOrDefault("start_date"), end = tags.GetValueOrDefault("end_date");
-                var (license, refusal) = OhmLicense.Resolve(tags, commons);
-                if (name == "" || !OhmDate.IsValid(start) || end is not null && !OhmDate.IsValid(end)) refusal = "no usable name or date";
-                if (refusal is not null) { refused.Add(new Refusal(record, name, start ?? "", end ?? "", refusal)); continue; }
-                int from = Math.Max(firstYear, OhmDate.FirstYear(start!)), to = OhmDate.LastYear(end, lastYear);
-                if (from > to) continue;
-                count++;
-                w.WriteStartObject();
-                w.WriteString("type", "Feature");
-                w.WriteStartObject("properties");
-                w.WriteString("name", name);
-                if (local != name) w.WriteString("localName", local);
-                w.WriteNumber("rank", tags["place"] == "city" ? 1 : 2);
-                w.WriteNumber("from", from);
-                w.WriteNumber("to", to);
-                if (tags.TryGetValue("source", out var upstream)) w.WriteString("upstream", upstream);
-                if (license == "CC-BY-4.0")
-                {
-                    string credit = tags.GetValueOrDefault("attribution", upstream ?? "OpenHistoricalMap contributors (source not named)");
-                    credits.Add(credit);
-                    w.WriteString("credit", credit);
-                }
-                w.WriteString("record", record);
-                w.WriteString("source", source.Id);
-                w.WriteString("sourceVersion", version);
-                w.WriteString("license", license);
-                w.WriteEndObject();
-                w.WritePropertyName("geometry");
-                GeoJson.Write(w, new Point(e.GetProperty("lon").GetDouble(), e.GetProperty("lat").GetDouble()), Decimals);
-                w.WriteEndObject();
-            }
-            w.WriteEndArray();
-            w.WriteEndObject();
+            var tags = Tags(e);
+            string record = $"node/{e.GetProperty("id").GetInt64()}";
+            string local = tags.GetValueOrDefault("name", "").Trim(), name = tags.GetValueOrDefault("name:en", local).Trim();
+            string? start = tags.GetValueOrDefault("start_date"), end = tags.GetValueOrDefault("end_date");
+            var (license, refusal) = OhmLicense.Resolve(tags, commons);
+            if (name == "" || !OhmDate.IsValid(start) || end is not null && !OhmDate.IsValid(end)) refusal = "no usable name or date";
+            if (refusal is not null) { refused.Add(new Refusal(record, name, start ?? "", end ?? "", refusal)); continue; }
+            int from = Math.Max(firstYear, OhmDate.FirstYear(start!)), to = OhmDate.LastYear(end, lastYear);
+            if (from > to) continue;
+            string upstream = tags.GetValueOrDefault("source", "");
+            string credit = license != "CC-BY-4.0" ? "" : tags.GetValueOrDefault("attribution",
+                upstream == "" ? "OpenHistoricalMap contributors (source not named)" : upstream);
+            string wikidata = tags.GetValueOrDefault("wikidata", "").Trim();
+            // Without an English name, a name in another script is replaced by the English one from Wikidata.
+            if (CityTables.IsForeignScript(name) && !tags.ContainsKey("name:en") && labels.TryGetValue(wikidata, out var label)) name = label;
+            cities.Add(new City(name, local, tags["place"] == "city" ? 1 : 2, from, to,
+                e.GetProperty("lon").GetDouble(), e.GetProperty("lat").GetDouble(), Wikidata.IsId(wikidata) ? wikidata : "",
+                tags.Where(t => t.Key == "name" || t.Key.StartsWith("name:")).Select(t => CityTables.Fold(t.Value)).Where(n => n.Length > 1).ToHashSet(),
+                upstream, credit, record, version, license!));
         }
-        Save(Path.Combine(output, "city-credits.json"), credits);
+        Directory.CreateDirectory(output);
+        Save(Path.Combine(output, "city-credits.json"), cities.Select(c => c.Credit).Where(c => c != "").Distinct().Order(StringComparer.Ordinal));
         Save(Path.Combine(output, "refused-cities.json"), refused);
-        Console.WriteLine($"openhistoricalmap cities: {count} imported, {refused.Count} refused");
+        Console.WriteLine($"openhistoricalmap cities: {cities.Count} imported, {refused.Count} refused");
         foreach (var g in refused.GroupBy(r => r.Reason).OrderByDescending(g => g.Count())) Console.WriteLine($"  {g.Count()} refused: {g.Key}");
+        return cities;
     }
 
     private static string Version(JsonDocument doc) =>

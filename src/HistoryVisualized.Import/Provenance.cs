@@ -24,7 +24,19 @@ public static class Sources
         "https://www.openhistoricalmap.org/",
         "Detailed borders and historical cities: OpenHistoricalMap contributors, CC0 except where credited");
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, NaturalEarth];
+    public static readonly DataSource Buringh = new(
+        "buringh", "European urban population, 700 - 2000", "1.1", "CC0-1.0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://doi.org/10.17026/DANS-XZY-U62Q",
+        "City populations in Europe, 700 to 2000: Eltjo Buringh, European urban population, DANS, CC0");
+
+    public static readonly DataSource Wikidata = new(
+        "wikidata", "Wikidata", "retrieval date", "CC0-1.0",
+        "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "https://www.wikidata.org/",
+        "Capitals and other city populations: Wikidata, CC0");
+
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Buringh, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident.

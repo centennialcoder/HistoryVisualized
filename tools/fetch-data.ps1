@@ -40,6 +40,11 @@ function Get-OhmQuery($Query, $Path) {
         -UserAgent 'HistoryVisualized-importer' -OutFile "$Path.part" -UseBasicParsing
     Move-Item "$Path.part" $Path
 }
+# Population of 2,262 European cities, 700-2000, by Eltjo Buringh (CC0).
+$buringh = Join-Path $raw 'buringh'
+New-Item -ItemType Directory -Force $buringh | Out-Null
+Get-DataFile 'https://ssh.datastations.nl/api/access/datafile/20415' (Join-Path $buringh 'european-urban-population.tab')
+
 # Every border that touches Switzerland or its neighbors (south, west, north, east).
 Get-OhmQuery '[out:json][timeout:170][maxsize:1000000000];relation["boundary"="administrative"]["admin_level"~"^[234]$"](43.5,2.0,51.5,17.5)->.r;.r out body;way(r.r);out tags geom;' (Join-Path $ohm 'central-europe.json')
 # Dated cities and towns, worldwide.

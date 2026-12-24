@@ -4,6 +4,7 @@ using HistoryVisualized.Import;
 
 // Usage: HistoryVisualized.Import [borders] [cities] [base] [relief]   (no names = everything)
 //        HistoryVisualized.Import commons   (after fetching new OpenHistoricalMap data: looks up the maps it cites)
+//        HistoryVisualized.Import wikidata  (looks up capitals and city populations; needed once, and after new data)
 string root = AppContext.BaseDirectory;
 while (!File.Exists(Path.Combine(root, "HistoryVisualized.slnx")))
     root = Path.GetDirectoryName(root) ?? throw new DirectoryNotFoundException("Run this from inside the repository.");
@@ -11,6 +12,8 @@ string raw = Path.Combine(root, "data", "raw");
 string data = Path.Combine(root, "src", "HistoryVisualized.Web", "wwwroot", "data");
 
 string ohm = Path.Combine(raw, "openhistoricalmap");
+string cliopatria = Path.Combine(raw, "cliopatria", "cliopatria.geojson");
+string wikidataFile = Path.Combine(raw, "wikidata", "facts.json");
 string commonsFile = Path.Combine(root, "data", "commons-licenses.json");
 
 if (args is ["commons"])
@@ -19,11 +22,25 @@ if (args is ["commons"])
     return 0;
 }
 
+if (args is ["wikidata"])
+{
+    using var states = JsonDocument.Parse(File.ReadAllBytes(cliopatria));
+    using var detailed = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(ohm, "central-europe.json")));
+    using var cities = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(ohm, "cities.json")));
+    static IEnumerable<string> Ids(JsonDocument doc) => doc.RootElement.GetProperty("elements").EnumerateArray()
+        .Select(e => e.TryGetProperty("tags", out var t) && t.TryGetProperty("wikidata", out var w) ? w.GetString()! : "");
+    await Wikidata.Fetch(states.RootElement.GetProperty("features").EnumerateArray()
+        .Select(f => f.GetProperty("properties").GetProperty("Wikidata").GetString() ?? "").Concat(Ids(detailed)), Ids(cities), wikidataFile);
+    return 0;
+}
+
 var steps = new Dictionary<string, Action>
 {
-    ["borders"] = () => BorderImporter.Run(Path.Combine(raw, "cliopatria", "cliopatria.geojson"),
+    ["borders"] = () => BorderImporter.Run(cliopatria,
         Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile), Path.Combine(data, "borders"), Path.Combine(data, "ohm")),
-    ["cities"] = () => OhmImporter.RunCities(Path.Combine(ohm, "cities.json"), CommonsLicenses.Load(commonsFile), Path.Combine(data, "ohm"), -3400, 2024),
+    ["cities"] = () => CityImporter.Run(ohm, cliopatria, Path.Combine(raw, "buringh", "european-urban-population.tab"),
+        Path.Combine(root, "data", "buringh-corrections.csv"), wikidataFile,
+        CommonsLicenses.Load(commonsFile), Path.Combine(data, "cities"), Path.Combine(data, "ohm"), -3400, 2024),
     ["base"] = () => BaseImporter.Run(Path.Combine(raw, "natural-earth"), Path.Combine(data, "base")),
     ["relief"] = () => ReliefTiler.Run(Path.Combine(raw, "natural-earth", "NE2_HR_LC_SR_W", "NE2_HR_LC_SR_W.tif"), Path.Combine(data, "relief")),
 };

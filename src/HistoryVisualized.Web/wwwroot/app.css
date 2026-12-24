@@ -35,3 +35,5 @@ a { color: #8fc3ff; }
 .maplibregl-popup-content { max-height: 60vh; overflow-y: auto; overflow-wrap: anywhere; }
 .upstream { font-size: 12px; opacity: .75; }
 #about { max-height: 80vh; overflow-y: auto; overflow-wrap: anywhere; }
+.legend { display: block; margin: 0 0 4px 22px; opacity: 0.75; }
+.maplibregl-popup-content { max-height: 300px; overflow-y: auto; }

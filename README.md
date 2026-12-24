@@ -6,14 +6,15 @@ An interactive globe showing the borders of the world in any year from 3400 BCE 
 
 ```powershell
 ./tools/fetch-data.ps1
+dotnet run -c Release --project src/HistoryVisualized.Import -- wikidata
 dotnet run -c Release --project src/HistoryVisualized.Import
 dotnet run --project src/HistoryVisualized.Web
 ```
 
-Then open http://localhost:5163. The first two commands are needed only once, or after changing the importer.
+Then open http://localhost:5163. The first three commands are needed only once, or after changing the importer.
 The importer can rerun a single part: add `-- borders`, `-- cities`, `-- base` or `-- relief`.
 
-After fetching a newer OpenHistoricalMap snapshot, run the importer with `-- commons` first. It looks up the license of
+After fetching a newer OpenHistoricalMap snapshot, run the importer with `-- commons` first, then `-- wikidata`. The first looks up the license of
 every Wikimedia map the snapshot cites. Maps that have not been looked up are refused.
 
 ## How it fits together
@@ -21,6 +22,15 @@ every Wikimedia map the snapshot cites. Maps that have not been looked up are re
 - `src/HistoryVisualized.Import` (C#) turns the downloaded data into small files under `wwwroot/data`.
 - `src/HistoryVisualized.Web` (C#) serves `wwwroot`. Nothing runs on the server, so that folder can go on any static web host.
 - `wwwroot/app.js` draws the globe with MapLibre GL JS (included, BSD-3-Clause).
+
+## City tables
+
+The importer writes two spreadsheets to `wwwroot/data/cities`: `populations.csv` and `capitals.csv`. Each row has its source
+and license. The map shows capitals of large states first, then cities by population. A population between two figures up
+to 100 years apart is estimated from both. A capital that Wikidata gives without dates counts for the whole life of its
+state, but only while it lies inside (or close to) the state's borders.
+
+`data/buringh-corrections.csv` repairs mistyped coordinates in the European table. The import stops if an impossible one is left.
 
 ## Data and licenses
 
@@ -30,6 +40,8 @@ The code is MIT licensed. The map data keeps its own license:
 |---|---|---|
 | [Cliopatria 0.2.2](https://github.com/Seshat-Global-History-Databank/cliopatria) | CC BY 4.0 (credit required) | Historical borders |
 | [OpenHistoricalMap](https://www.openhistoricalmap.org/copyright) | CC0, some lines CC BY 4.0 | Finer borders in central Europe, historical cities worldwide |
+| [European urban population](https://doi.org/10.17026/DANS-XZY-U62Q), Eltjo Buringh | CC0 | Populations of 2,261 European cities, 700 to 2000 |
+| [Wikidata](https://www.wikidata.org/) | CC0 | Capitals, other populations and English city names |
 | [Natural Earth 5.1.2](https://www.naturalearthdata.com/) | Public domain | Relief, coasts, rivers, modern borders and cities |
 
 Every imported border and city records its source, version and license. The importer refuses sources whose
