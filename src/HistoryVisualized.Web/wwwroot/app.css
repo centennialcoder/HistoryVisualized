@@ -1,0 +1,37 @@
+:root { color-scheme: dark; --panel: rgb(18 24 33 / 88%); --line: rgb(255 255 255 / 16%); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05080d; color: #eef2f6; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+#map { position: absolute; inset: 0; }
+#year { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 38px; font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px #000, 0 0 2px #000; pointer-events: none; white-space: nowrap; }
+#layers { position: absolute; top: 12px; left: 12px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+#layers summary { cursor: pointer; font-weight: 600; }
+#layers label { display: block; margin-top: 6px; }
+#layers .range input { display: block; width: 100%; }
+#layers button { margin-top: 8px; }
+button, select, #gotoYear { background: #263243; color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; }
+button { cursor: pointer; }
+button:hover { background: #34455c; }
+button[aria-pressed="true"] { background: #2f6fb5; }
+#controls { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 16px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.buttons form { margin: 0; }
+.timeline { margin-top: 6px; }
+#slider { width: 100%; margin: 0; }
+#ticks { position: relative; height: 18px; margin: 0 8px; font-size: 11px; opacity: .8; }
+#ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+#about { background: #18202c; color: inherit; border: 1px solid var(--line); border-radius: 10px; max-width: 560px; }
+#about::backdrop { background: rgb(0 0 0 / 55%); }
+a { color: #8fc3ff; }
+.maplibregl-popup-content { background: #18202c; color: #eef2f6; border-radius: 8px; padding: 12px 28px 12px 14px; }
+.maplibregl-popup-content h3 { margin: 0 0 4px; font-size: 15px; }
+.maplibregl-popup-content p { margin: 2px 0; }
+.maplibregl-popup-content small { opacity: .7; }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: #18202c; }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: #18202c; }
+.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #18202c; }
+.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #18202c; }
+.maplibregl-ctrl-bottom-right { bottom: 118px; }
+@media (max-width: 700px) { #year { top: auto; bottom: 150px; font-size: 28px; } .maplibregl-ctrl-bottom-right { bottom: 160px; } #ticks span:nth-child(even) { display: none; } }
+.maplibregl-popup-content { max-height: 60vh; overflow-y: auto; overflow-wrap: anywhere; }
+.upstream { font-size: 12px; opacity: .75; }
+#about { max-height: 80vh; overflow-y: auto; overflow-wrap: anywhere; }

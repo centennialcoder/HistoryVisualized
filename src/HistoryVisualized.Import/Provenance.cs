@@ -1,0 +1,42 @@
+namespace HistoryVisualized.Import;
+
+/// <summary>Where a piece of map data came from and what its license requires.</summary>
+public sealed record DataSource(
+    string Id, string Title, string Version, string License, string LicenseUrl, string Url, string Attribution);
+
+public static class Sources
+{
+    public static readonly DataSource Cliopatria = new(
+        "cliopatria", "Cliopatria", "0.2.2", "CC-BY-4.0",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria",
+        "Historical borders: Cliopatria, Seshat Global History Databank, CC BY 4.0, modified (coordinates rounded, colors and label points added)");
+
+    public static readonly DataSource NaturalEarth = new(
+        "natural-earth", "Natural Earth", "5.1.2", "Public-Domain",
+        "https://www.naturalearthdata.com/about/terms-of-use/",
+        "https://www.naturalearthdata.com/",
+        "Coastlines, rivers, relief, modern borders and cities: Natural Earth, public domain");
+
+    public static readonly DataSource OpenHistoricalMap = new(
+        "openhistoricalmap", "OpenHistoricalMap", "daily snapshot", "CC0-1.0",
+        "https://www.openhistoricalmap.org/copyright",
+        "https://www.openhistoricalmap.org/",
+        "Detailed borders and historical cities: OpenHistoricalMap contributors, CC0 except where credited");
+
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, NaturalEarth];
+
+    // Licenses that allow selling, donations and monetized video without relicensing this project.
+    // Share-alike, GPL and noncommercial data must not get in by accident.
+    private static readonly HashSet<string> Allowed =
+        new(StringComparer.OrdinalIgnoreCase) { "CC0-1.0", "Public-Domain", "CC-BY-4.0" };
+
+    public static bool IsAllowed(string? license) => license is not null && Allowed.Contains(license.Trim());
+
+    public static void Require(DataSource source)
+    {
+        if (!IsAllowed(source.License))
+            throw new InvalidOperationException(
+                $"Source '{source.Id}' has license '{source.License}', which is not on the allowed list.");
+    }
+}

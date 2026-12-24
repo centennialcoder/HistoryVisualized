@@ -1,0 +1,46 @@
+# Downloads the pinned map data into data/raw (about 610 MB). Files already present are kept.
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+$raw = Join-Path $PSScriptRoot '..\data\raw'
+$ne = Join-Path $raw 'natural-earth'
+$cliopatria = Join-Path $raw 'cliopatria'
+New-Item -ItemType Directory -Force $ne, $cliopatria | Out-Null
+
+function Get-DataFile($Url, $Path) {
+    if (Test-Path $Path) { return }
+    Write-Host "Downloading $(Split-Path $Path -Leaf)"
+    Invoke-WebRequest $Url -OutFile "$Path.part" -UseBasicParsing
+    Move-Item "$Path.part" $Path
+}
+
+$zip = Join-Path $cliopatria 'cliopatria.geojson.zip'
+Get-DataFile 'https://github.com/Seshat-Global-History-Databank/cliopatria/raw/v0.2.2/cliopatria.geojson.zip' $zip
+if (-not (Test-Path (Join-Path $cliopatria 'cliopatria.geojson'))) { Expand-Archive $zip $cliopatria }
+
+$base = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
+foreach ($name in 'ne_50m_ocean', 'ne_10m_ocean', 'ne_50m_lakes', 'ne_10m_lakes',
+    'ne_50m_rivers_lake_centerlines', 'ne_10m_rivers_lake_centerlines',
+    'ne_50m_admin_0_boundary_lines_land', 'ne_10m_admin_0_boundary_lines_land', 'ne_10m_populated_places_simple') {
+    Get-DataFile "$base/$name.geojson" (Join-Path $ne "$name.geojson")
+}
+
+$relief = Join-Path $ne 'NE2_HR_LC_SR_W.zip'
+Get-DataFile 'https://naciscdn.org/naturalearth/10m/raster/NE2_HR_LC_SR_W.zip' $relief
+$reliefDir = Join-Path $ne 'NE2_HR_LC_SR_W'
+if (-not (Test-Path (Join-Path $reliefDir 'NE2_HR_LC_SR_W.tif'))) { Expand-Archive $relief $reliefDir -Force }
+
+# OpenHistoricalMap changes daily and has no fixed releases, so each border and city records the snapshot date.
+# Delete these files to fetch a newer snapshot.
+$ohm = Join-Path $raw 'openhistoricalmap'
+New-Item -ItemType Directory -Force $ohm | Out-Null
+function Get-OhmQuery($Query, $Path) {
+    if (Test-Path $Path) { return }
+    Write-Host "Querying OpenHistoricalMap for $(Split-Path $Path -Leaf)"
+    Invoke-WebRequest 'https://overpass-api.openhistoricalmap.org/api/interpreter' -Method Post -Body @{ data = $Query } `
+        -UserAgent 'HistoryVisualized-importer' -OutFile "$Path.part" -UseBasicParsing
+    Move-Item "$Path.part" $Path
+}
+# Every border that touches Switzerland or its neighbors (south, west, north, east).
+Get-OhmQuery '[out:json][timeout:170][maxsize:1000000000];relation["boundary"="administrative"]["admin_level"~"^[234]$"](43.5,2.0,51.5,17.5)->.r;.r out body;way(r.r);out tags geom;' (Join-Path $ohm 'central-europe.json')
+# Dated cities and towns, worldwide.
+Get-OhmQuery '[out:json][timeout:170];node["place"~"^(city|town)$"]["name"]["start_date"];out;' (Join-Path $ohm 'cities.json')

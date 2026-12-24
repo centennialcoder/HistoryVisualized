@@ -1,0 +1,59 @@
+using System.Text.Json;
+
+namespace HistoryVisualized.Import;
+
+/// <summary>Trims Natural Earth layers to what the viewer needs and stamps each feature with its source and license.</summary>
+public static class BaseImporter
+{
+    private static readonly (string File, string Output, string[] Keep)[] Layers =
+    [
+        ("ne_50m_ocean", "ocean-50m", []),
+        ("ne_10m_ocean", "ocean-10m", []),
+        ("ne_50m_lakes", "lakes-50m", ["name"]),
+        ("ne_10m_lakes", "lakes-10m", ["name", "min_zoom"]),
+        ("ne_50m_rivers_lake_centerlines", "rivers-50m", ["name", "scalerank"]),
+        ("ne_10m_rivers_lake_centerlines", "rivers-10m", ["name", "scalerank", "min_zoom"]),
+        ("ne_50m_admin_0_boundary_lines_land", "modern-borders-50m", []),
+        ("ne_10m_admin_0_boundary_lines_land", "modern-borders-10m", []),
+        ("ne_10m_populated_places_simple", "modern-cities", ["name", "scalerank", "min_zoom", "pop_max", "adm0cap"]),
+    ];
+
+    public static void Run(string input, string output)
+    {
+        var source = Sources.NaturalEarth;
+        Sources.Require(source);
+        Directory.CreateDirectory(output);
+        Parallel.ForEach(Layers, layer =>
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(input, layer.File + ".geojson")));
+            using var file = File.Create(Path.Combine(output, layer.Output + ".json"));
+            using var w = new Utf8JsonWriter(file);
+            w.WriteStartObject();
+            w.WriteString("type", "FeatureCollection");
+            w.WriteStartArray("features");
+            foreach (var f in doc.RootElement.GetProperty("features").EnumerateArray())
+            {
+                if (GeoJson.IsEmpty(f.GetProperty("geometry"))) continue;
+                w.WriteStartObject();
+                w.WriteString("type", "Feature");
+                w.WriteStartObject("properties");
+                foreach (var p in f.GetProperty("properties").EnumerateObject())
+                    if (layer.Keep.Contains(p.Name.ToLowerInvariant()) && p.Value.ValueKind != JsonValueKind.Null)
+                    {
+                        w.WritePropertyName(p.Name.ToLowerInvariant());
+                        p.Value.WriteTo(w);
+                    }
+                w.WriteString("source", source.Id);
+                w.WriteString("sourceVersion", source.Version);
+                w.WriteString("license", source.License);
+                w.WriteEndObject();
+                w.WritePropertyName("geometry");
+                GeoJson.WriteRounded(w, f.GetProperty("geometry"));
+                w.WriteEndObject();
+            }
+            w.WriteEndArray();
+            w.WriteEndObject();
+        });
+        Console.WriteLine($"base: {Layers.Length} layers");
+    }
+}

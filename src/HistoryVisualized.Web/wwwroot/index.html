@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HistoryVisualized</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="lib/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main id="map"></main>
+  <div id="year" aria-live="off"></div>
+
+  <details id="layers" open>
+    <summary>Layers</summary>
+    <label><input type="checkbox" data-group="polities" checked> Historical borders</label>
+    <label><input type="checkbox" data-group="detail" checked> Finer detail (central Europe)</label>
+    <label><input type="checkbox" data-group="names" checked> Historical names</label>
+    <label><input type="checkbox" data-group="cities" checked> Historical cities</label>
+    <label><input type="checkbox" data-group="umbrellas" checked> Empires and leagues (dashed)</label>
+    <label><input type="checkbox" data-group="rivers" checked> Rivers</label>
+    <label><input type="checkbox" data-group="modernBorders"> Modern borders</label>
+    <label><input type="checkbox" data-group="modernCities"> Modern cities</label>
+    <label class="range">Color strength <input type="range" id="opacity" min="0" max="100" value="60"></label>
+    <button type="button" id="credits">Sources and licenses</button>
+  </details>
+
+  <footer id="controls">
+    <div class="buttons">
+      <button type="button" id="prev" title="Previous border change (Left arrow)">|◀</button>
+      <button type="button" id="back" title="Play backward">◀</button>
+      <button type="button" id="play" title="Play forward (Space)">▶</button>
+      <button type="button" id="next" title="Next border change (Right arrow)">▶|</button>
+      <label>Speed
+        <select id="speed">
+          <option value="1">1 year/s</option>
+          <option value="5">5 years/s</option>
+          <option value="10" selected>10 years/s</option>
+          <option value="25">25 years/s</option>
+          <option value="100">100 years/s</option>
+        </select>
+      </label>
+      <form id="goto"><label>Go to <input id="gotoYear" size="8" placeholder="e.g. 44 BC" aria-label="Year"></label></form>
+    </div>
+    <div class="timeline">
+      <input type="range" id="slider" min="0" max="10000" aria-label="Year">
+      <div id="ticks"></div>
+    </div>
+  </footer>
+
+  <dialog id="about">
+    <h2>Sources and licenses</h2>
+    <ul id="sources"></ul>
+    <p>Map drawing: <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a>, BSD-3-Clause.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/HistoryVisualized.Import/HistoryVisualized.Import.csproj" />
+  <Project Path="src/HistoryVisualized.Web/HistoryVisualized.Web.csproj" />
+  <Project Path="tests/HistoryVisualized.Tests/HistoryVisualized.Tests.csproj" />
+</Solution>
