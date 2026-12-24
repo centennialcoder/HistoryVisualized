@@ -106,6 +106,6 @@ license is not on the allowed list in `Provenance.cs`, which keeps GPL, share-al
 OpenHistoricalMap has no single license, so each border line and city is checked by its own tags. Data tagged
 share-alike, or copied from OpenStreetMap without a license tag, is refused. So is anything traced from a
 Wikimedia Commons map that is not public domain, CC0 or CC BY 4.0 (see `data/commons-licenses.json`). One bad line refuses the whole border, and
-the Cliopatria border shows there instead. `data/ohm/refused.json` and `refused-cities.json` list what was refused and why.
+the Cliopatria border shows there instead. Made-up test cities are left out too. `data/ohm/refused.json` and `refused-cities.json` list what was refused and why.
 
 Videos made with this map need the credits from the "Sources and licenses" window in their description.

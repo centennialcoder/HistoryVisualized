@@ -188,6 +188,13 @@ public static class OhmImporter
         foreach (var g in refused.GroupBy(r => r.Reason).OrderByDescending(g => g.Count())) Console.WriteLine($"  {g.Count()} refused: {g.Key}");
     }
 
+    /// <summary>
+    /// OpenHistoricalMap's volunteers try things out with made-up cities, mostly on the empty ice sheet in the middle of Greenland.
+    /// </summary>
+    public static bool IsTestEntry(string record, double lon, double lat, IReadOnlyDictionary<string, string> tags) =>
+        tags.ContainsKey("testbed") || lat is > 69.5 and < 70.5 && lon is > -44 and < -41
+        || record == "node/2137014745"; // "Test City" in Ontario
+
     /// <summary>Reads the cities that pass the license check, and writes the credits they need and the list of refusals.</summary>
     public static List<City> ReadCities(
         string input, CommonsLicenses commons, IReadOnlyDictionary<string, string> labels, string output, int firstYear, int lastYear)
@@ -204,6 +211,7 @@ public static class OhmImporter
             string? start = tags.GetValueOrDefault("start_date"), end = tags.GetValueOrDefault("end_date");
             var (license, refusal) = OhmLicense.Resolve(tags, commons);
             if (name == "" || !OhmDate.IsValid(start) || end is not null && !OhmDate.IsValid(end)) refusal = "no usable name or date";
+            if (IsTestEntry(record, e.GetProperty("lon").GetDouble(), e.GetProperty("lat").GetDouble(), tags)) refusal = "test entry, not a real city";
             if (refusal is not null) { refused.Add(new Refusal(record, name, start ?? "", end ?? "", refusal)); continue; }
             int from = Math.Max(firstYear, OhmDate.FirstYear(start!)), to = OhmDate.LastYear(end, lastYear);
             if (from > to) continue;

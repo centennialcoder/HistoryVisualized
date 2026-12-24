@@ -105,4 +105,12 @@ public class OhmTests
         var degree = Rings.Assemble([[new(0, 0), new(1, 0), new(1, 1), new(0, 1), new(0, 0)]], []);
         Assert.InRange(Rings.SquareKilometers(degree), 12300, 12400);
     }
+
+    [Theory]
+    [InlineData("node/1", 10, 50, "testbed", true)]
+    [InlineData("node/1", -42.71, 69.94, "place", true)] // Townvilleopolis, on the ice sheet
+    [InlineData("node/2137014745", -90.08, 49.64, "place", true)]
+    [InlineData("node/1", -51.1, 69.22, "place", false)] // Ilulissat, a real town in Greenland
+    public void RecognizesTestCities(string record, double lon, double lat, string tag, bool expected) =>
+        Assert.Equal(expected, OhmImporter.IsTestEntry(record, lon, lat, new Dictionary<string, string> { [tag] = "yes" }));
 }
