@@ -4,18 +4,43 @@ An interactive globe showing the borders of the world in any year from 3400 BCE 
 
 ## Run it
 
+You need the [.NET 11 SDK](https://dotnet.microsoft.com/download). The map data is not in the repository, so get it in one of two ways.
+Run the commands in the repository folder.
+
+### With the ready-made data
+
+Download `map-data.zip` (about 95 MB) from this repository's Releases page into the repository folder. Then:
+
+```powershell
+Expand-Archive map-data.zip src/HistoryVisualized.Web/wwwroot
+dotnet run --project src/HistoryVisualized.Web
+```
+
+Open http://localhost:5163.
+
+### Building the data yourself
+
+This downloads about 610 MB from the original sources and needs PowerShell and about 2 GB of disk space. It takes a few minutes on a fast connection.
+
 ```powershell
 ./tools/fetch-data.ps1
+dotnet run -c Release --project src/HistoryVisualized.Import -- commons
 dotnet run -c Release --project src/HistoryVisualized.Import -- wikidata
 dotnet run -c Release --project src/HistoryVisualized.Import
 dotnet run --project src/HistoryVisualized.Web
 ```
 
-Then open http://localhost:5163. The first three commands are needed only once, or after changing the importer.
-The importer can rerun a single part: add `-- borders`, `-- cities`, `-- base` or `-- relief`.
+- If Windows blocks the script, run `powershell -ExecutionPolicy Bypass -File tools/fetch-data.ps1` instead.
+- `commons` looks up the license of every Wikimedia map that OpenHistoricalMap cites. Maps that have not been looked up are refused.
+- `wikidata` looks up capitals and city populations.
+- After changing the importer, only the fourth command is needed. It can rerun a single part: add `-- borders`, `-- cities`, `-- base` or `-- relief`.
+- OpenHistoricalMap and Wikidata change daily, so the result differs a little from the ready-made data. For a newer snapshot,
+  delete `data/raw/openhistoricalmap` and run all the commands again.
 
-After fetching a newer OpenHistoricalMap snapshot, run the importer with `-- commons` first, then `-- wikidata`. The first looks up the license of
-every Wikimedia map the snapshot cites. Maps that have not been looked up are refused.
+### Publishing the ready-made data
+
+`dotnet run -c Release --project src/HistoryVisualized.Import -- pack` writes `dist/map-data.zip`, with the credits in `data/CREDITS.txt`.
+Attach that file to a GitHub release. Run it again after every import that should be published.
 
 ## How it fits together
 

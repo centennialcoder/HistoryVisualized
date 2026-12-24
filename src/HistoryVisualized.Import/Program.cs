@@ -5,6 +5,7 @@ using HistoryVisualized.Import;
 // Usage: HistoryVisualized.Import [borders] [cities] [base] [relief]   (no names = everything)
 //        HistoryVisualized.Import commons   (after fetching new OpenHistoricalMap data: looks up the maps it cites)
 //        HistoryVisualized.Import wikidata  (looks up capitals and city populations; needed once, and after new data)
+//        HistoryVisualized.Import pack      (zips the finished map data for others to download)
 string root = AppContext.BaseDirectory;
 while (!File.Exists(Path.Combine(root, "HistoryVisualized.slnx")))
     root = Path.GetDirectoryName(root) ?? throw new DirectoryNotFoundException("Run this from inside the repository.");
@@ -19,6 +20,12 @@ string commonsFile = Path.Combine(root, "data", "commons-licenses.json");
 if (args is ["commons"])
 {
     await CommonsLicenses.Update([Path.Combine(ohm, "central-europe.json"), Path.Combine(ohm, "cities.json")], commonsFile);
+    return 0;
+}
+
+if (args is ["pack"])
+{
+    DataPacker.Run(data, Path.Combine(root, "dist", "map-data.zip"));
     return 0;
 }
 
