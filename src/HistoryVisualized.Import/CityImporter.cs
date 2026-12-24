@@ -8,21 +8,26 @@ public static class CityImporter
 {
     private const int MinYearsBetweenFigures = 5; // for the map; the spreadsheet keeps every figure
 
-    public static void Run(string ohmFolder, string cliopatria, string buringh, string corrections, string wikidata, CommonsLicenses commons,
+    public static void Run(string ohmFolder, string cliopatria, string buringh, string corrections, string lists, string wikidata, CommonsLicenses commons,
         string output, string ohmOutput, int firstYear, int lastYear)
     {
-        foreach (var source in new[] { Sources.OpenHistoricalMap, Sources.Buringh, Sources.Wikidata }) Sources.Require(source);
+        foreach (var source in new[] { Sources.OpenHistoricalMap, Sources.Buringh, Sources.UsCensus, Sources.CitedCities, Sources.Wikidata }) Sources.Require(source);
         var facts = WikidataFacts.Load(wikidata);
         var cities = OhmImporter.ReadCities(Path.Combine(ohmFolder, "cities.json"), commons, facts.Labels, ohmOutput, firstYear, lastYear);
         var european = CityTables.ReadEuropeanCities(File.ReadLines(buringh), File.ReadLines(corrections));
         var tables = new CityTables(cities);
-        tables.AddEuropeanCities(european);
+        var census = CityTables.ReadList(File.ReadLines(Path.Combine(lists, "us-census.csv")), Sources.UsCensus.Id);
+        tables.AddListedCities(european, Sources.Buringh.Id);
+        tables.AddListedCities(census, Sources.UsCensus.Id);
+        tables.AddListedCities(CityTables.ReadList(File.ReadLines(Path.Combine(lists, "cited.csv")), Sources.CitedCities.Id), Sources.CitedCities.Id);
         tables.AddPopulations(facts.Populations);
         tables.AddCapitals(States(cliopatria, Path.Combine(ohmFolder, "central-europe.json"), commons, facts, firstYear, lastYear), facts);
+        tables.LinkSuccessors();
 
         // The English name, for years in which no dated city record gives the name of the time.
         foreach (var p in tables.Places)
         {
+            if (Sources.IsOwnList(p.Source)) continue; // named by hand
             if (CityTables.IsForeignScript(p.Name))
                 p.Name = p.WikidataIds.Select(id => facts.Labels.GetValueOrDefault(id)).FirstOrDefault(l => l is not null) ?? p.Name;
             var ids = p.Source == Sources.Wikidata.Id ? p.WikidataIds : p.Cities.Where(c => c.To == lastYear).OrderBy(c => c.Rank).Select(c => c.Wikidata);
@@ -30,30 +35,35 @@ public static class CityImporter
             if (label is not null && !CityTables.Fold(label).Contains(CityTables.Fold(p.Name))) p.Name = label; // London, not City of London
         }
 
-        // Buringh covers every larger town in Europe, so a town there that he leaves out was small.
-        bool IsCovered(double lon, double lat) => european.Count(e => Math.Abs(e.Lat - lat) < 1.8
+        // Buringh and the US census cover every larger town in their area, so a town there that they leave out was small.
+        bool IsNear(List<CityTables.ListedCity> list, double lon, double lat) => list.Count(e => Math.Abs(e.Lat - lat) < 1.8
             && CityTables.Distance(e.Lon, e.Lat, lon, lat) < 1.8) >= 3;
-        string Version(string source) => source == Sources.Buringh.Id ? Sources.Buringh.Version : facts.Retrieved;
+        int? CoveredFrom(double lon, double lat) => IsNear(european, lon, lat) ? 700 : IsNear(census, lon, lat) ? 1790 : null;
+        string Version(string source) => source == Sources.Wikidata.Id ? facts.Retrieved
+            : source == Sources.OpenHistoricalMap.Id ? cities[0].SourceVersion : Sources.All.First(s => s.Id == source).Version;
+        string License(string source) => Sources.All.First(s => s.Id == source).License;
 
         Directory.CreateDirectory(output);
         var places = tables.Places.Where(p => p.Figures.Count > 0 || p.Capitals.Count > 0).ToList();
         var others = tables.Unplaced.Concat(tables.Places.Except(places).SelectMany(p => p.Cities)).ToList();
-        object Properties(City c, bool? minor = null) => new
+        object Properties(City c, int? smallFrom = null) => new
         {
-            Minor = minor,
+            SmallFrom = smallFrom,
             c.Name, LocalName = c.LocalName == c.Name ? null : c.LocalName, c.Rank, c.From, c.To, Upstream = c.Upstream == "" ? null : c.Upstream,
             Credit = c.Credit == "" ? null : c.Credit, c.Record, Source = Sources.OpenHistoricalMap.Id, c.SourceVersion, c.License,
         };
-        Save(Path.Combine(output, "places.json"), new { Versions = new Dictionary<string, string> { [Sources.Buringh.Id] = Sources.Buringh.Version, [Sources.Wikidata.Id] = facts.Retrieved, [Sources.OpenHistoricalMap.Id] = cities[0].SourceVersion }, Places = places.AsParallel().AsOrdered().Select((p, i) => new
+        var citations = places.SelectMany(p => p.Figures).Where(f => Sources.IsOwnList(f.Source)).Select(f => (f.Upstream, f.Url)).Distinct().ToList();
+        var citationIndex = citations.Select((c, i) => (c, i)).ToDictionary(x => x.c, x => x.i);
+        Save(Path.Combine(output, "places.json"), new { Versions = Sources.All.ToDictionary(s => s.Id, s => Version(s.Id)), Citations = citations.Select(c => new { Text = c.Item1, Url = c.Item2 }), Places = places.AsParallel().AsOrdered().Select((p, i) => new
         {
             Id = i, p.Name, At = new[] { Math.Round(p.Lon, 3), Math.Round(p.Lat, 3) },
-            Covered = IsCovered(p.Lon, p.Lat) ? true : (bool?)null,
+            Covered = CoveredFrom(p.Lon, p.Lat),
             Cities = p.Cities.OrderBy(c => c.From).Select(c => Properties(CityTables.IsForeignScript(c.Name) ? c with { Name = p.Name } : c)),
-            // [year, people, 1 if estimated by the source, source]
-            Figures = Thin(p.Figures).Select(f => new object[] { f.Year, f.People, f.Estimated ? 1 : 0, f.Source }),
+            // [year, people, 1 if estimated by the source, source, citation]
+            Figures = Thin(p.Figures).Select(f => new object[] { f.Year, f.People, f.Estimated ? 1 : 0, f.Source, citationIndex.GetValueOrDefault((f.Upstream, f.Url), -1) }),
             p.Capitals,
             p.Source, SourceVersion = p.Source == Sources.OpenHistoricalMap.Id ? p.Cities[0].SourceVersion : Version(p.Source),
-            License = p.Source == Sources.OpenHistoricalMap.Id ? p.Cities[0].License : "CC0-1.0", p.Record,
+            License = p.Source == Sources.OpenHistoricalMap.Id ? p.Cities[0].License : License(p.Source), p.Record,
         }).ToList() });
         Save(Path.Combine(output, "others.json"), new
         {
@@ -61,14 +71,14 @@ public static class CityImporter
             Features = others.AsParallel().AsOrdered().Select(c => new
             {
                 Type = "Feature",
-                Properties = Properties(c, c.Rank > 1 || IsCovered(c.Lon, c.Lat)),
+                Properties = Properties(c, c.Rank > 1 ? firstYear : CoveredFrom(c.Lon, c.Lat) ?? lastYear + 1), // small, as far as is known, from this year
                 Geometry = new { Type = "Point", Coordinates = new[] { Math.Round(c.Lon, 3), Math.Round(c.Lat, 3) } },
             }).ToList(),
         });
 
         SaveCsv(Path.Combine(output, "populations.csv"), "city,longitude,latitude,year,population,kind,source,source_version,license,based_on",
             places.SelectMany(p => p.Figures.Select(f => new object[] { p.Name, Math.Round(p.Lon, 3), Math.Round(p.Lat, 3), f.Year, f.People,
-                f.Estimated ? "estimated" : "from source", f.Source, Version(f.Source), "CC0-1.0", f.Upstream })));
+                f.Estimated ? "estimated" : "from source", f.Source, Version(f.Source), License(f.Source), $"{f.Upstream} {f.Url}".Trim() })));
         SaveCsv(Path.Combine(output, "capitals.csv"), "city,longitude,latitude,state,from,to,dates,source,source_version,license,record",
             places.SelectMany(p => p.Capitals.Select(c => new object[] { p.Name, Math.Round(p.Lon, 3), Math.Round(p.Lat, 3), c.State, c.From, c.To,
                 c.Dated ? "from source" : "assumed: whole life of the state", c.Source,

@@ -39,7 +39,7 @@ var steps = new Dictionary<string, Action>
     ["borders"] = () => BorderImporter.Run(cliopatria,
         Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile), Path.Combine(data, "borders"), Path.Combine(data, "ohm")),
     ["cities"] = () => CityImporter.Run(ohm, cliopatria, Path.Combine(raw, "buringh", "european-urban-population.tab"),
-        Path.Combine(root, "data", "buringh-corrections.csv"), wikidataFile,
+        Path.Combine(root, "data", "buringh-corrections.csv"), Path.Combine(root, "data", "populations"), wikidataFile,
         CommonsLicenses.Load(commonsFile), Path.Combine(data, "cities"), Path.Combine(data, "ohm"), -3400, 2024),
     ["base"] = () => BaseImporter.Run(Path.Combine(raw, "natural-earth"), Path.Combine(data, "base")),
     ["relief"] = () => ReliefTiler.Run(Path.Combine(raw, "natural-earth", "NE2_HR_LC_SR_W", "NE2_HR_LC_SR_W.tif"), Path.Combine(data, "relief")),

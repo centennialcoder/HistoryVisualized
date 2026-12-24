@@ -36,7 +36,22 @@ public static class Sources
         "https://www.wikidata.org/",
         "Capitals and other city populations: Wikidata, CC0");
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Buringh, Wikidata, NaturalEarth];
+    public static readonly DataSource UsCensus = new(
+        "us-census", "US Census Bureau, Population of the 100 Largest Cities 1790 to 1990", "Working Paper 27, 1998", "Public-Domain",
+        "https://www.usa.gov/government-copyright",
+        "https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html",
+        "US city populations, 1790 to 1990: US Census Bureau, public domain");
+
+    // Single published figures, looked up by hand. Each one names the work it comes from.
+    public static readonly DataSource CitedCities = new(
+        "cited", "Cited city sizes", "2026-12-24", "CC0-1.0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "data/cities/populations.csv",
+        "Sizes of major cities outside Europe: list made for this map, CC0; each figure names the published work it comes from");
+
+    public static bool IsOwnList(string id) => id == UsCensus.Id || id == CitedCities.Id;
+
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Buringh, UsCensus, CitedCities, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident.

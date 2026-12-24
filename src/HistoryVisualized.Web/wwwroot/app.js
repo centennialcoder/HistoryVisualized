@@ -129,8 +129,8 @@ function drawIcon(points) {
 const placeById = new Map(cityData.places.map(p => [p.id, p]));
 let shownCities = '';
 function showCities() {
-  // Before 700 there are no population figures, so a missing one says nothing about size.
-  const early = ['all', ['==', ['get', 'rank'], 1], year < 700 ? true : ['!', ['get', 'minor']]];
+  // Where no list of city sizes covers the area yet, a missing figure says nothing about size.
+  const early = ['all', ['==', ['get', 'rank'], 1], ['>', ['get', 'smallFrom'], year]];
   map.setFilter('cities', ['all', ['<=', ['get', 'from'], year], ['>=', ['get', 'to'], year], ['any', early, ['>=', ['zoom'], 6]]]);
   const list = citiesFor(cityData.places, year);
   const key = list.map(c => `${c.id},${c.name},${c.minZoom},${c.size},${c.capital}`).join();
@@ -340,10 +340,12 @@ const describePlace = place => {
     facts.push(element('p', `Capital of ${c.state}${c.dated ? '' : ' (exact years not given)'}`), from(c.source, c.record));
   }
   if (population) {
-    const { people, estimated, years, source } = population;
+    const { people, estimated, years, source, citation } = population;
     const note = years.length > 1 ? `estimated from ${years.map(formatYear).join(' and ')}`
       : years[0] !== year ? `figure for ${formatYear(years[0])}` : estimated ? 'estimated by the source' : '';
     facts.push(element('p', `${years[0] === year && !estimated ? '' : 'About '}${years[0] === year ? people.toLocaleString('en-US') : count(people)} people${note ? ` (${note})` : ''}`), from(source));
+    const cited = cityData.citations[citation];
+    if (cited) facts.splice(-1, 0, cited.url ? link(cited.text, cited.url) : element('p', cited.text, { className: 'upstream' }));
   } else facts.push(element('p', 'Population not known for this year'));
   return [parts[0], ...facts, ...parts.slice(1)];
 };

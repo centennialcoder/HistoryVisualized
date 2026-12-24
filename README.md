@@ -30,6 +30,11 @@ and license. The map shows capitals of large states first, then cities by popula
 to 100 years apart is estimated from both. A capital that Wikidata gives without dates counts for the whole life of its
 state, but only while it lies inside (or close to) the state's borders.
 
+`data/populations` holds two lists that can be edited by hand: `us-census.csv`, and `cited.csv` for major cities outside
+Europe. Every line needs a citation, and says whether the figure is a `count` or an `estimate`. Take single figures from
+published works, and never copy a whole table from a source that is not free to use. Where a source gives a range, the
+citation says so. Buringh's figures win where they exist, then these lists, then Wikidata.
+
 `data/buringh-corrections.csv` repairs mistyped coordinates in the European table. The import stops if an impossible one is left.
 
 ## Data and licenses
@@ -41,6 +46,8 @@ The code is MIT licensed. The map data keeps its own license:
 | [Cliopatria 0.2.2](https://github.com/Seshat-Global-History-Databank/cliopatria) | CC BY 4.0 (credit required) | Historical borders |
 | [OpenHistoricalMap](https://www.openhistoricalmap.org/copyright) | CC0, some lines CC BY 4.0 | Finer borders in central Europe, historical cities worldwide |
 | [European urban population](https://doi.org/10.17026/DANS-XZY-U62Q), Eltjo Buringh | CC0 | Populations of 2,261 European cities, 700 to 2000 |
+| [US census](https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html), 100 largest cities | Public domain | Populations of US cities, 1790 to 1990 |
+| [Cited city sizes](data/populations/cited.csv), our own list | CC0 | Populations of major cities outside Europe, and of ancient Rome, each with the work it comes from |
 | [Wikidata](https://www.wikidata.org/) | CC0 | Capitals, other populations and English city names |
 | [Natural Earth 5.1.2](https://www.naturalearthdata.com/) | Public domain | Relief, coasts, rivers, modern borders and cities |
 

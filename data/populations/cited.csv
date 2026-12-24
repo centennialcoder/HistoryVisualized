@@ -1,0 +1,182 @@
+city,aliases,longitude,latitude,year,population,kind,citation,url
+Uruk,Warka,45.64,31.32,-3000,45000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Uruk,Warka,45.64,31.32,-2500,50000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Ur,,46.1,30.96,-2000,60000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Memphis,Men-nefer,31.255,29.845,-2250,35000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Memphis,Men-nefer,31.255,29.845,-2000,60000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Memphis,Men-nefer,31.255,29.845,-1100,50000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Babylon,,44.42,32.54,-1750,65000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Babylon,,44.42,32.54,-1200,80000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Babylon,,44.42,32.54,-600,125000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Babylon,,44.42,32.54,-500,150000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Babylon,,44.42,32.54,-400,150000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Babylon,,44.42,32.54,-300,150000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Thebes,Waset;Luxor,32.64,25.7,-1500,75000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Thebes,Waset;Luxor,32.64,25.7,-1400,80000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Thebes,Waset;Luxor,32.64,25.7,-1300,80000,estimate,"I. Morris, Social Development (2010), p. 116",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Thebes,Waset;Luxor,32.64,25.7,-1200,80000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Thebes,Waset;Luxor,32.64,25.7,-1100,50000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Thebes,Waset;Luxor,32.64,25.7,-1000,50000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Thebes,Waset;Luxor,32.64,25.7,-900,50000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Nimrud,Kalhu;Calah,43.33,36.1,-800,75000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Nineveh,Ninua,43.15,36.36,-700,100000,estimate,"I. Morris, Social Development (2010), p. 115",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Alexandria,,29.91,31.2,-300,150000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Alexandria,,29.91,31.2,-200,300000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Alexandria,,29.91,31.2,-100,400000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Alexandria,,29.91,31.2,528,87500,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 50,000 to 125,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Alexandria,,29.91,31.2,1000,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Carthage,,10.32,36.85,-218,125000,estimate,"Kahrstedt (1913), as reported by B. Devereaux, How Many People? Ancient Demography (2023), note 7; other estimates there run from 90,000 to 300,000",https://acoup.blog/2023/12/22/collections-how-many-people-ancient-demography/
+Carthage,,10.32,36.85,528,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Antioch,Antakya;Antiochia,36.16,36.2,528,87500,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 50,000 to 125,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Antioch,Antakya;Antiochia,36.16,36.2,1000,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Antioch,Antakya;Antiochia,36.16,36.2,1212,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Baghdad,Bagdad,44.38,33.33,800,175000,estimate,"I. Morris, Social Development (2010), p. 113",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Baghdad,Bagdad,44.38,33.33,1000,100000,estimate,"I. Morris, Social Development (2010), p. 112; too small for more than 100,000",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Baghdad,Bagdad,44.38,33.33,1200,250000,estimate,"I. Morris, Social Development (2010), p. 112",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Baghdad,Bagdad,44.38,33.33,1346,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Baghdad,Bagdad,44.38,33.33,1910,135000,estimate,"Encyclopædia Britannica (1911), 'Bagdad (city)'; 70,000 to 200,000, perhaps halfway between",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bagdad_(city)
+Damascus,Dimashq,36.306,33.511,737,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Damascus,Dimashq,36.306,33.511,1212,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Damascus,Dimashq,36.306,33.511,1346,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Damascus,Dimashq,36.306,33.511,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Damascus,Dimashq,36.306,33.511,1910,154000,estimate,"Encyclopædia Britannica (1911), 'Damascus'; 154,000 to 225,000, lower figure used",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Damascus
+Aleppo,Halab,37.16,36.2,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Aleppo,Halab,37.16,36.2,1910,130000,estimate,"Encyclopædia Britannica (1911), 'Aleppo'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Aleppo
+Cairo,Al-Qahira,31.26,30.045,1200,250000,estimate,"I. Morris, Social Development (2010), p. 112",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Cairo,Al-Qahira,31.26,30.045,1300,400000,estimate,"I. Morris, Social Development (2010), p. 112",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Cairo,Al-Qahira,31.26,30.045,1400,125000,estimate,"I. Morris, Social Development (2010), p. 111",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Cairo,Al-Qahira,31.26,30.045,1500,400000,estimate,"I. Morris, Social Development (2010), p. 111",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Tabriz,,46.29,38.08,1346,87500,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 50,000 to 125,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Tabriz,,46.29,38.08,1483,87500,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 50,000 to 125,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Tabriz,,46.29,38.08,1881,165000,estimate,"Encyclopædia Britannica (1911), 'Tabriz'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Tabriz
+Tabriz,,46.29,38.08,1910,200000,estimate,"Encyclopædia Britannica (1911), 'Tabriz'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Tabriz
+Isfahan,Ispahan;Esfahan,51.678,32.657,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Isfahan,Ispahan;Esfahan,51.678,32.657,1628,200000,estimate,"Herbert, in Encyclopaedia Iranica, 'Isfahan iii. Population'",https://www.iranicaonline.org/articles/isfahan-iii-population
+Isfahan,Ispahan;Esfahan,51.678,32.657,1690,500000,estimate,"Chardin, in Encyclopaedia Iranica, 'Isfahan iii. Population'; late 17th century",https://www.iranicaonline.org/articles/isfahan-iii-population
+Isfahan,Ispahan;Esfahan,51.678,32.657,1870,76000,count,"Census of 1870, in Encyclopaedia Iranica, 'Isfahan iii. Population'",https://www.iranicaonline.org/articles/isfahan-iii-population
+Shiraz,,52.54,29.61,1212,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Shiraz,,52.54,29.61,1346,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Shiraz,,52.54,29.61,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Samarkand,Samarqand,66.975,39.655,1212,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Samarkand,Samarqand,66.975,39.655,1346,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Samarkand,Samarqand,66.975,39.655,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Fez,Fes;Fas,-4.98,34.06,1346,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Fez,Fes;Fas,-4.98,34.06,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Marrakesh,Marrakech,-7.99,31.63,1346,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Marrakesh,Marrakech,-7.99,31.63,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Tunis,,10.17,36.8,1212,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Tunis,,10.17,36.8,1483,36000,estimate,"C. McEvedy, in Internet Medieval Sourcebook, Population of the Larger Urban Areas 500-1500; range 23,000 to 49,000, middle used",https://sourcebooks.web.fordham.edu/source/europe-populationurbanareas500-1500.asp
+Tunis,,10.17,36.8,1906,227519,count,"Encyclopædia Britannica (1911), 'Tunis'; census of 1906",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Tunis
+Algiers,Alger;El Djazair,3.06,36.78,1906,138240,count,"Encyclopædia Britannica (1911), 'Algiers'; city proper with Mustapha, 1906",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Algiers
+Izmir,Smyrna,27.14,38.42,1910,250000,estimate,"Encyclopædia Britannica (1911), 'Smyrna'; more than 250,000",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Smyrna
+Jerusalem,,35.23,31.778,1905,60000,estimate,"Encyclopædia Britannica (1911), 'Jerusalem'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Jerusalem
+Mecca,Makkah,39.826,21.42,1878,55000,estimate,"Encyclopædia Britannica (1911), 'Mecca'; 50,000 to 60,000, middle used",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Mecca
+Kano,,8.52,11.995,1910,100000,estimate,"Encyclopædia Britannica (1911), 'Kano'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Kano
+Ibadan,,3.9,7.385,1910,150000,estimate,"Encyclopædia Britannica (1911), 'Ibadan'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ibadan
+Linzi,Zibo,118.33,36.86,-700,55000,estimate,"I. Morris, Social Development (2010), p. 125",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Linzi,Zibo,118.33,36.86,-600,65000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Linzi,Zibo,118.33,36.86,-500,80000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Linzi,Zibo,118.33,36.86,-400,100000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Linzi,Zibo,118.33,36.86,-300,125000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Zhengzhou,,113.66,34.75,-1500,35000,estimate,"I. Morris, Social Development (2010), p. 117",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Zhengzhou,,113.66,34.75,-1400,35000,estimate,"I. Morris, Social Development (2010), p. 117",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Zhengzhou,,113.66,34.75,-1300,35000,estimate,"I. Morris, Social Development (2010), p. 118",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Anyang,Yinxu;Yin,114.32,36.12,-1200,50000,estimate,"I. Morris, Social Development (2010), p. 118",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Anyang,Yinxu;Yin,114.32,36.12,-1100,50000,estimate,"I. Morris, Social Development (2010), p. 118",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,-700,55000,estimate,"I. Morris, Social Development (2010), p. 125",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,-600,65000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,-400,100000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,-300,125000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,100,420000,estimate,"I. Morris, Social Development (2010), p. 123",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,300,140000,estimate,"I. Morris, Social Development (2010), p. 122",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,500,200000,estimate,"I. Morris, Social Development (2010), p. 122",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Luoyang,Luoyi;Dongdu;Honan,112.45,34.67,900,500000,estimate,"I. Morris, Social Development (2010), p. 121; 500,000 to 750,000, lower figure used",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,-200,250000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,-100,375000,estimate,"I. Morris, Social Development (2010), p. 124",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,1,500000,estimate,"I. Morris, Social Development (2010), p. 123",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,200,120000,estimate,"I. Morris, Social Development (2010), p. 122",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,300,140000,estimate,"I. Morris, Social Development (2010), p. 122",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,600,600000,estimate,"I. Morris, Social Development (2010), p. 121",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,700,1000000,estimate,"I. Morris, Social Development (2010), p. 121",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,800,1000000,estimate,"I. Morris, Social Development (2010), p. 121",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Chang'an,Xi'an;Xian;Sian;Daxing;Daxingcheng,108.94,34.265,900,750000,estimate,"I. Morris, Social Development (2010), p. 121",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Pingcheng,Datong,113.3,40.09,400,200000,estimate,"I. Morris, Social Development (2010), p. 122",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Kaifeng,Bianjing;Bianliang;Dongjing,114.35,34.795,1000,1000000,estimate,"I. Morris, Social Development (2010), p. 120",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Kaifeng,Bianjing;Bianliang;Dongjing,114.35,34.795,1100,1000000,estimate,"I. Morris, Social Development (2010), p. 120",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Hangzhou,Lin'an;Linan;Hangchow,120.17,30.25,1100,800000,estimate,"I. Morris, Social Development (2010), p. 120; 800,000 to 1,000,000",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Hangzhou,Lin'an;Linan;Hangchow,120.17,30.25,1200,1000000,estimate,"I. Morris, Social Development (2010), p. 120",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Hangzhou,Lin'an;Linan;Hangchow,120.17,30.25,1300,800000,estimate,"I. Morris, Social Development (2010), p. 120",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Hangzhou,Lin'an;Linan;Hangchow,120.17,30.25,1910,400000,estimate,"Encyclopædia Britannica (1911), 'Hang-chow-fu'; 300,000, 400,000 or 800,000, middle figure used",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Hang-chow-fu
+Nanjing,Nanking;Jiankang;Yingtian;Jinling;Tianjing,118.78,32.05,1400,500000,estimate,"I. Morris, Social Development (2010), p. 119",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Nanjing,Nanking;Jiankang;Yingtian;Jinling;Tianjing,118.78,32.05,1910,140000,estimate,"Encyclopædia Britannica (1911), 'Nanking'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Nanking
+Beijing,Peking;Beiping;Khanbaliq;Dadu;Shuntian,116.39,39.91,1500,678000,estimate,"I. Morris, Social Development (2010), p. 119",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Beijing,Peking;Beiping;Khanbaliq;Dadu;Shuntian,116.39,39.91,1600,700000,estimate,"I. Morris, Social Development (2010), p. 119",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Beijing,Peking;Beiping;Khanbaliq;Dadu;Shuntian,116.39,39.91,1700,650000,estimate,"I. Morris, Social Development (2010), p. 119",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Beijing,Peking;Beiping;Khanbaliq;Dadu;Shuntian,116.39,39.91,1800,1100000,estimate,"I. Morris, Social Development (2010), p. 119",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Beijing,Peking;Beiping;Khanbaliq;Dadu;Shuntian,116.39,39.91,1900,1100000,estimate,"I. Morris, Social Development (2010), p. 119",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Guangzhou,Canton,113.26,23.13,1910,1500000,estimate,"Encyclopædia Britannica (1911), 'Canton (China)'; 1,500,000 to 2,000,000, the former probably nearer",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Canton_(China)
+Shanghai,,121.48,31.23,1895,411753,estimate,"Encyclopædia Britannica (1911), 'Shanghai'; settlements by census, native city estimated",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Shanghai
+Suzhou,Su-chow;Soochow,120.62,31.31,1907,500000,estimate,"Encyclopædia Britannica (1911), 'Su-chow'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Su-chow
+Tianjin,Tientsin,117.19,39.14,1907,750000,estimate,"Encyclopædia Britannica (1911), 'Tientsin'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Tientsin
+Wuhan,Hankou;Hankow;Wuchang,114.29,30.58,1910,800000,estimate,"Encyclopædia Britannica (1911), 'Hankow'; together with Wuchang",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Hankow
+Seoul,Hanyang;Hanseong;Keijo;Gyeongseong,126.98,37.57,1910,200000,estimate,"Encyclopædia Britannica (1911), 'Seoul'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Seoul
+Tokyo,Edo;Yedo,139.76,35.685,1725,1000000,estimate,"Tokyo Metropolitan Library, The Great Edo Metropolis; more than one million in 1716 to 1736",https://www.library.metro.tokyo.lg.jp/portals/0/edo/tokyo_library/english/machi/page3-1.html
+Tokyo,Edo;Yedo,139.76,35.685,1800,900000,estimate,"Tokyo Metropolitan Library, The Great Edo Metropolis; early 1800s",https://www.library.metro.tokyo.lg.jp/portals/0/edo/tokyo_library/english/machi/page3-1.html
+Tokyo,Edo;Yedo,139.76,35.685,1900,1750000,estimate,"I. Morris, Social Development (2010), p. 119",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Osaka,Naniwa,135.505,34.685,1877,284105,count,"Encyclopædia Britannica (1911), 'Osaka'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Osaka
+Osaka,Naniwa,135.505,34.685,1908,1226590,count,"Encyclopædia Britannica (1911), 'Osaka'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Osaka
+Kyoto,Heian-kyo;Heiankyo;Kioto,135.77,35.01,1903,379404,count,"Encyclopædia Britannica (1911), 'Kioto'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Kioto
+Agra,Akbarabad,78.02,27.18,1609,500000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Agra,Akbarabad,78.02,27.18,1636,666000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325; 1629 to 1643",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Agra,Akbarabad,78.02,27.18,1666,800000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Agra,Akbarabad,78.02,27.18,1901,188022,count,"Encyclopædia Britannica (1911), 'Agra'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Agra
+Delhi,Shahjahanabad;Old Delhi,77.23,28.655,1662,500000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325; 1659 to 1666",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Delhi,Shahjahanabad;Old Delhi,77.23,28.655,1901,208575,count,"Encyclopædia Britannica (1911), 'Delhi'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Delhi
+Lahore,,74.32,31.58,1581,400000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325; 1581 and 1615: 400,000 and 700,000",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Lahore,,74.32,31.58,1615,700000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325; 1581 and 1615: 400,000 and 700,000",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Lahore,,74.32,31.58,1901,202964,count,"Encyclopædia Britannica (1911), 'Lahore'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Lahore
+Ahmedabad,Ahmadabad,72.585,23.025,1613,150000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325; 100,000 to 200,000, middle used",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Surat,,72.83,21.195,1663,100000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Surat,,72.83,21.195,1700,200000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Patna,Pataliputra;Azimabad,85.17,25.61,1631,200000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Dhaka,Dacca;Jahangirnagar,90.4,23.71,1630,200000,estimate,"T. Raychaudhuri and I. Habib, Cambridge Economic History of India 1 (1982), p. 171, as given in IGNOU Unit 15, p. 325",https://egyankosh.ac.in/bitstream/123456789/68923/3/Unit-15.pdf
+Varanasi,Benares;Banaras;Kashi,83.01,25.31,1901,209331,count,"Encyclopædia Britannica (1911), 'Benares'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Benares
+Lucknow,,80.92,26.86,1901,264049,count,"Encyclopædia Britannica (1911), 'Lucknow'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Lucknow
+Hyderabad,,78.475,17.36,1901,448466,count,"Encyclopædia Britannica (1911), 'Hyderabad (city)'; census of 1901, with suburbs",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Hyderabad_(city)
+Mumbai,Bombay,72.835,18.94,1661,10000,estimate,"Encyclopædia Britannica (1911), 'Bombay City'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bombay_City
+Mumbai,Bombay,72.835,18.94,1901,776006,count,"Encyclopædia Britannica (1911), 'Bombay City'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bombay_City
+Chennai,Madras,80.28,13.08,1901,509346,count,"Encyclopædia Britannica (1911), 'Madras (city)'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Madras_(city)
+Vijayanagara,Hampi,76.46,15.335,1500,250000,estimate,"Maxwell Museum, on work by C. Sinopoli and K. Morrison; more than 250,000 at some time between 1300 and 1565",https://maxwellmuseum.unm.edu/node/585
+Mandalay,,96.085,21.98,1901,183816,count,"Encyclopædia Britannica (1911), 'Mandalay'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Mandalay
+Angkor,Yasodharapura;Angkor Thom,103.86,13.43,1250,700000,estimate,"S. Klassen et al., Science Advances 7 (2021), PMC8104873; 700,000 to 900,000 in the 13th century, over the whole 3,000 km² of Greater Angkor",https://pmc.ncbi.nlm.nih.gov/articles/PMC8104873/
+Ayutthaya,Phra Nakhon Si Ayutthaya;Ayudhya,100.565,14.355,1650,175000,estimate,"A. Reid, in C. Baker, Journal of the Siam Society 99 (2011); 150,000 to 200,000 in the 17th century, middle used",https://so06.tci-thaijo.org/index.php/pub_jss/article/download/158376/114737/433881
+Bangkok,Krung Thep,100.495,13.75,1910,450000,estimate,"Encyclopædia Britannica (1911), 'Bangkok'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bangkok
+Singapore,,103.85,1.288,1901,228555,count,"Encyclopædia Britannica (1911), 'Singapore'; whole settlement, 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Singapore
+Manila,,120.975,14.592,1876,93595,count,"Encyclopædia Britannica (1911), 'Manila'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Manila
+Manila,,120.975,14.592,1887,176777,count,"Encyclopædia Britannica (1911), 'Manila'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Manila
+Manila,,120.975,14.592,1903,219928,count,"Encyclopædia Britannica (1911), 'Manila'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Manila
+Melbourne,,144.963,-37.814,1841,11000,estimate,"Encyclopædia Britannica (1911), 'Melbourne'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Melbourne
+Melbourne,,144.963,-37.814,1901,496079,count,"Encyclopædia Britannica (1911), 'Melbourne'; greater Melbourne, 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Melbourne
+Teotihuacan,,-98.844,19.692,200,100000,estimate,"M. E. Smith et al., Ancient Mesoamerica 30 (2019), doi:10.1017/S0956536118000573; about 100,000 for AD 200 to 550",https://par.nsf.gov/servlets/purl/10117616
+Teotihuacan,,-98.844,19.692,300,100000,estimate,"M. E. Smith et al., Ancient Mesoamerica 30 (2019), doi:10.1017/S0956536118000573; about 100,000 for AD 200 to 550",https://par.nsf.gov/servlets/purl/10117616
+Teotihuacan,,-98.844,19.692,400,100000,estimate,"M. E. Smith et al., Ancient Mesoamerica 30 (2019), doi:10.1017/S0956536118000573; about 100,000 for AD 200 to 550",https://par.nsf.gov/servlets/purl/10117616
+Teotihuacan,,-98.844,19.692,500,100000,estimate,"M. E. Smith et al., Ancient Mesoamerica 30 (2019), doi:10.1017/S0956536118000573; about 100,000 for AD 200 to 550",https://par.nsf.gov/servlets/purl/10117616
+Teotihuacan,,-98.844,19.692,550,100000,estimate,"M. E. Smith et al., Ancient Mesoamerica 30 (2019), doi:10.1017/S0956536118000573; about 100,000 for AD 200 to 550",https://par.nsf.gov/servlets/purl/10117616
+Cahokia,,-90.062,38.655,1075,12500,estimate,"JSTOR Daily, on L. Benson, T. Pauketat and E. Cook (2009); 10,000 to 15,000 in 1050 to 1100, middle used",https://daily.jstor.org/the-mysterious-pre-columbian-settlement-of-cahokia/
+Potosí,Potosi,-65.753,-19.589,1611,160000,estimate,"Hispanic Society of America, The Silver Mine (Columbia University)",https://projects.mcah.columbia.edu/hispanic/monographs/silver-mine.php
+Havana,La Habana,-82.355,23.138,1791,51307,count,"Encyclopædia Britannica (1911), 'Havana'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Havana
+Havana,La Habana,-82.355,23.138,1811,96304,count,"Encyclopædia Britannica (1911), 'Havana'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Havana
+Havana,La Habana,-82.355,23.138,1817,94023,count,"Encyclopædia Britannica (1911), 'Havana'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Havana
+Havana,La Habana,-82.355,23.138,1841,184508,count,"Encyclopædia Britannica (1911), 'Havana'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Havana
+Havana,La Habana,-82.355,23.138,1899,235981,count,"Encyclopædia Britannica (1911), 'Havana'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Havana
+Havana,La Habana,-82.355,23.138,1907,297159,count,"Encyclopædia Britannica (1911), 'Havana'",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Havana
+Montreal,Montréal;Ville-Marie,-73.555,45.505,1901,266826,count,"Encyclopædia Britannica (1911), 'Montreal'; census of 1901",https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Montreal
+Istanbul,Constantinople;Byzantium,28.955,41.013,500,450000,estimate,"J. Haldon, in I. Morris, Social Development (2010), p. 113",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Istanbul,Constantinople;Byzantium,28.955,41.013,600,150000,estimate,"I. Morris, Social Development (2010), p. 113",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Rome,Roma,12.483,41.893,-100,400000,estimate,"I. Morris, Social Development (2010), p. 114; perhaps as large as Alexandria",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Rome,Roma,12.483,41.893,1,1000000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Rome,Roma,12.483,41.893,100,1000000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Rome,Roma,12.483,41.893,200,1000000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Rome,Roma,12.483,41.893,300,800000,estimate,"I. Morris, Social Development (2010), p. 114",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Rome,Roma,12.483,41.893,400,800000,estimate,"I. Morris, Social Development (2010), p. 113",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf
+Rome,Roma,12.483,41.893,600,30000,estimate,"I. Morris, Social Development (2010), p. 113; 20,000 to 40,000 by about 600, after C. Wickham, middle used",https://pzacad.pitzer.edu/lyamane/ianmorris.pdf

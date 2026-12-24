@@ -71,7 +71,7 @@ public class CityTests
     public void JoinsRecordsPopulationsAndCapitalsIntoOnePlace()
     {
         var tables = new CityTables([Record("Constantinople", 330, 1929, 28.95, 41.01, "Q16869"), Record("Istanbul", 1930, 2024, 28.98, 41.01, "Q406", "node/2")]);
-        tables.AddEuropeanCities([new("Istanbul", ["istanbul", "constantinople"], 28.95, 41.02, [new(1500, 200000, false, "buringh", ""), new(2000, 8803000, false, "buringh", "")])]);
+        tables.AddListedCities([new("Istanbul", ["istanbul", "constantinople"], 28.95, 41.02, [new(1500, 200000, false, "buringh", ""), new(2000, 8803000, false, "buringh", "")])], "buringh");
         var facts = new WikidataFacts("v", [new("Q12560", "Q16869", "Constantinople", 28.95, 41.01, 1453, 1922), new("Q12560", "Q9", "Far away", 60, 10, null, null)], [],
             new() { ["Q406"] = new() { [1990] = 6620241, [2020] = 15462452 } });
         tables.AddPopulations(facts.Populations);
@@ -95,10 +95,57 @@ public class CityTests
     public void PrefersTheNamedCityAmongNeighbors()
     {
         var tables = new CityTables([]);
-        tables.AddEuropeanCities([new("Pest", ["pest"], 19.05, 47.5, [new(1500, 5000, false, "buringh", "")]), new("Buda", ["buda"], 19.03, 47.5, [new(1500, 8000, false, "buringh", "")])]);
+        tables.AddListedCities([new("Pest", ["pest"], 19.05, 47.5, [new(1500, 5000, false, "buringh", "")]), new("Buda", ["buda"], 19.03, 47.5, [new(1500, 8000, false, "buringh", "")])], "buringh");
         tables.AddCapitals([new("Hungary", "Q1", 1400, 1500, 2e5, GeometryFactory.Default.ToGeometry(new Envelope(16, 24, 45, 49)), [], "Q1")],
             new WikidataFacts("v", [new("Q1", "Q2", "Buda", 19.05, 47.5, null, null)], [], []));
         Assert.Equal("Buda", tables.Places.Single(p => p.Capitals.Count > 0).Name);
+    }
+
+    [Fact]
+    public void TwinCitiesOnOneListStayApart()
+    {
+        var tables = new CityTables([]);
+        tables.AddListedCities(CityTables.ReadList([ListHeader, "Kansas City,,-94.74,39.12,1900,51418,count,Census,", "Kansas City,,-94.62,39.1,1900,163752,count,Census,"], "us-census"), "us-census");
+        Assert.Equal([51418, 163752], tables.Places.Select(p => Assert.Single(p.Figures).People));
+    }
+
+    [Fact]
+    public void KyotoDoesNotGetThePopulationOfItsPrefecture()
+    {
+        var tables = new CityTables([Record("Kyoto", 1869, 1888, 135.76, 35.02, "Q120730")]);
+        tables.AddPopulations(new Dictionary<string, SortedDictionary<int, long>> { ["Q120730"] = new() { [1885] = 846761 } });
+        Assert.Empty(Assert.Single(tables.Places).Figures);
+    }
+
+    private const string ListHeader = "city,aliases,longitude,latitude,year,population,kind,citation,url";
+
+    [Fact]
+    public void ListReadsAliasesAndCitations()
+    {
+        var city = Assert.Single(CityTables.ReadList([ListHeader, "New York,Nieuw Amsterdam;New Orange,-74.006,40.713,1850,515547,count,\"Census of 1850, table 8\",https://x"], "us-census"));
+        Assert.Contains("nieuwamsterdam", city.Names);
+        Assert.Equal(new Figure(1850, 515547, false, "us-census", "Census of 1850, table 8", "https://x"), Assert.Single(city.Figures));
+    }
+
+    [Theory]
+    [InlineData("A,,1,2,1850,5000,count,,")] // no citation
+    [InlineData("A,,1,2,0,5000,count,Book,")] // there is no year 0
+    [InlineData("A,,1,2,1850,5000,guess,Book,")]
+    public void ListRefusesBadLines(string line) =>
+        Assert.Throws<InvalidDataException>(() => CityTables.ReadList([ListHeader, line], "cited"));
+
+    [Fact]
+    public void LaterRecordsWithoutAnIdStayWithTheirCity()
+    {
+        var tables = new CityTables([Record("Nieuw Amsterdam", 1653, 1664, -74.01, 40.7, "Q60"), Record("New York", 1810, 2024, -74, 40.71, "", "node/2"),
+            Record("Boston", 1630, 1849, -71.06, 42.36, "Q100", "node/3"), Record("Boston", 1850, 2024, -71.06, 42.36, "", "node/4")]);
+        tables.AddListedCities(CityTables.ReadList([ListHeader, "New York,Nieuw Amsterdam,-73.94,40.66,1850,515547,count,Census,"], "us-census"), "us-census");
+        tables.AddPopulations(new Dictionary<string, SortedDictionary<int, long>> { ["Q60"] = new() { [1850] = 696115, [2020] = 8804190 }, ["Q100"] = new() { [1850] = 136881 } });
+        tables.LinkSuccessors();
+        Assert.Equal(["New York", "Boston"], tables.Places.Select(p => p.Name));
+        Assert.All(tables.Places, p => Assert.Equal(2, p.Cities.Count));
+        Assert.Equal([515547, 8804190], tables.Places[0].Figures.Select(f => f.People)); // the census wins over Wikidata for 1850
+        Assert.Equal((-74, 40.71), (tables.Places[0].Lon, tables.Places[0].Lat));
     }
 
     [Fact]
