@@ -1,6 +1,7 @@
 # HistoryVisualized
 
-An interactive globe showing the borders of the world in any year from 3400 BCE to 2024 CE.
+An interactive globe showing the borders of the world in any year from 3400 BCE to 2026 CE.
+Cliopatria, the main source of borders, ends in 2024. States of that year are assumed to continue unchanged (`Timeline.LastShown`).
 
 ## Run it
 

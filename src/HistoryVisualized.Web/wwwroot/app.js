@@ -290,7 +290,7 @@ addEventListener('keydown', e => {
   e.preventDefault();
   e.stopPropagation(); // the map also pans with the arrow keys
 }, true);
-for (const y of [-3400, -2000, -1000, -500, 1, 500, 1000, 1500, 1700, 1800, 1900, 2024]) {
+for (const y of [-3400, -2000, -1000, -500, 1, 500, 1000, 1500, 1700, 1800, 1900, index.lastYear]) {
   const tick = document.createElement('span');
   tick.textContent = formatYear(y).replace(' CE', '');
   tick.style.left = `${scale.toFraction(y) * 100}%`;
@@ -352,7 +352,9 @@ const describePlace = place => {
 const describeBorder = b => {
   const parts = [element('h3', b.name)];
   if (b.localName && b.localName !== b.name) parts.push(element('p', b.localName));
-  parts.push(element('p', `These borders: ${formatYear(b.from)} to ${formatYear(b.to)}`));
+  parts.push(element('p', `These borders: ${formatYear(b.from)} to ${b.to === index.lastYear ? 'today' : formatYear(b.to)}`));
+  if (b.folder === 'borders' && b.to > index.sourceLastYear && year > index.sourceLastYear)
+    parts.push(element('p', `The source ends in ${index.sourceLastYear}. Later years assume no change.`, { className: 'upstream' }));
   // Detailed borders of coastal states include territorial waters, so their area is not the land area.
   if (b.folder === 'borders') parts.push(element('p', `${b.area.toLocaleString('en-US')} km²`));
   if (b.wikipedia) parts.push(link('Wikipedia', `https://en.wikipedia.org/wiki/${encodeURIComponent(b.wikipedia.replaceAll(' ', '_'))}`), element('p', ''));

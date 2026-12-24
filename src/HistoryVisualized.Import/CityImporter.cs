@@ -105,6 +105,7 @@ public static class CityImporter
     {
         var known = facts.Capitals.Select(c => c.State).ToHashSet();
         using var doc = JsonDocument.Parse(File.ReadAllBytes(cliopatria));
+        int sourceLastYear = doc.RootElement.GetProperty("features").EnumerateArray().Max(f => f.GetProperty("properties").GetProperty("ToYear").GetInt32());
         // Umbrellas are left out: their members have capitals of their own.
         var features = doc.RootElement.GetProperty("features").EnumerateArray()
             .Where(f => known.Contains(f.GetProperty("properties").GetProperty("Wikidata").GetString() ?? "")
@@ -113,7 +114,7 @@ public static class CityImporter
         {
             var p = f.GetProperty("properties");
             string id = p.GetProperty("Wikidata").GetString()!;
-            return new CityTables.State(p.GetProperty("Name").GetString()!, id, p.GetProperty("FromYear").GetInt32(), p.GetProperty("ToYear").GetInt32(),
+            return new CityTables.State(p.GetProperty("Name").GetString()!, id, p.GetProperty("FromYear").GetInt32(), Timeline.Continue(p.GetProperty("ToYear").GetInt32(), sourceLastYear),
                 p.GetProperty("Area").GetDouble(), GeoJson.ToGeometry(f.GetProperty("geometry")), [], id);
         });
         var detailed = OhmImporter.ReadBorders(ohm, commons, firstYear, lastYear).Shapes.Where(s => s.Kind != "umbrella")

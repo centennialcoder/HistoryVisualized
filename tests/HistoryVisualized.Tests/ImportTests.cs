@@ -88,4 +88,11 @@ public class ImportTests
         Assert.Equal(85.0511, ReliefTiler.Latitude(0), 3);
         Assert.Equal(-85.0511, ReliefTiler.Latitude(1), 3);
     }
+
+    [Theory]
+    [InlineData(2024, 2024, Timeline.LastShown)] // still there in the source's last year
+    [InlineData(2023, 2024, 2023)]
+    [InlineData(2030, 2030, 2030)] // a newer source is never cut short
+    public void OnlyStatesOfTheLastYearContinue(int to, int sourceLastYear, int expected) =>
+        Assert.Equal(expected, Timeline.Continue(to, sourceLastYear));
 }

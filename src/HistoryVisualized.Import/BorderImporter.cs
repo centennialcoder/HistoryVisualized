@@ -46,8 +46,9 @@ public static class BorderImporter
         var features = doc.RootElement.GetProperty("features").EnumerateArray()
             .OrderBy(f => f.GetProperty("properties").GetProperty("FromYear").GetInt32()).ToArray();
         var props = features.Select(f => f.GetProperty("properties")).ToArray();
+        int sourceLastYear = props.Max(p => p.GetProperty("ToYear").GetInt32());
         var raw = props.Select(p => new Raw(Text(p, "Name"), p.GetProperty("FromYear").GetInt32(),
-            p.GetProperty("ToYear").GetInt32(), Split(p, "Components"), Split(p, "MemberOf"))).ToArray();
+            Timeline.Continue(p.GetProperty("ToYear").GetInt32(), sourceLastYear), Split(p, "Components"), Split(p, "MemberOf"))).ToArray();
         var umbrella = FindUmbrellas(raw);
 
         var shapes = new (Envelope Box, Coordinate Label)[features.Length];
@@ -118,6 +119,7 @@ public static class BorderImporter
         {
             FirstYear = firstYear,
             LastYear = lastYear,
+            SourceLastYear = sourceLastYear,
             ChangeYears = Timeline.ChangeYears(pieces.Select(p => (p.From, p.To))),
             Borders = borders,
         }, Json));
