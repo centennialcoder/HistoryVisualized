@@ -49,6 +49,8 @@ Attach that file to a GitHub release. Run it again after every import that shoul
 - `src/HistoryVisualized.Web` (C#) serves `wwwroot`. Nothing runs on the server, so that folder can go on any static web host.
 - `wwwroot/app.js` draws the globe with MapLibre GL JS (included, BSD-3-Clause).
 
+[code-explained.md](code-explained.md) explains the code in more detail.
+
 ## Borders at the coast
 
 Cliopatria's borders were traced from coarse images, so many stop a few kilometers inland. The importer extends them to

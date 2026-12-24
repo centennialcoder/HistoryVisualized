@@ -1,0 +1,235 @@
+# How the code works
+
+This is a tour of the code for someone who wants to understand or change it. To run the program, see the [README](README.md).
+
+## The main idea
+
+All the hard work is done once, ahead of time. A C# program (the *importer*) turns large downloaded files into small ones that a
+browser can load quickly. The web page then only picks the right files for a year and draws them.
+
+```mermaid
+flowchart LR
+    A[Downloaded sources<br>data/raw] --> B[Importer<br>C#]
+    L[Hand-made lists<br>data] --> B
+    B --> C[Map files<br>wwwroot/data]
+    C --> D[Web server<br>C#, only serves files]
+    D --> E[Map page<br>JavaScript + MapLibre]
+```
+
+Because the server does no calculations, the `wwwroot` folder can also be put on any host for static websites.
+
+| Folder | What it holds |
+|---|---|
+| `tools/fetch-data.ps1` | Downloads the sources into `data/raw` |
+| `data/` | Small files kept in git: city lists, corrections, license lookups |
+| `src/HistoryVisualized.Import` | The importer |
+| `src/HistoryVisualized.Web` | The web server, and the map page in `wwwroot` |
+| `tests/HistoryVisualized.Tests` | Automated tests for the importer |
+
+## Three ideas used everywhere
+
+**Years.** A year is one whole number: 1839 is 1839 CE and -44 is 44 BCE. There is no year 0, so the code uses `Timeline.Next` and
+`Timeline.Previous` (or `addYears` in JavaScript) instead of adding 1. Every border, city record and capital has a `from` and a `to` year,
+and it is on the map if the shown year lies between them, both included.
+
+**Records.** A state is not one shape. It has a new record each time its borders change, so the Papal States appear many times
+with different years.
+
+**Sources.** Each kind of data must name its source and license. `Provenance.cs` lists the sources and the only licenses allowed:
+CC0, public domain and CC BY 4.0. `Sources.Require` stops the import if a source has any other license.
+
+## The importer
+
+`Program.cs` is the starting point. With no arguments it runs these four steps at the same time:
+
+| Step | Code | Result in `wwwroot/data` |
+|---|---|---|
+| `borders` | `BorderImporter.cs`, `OhmImporter.cs` | `borders/`, `ohm/` |
+| `cities` | `CityImporter.cs`, `CityTables.cs` | `cities/`, and city credits in `ohm/` |
+| `base` | `BaseImporter.cs`, `OceanCutter.cs` | `base/`: sea, lakes, rivers, modern borders and cities |
+| `relief` | `ReliefTiler.cs` | `relief/`: the shaded background, cut into image tiles |
+
+Three more commands are run separately:
+
+- `commons` looks up the license of each Wikimedia map that OpenHistoricalMap cites.
+- `wikidata` looks up capitals and city populations.
+- `pack` zips the finished map files together with their credits.
+
+### Borders, step by step
+
+There are two border sources. **Cliopatria** covers the whole world but is rough. **OpenHistoricalMap** (OHM) is much finer, and is imported
+for central Europe only. `BorderImporter.Run` does the following:
+
+1. **Read Cliopatria.** Some records are groups, such as "(Holy Roman Empire)". If their members are on the map at the same time,
+   the group becomes an *umbrella*, drawn as a dashed outline.
+2. **Continue to today.** Cliopatria ends in 2024. States that still exist then are assumed to continue to `Timeline.LastShown`.
+3. **Align with modern borders** (`BorderSnapper.cs`).
+4. **Extend to the coast** (`CoastFitter.cs`).
+5. **Read the OHM borders** (`OhmImporter.cs`).
+6. **Choose colors** (`Palette.cs`).
+7. **Clean up states that both sources have** (`TwinFitter.cs`).
+8. **Write the files.**
+
+Steps 3, 4 and 7 improve the rough outlines. They never change the downloaded files.
+
+#### Aligning with modern borders: `BorderSnapper`
+
+Many old borders ran where a border runs today. If a rough border stays within 12 km of an exact modern one for at least 20 km,
+it is moved onto it.
+
+The difficult part is moving two neighbors without opening a gap between them. In Cliopatria, neighbors share exactly the same
+points along their common border. So the code collects every edge of every outline once, decides once per edge whether it moves, and then
+rebuilds all outlines from those decisions. Both neighbors always get the same answer.
+
+To replace an edge, it finds the shortest way along the modern border between the two places nearest to the edge's ends.
+Small areas that would be squashed keep their old outline.
+
+#### Extending to the coast: `CoastFitter`
+
+Rough borders often stop a few kilometers inland. The code grows both the state and the sea by 12.5 km, joins them, and shrinks the
+result by 12.5 km. This fills gaps narrower than 25 km and leaves wider ones open.
+
+It then removes what the state should not get: land across the water, and land that a neighbor holds. Borders are pushed a
+little way out to sea. That looks wrong on its own, but the map draws the sea on top, so the visible edge is the exact coastline.
+
+The world is handled in squares of 5 degrees, because shapes on a globe can only be measured simply within a small area.
+
+#### States in both sources: `TwinFitter`
+
+The detailed OHM border is drawn on top of the rough one, so the rough one can stick out as a strip. Strips up to 25 km wide go to the
+rough neighbor beside them. Wider areas stay, because they may be land that only Cliopatria has, such as colonies.
+
+If this applies to only some of a record's years, the record is split. That is why there are more records on the map than
+in Cliopatria.
+
+#### Reading OpenHistoricalMap: `OhmImporter`
+
+In OHM, a border is a set of separate lines. `Rings.cs` joins them end to end into closed outlines. If a line is missing, the
+whole border is refused, because guessing would be wrong, and the Cliopatria border shows there instead.
+
+`OhmLicense.cs` checks the license of the border and of each of its lines. One line with an unsuitable license refuses the
+whole border. The reasons are saved in `ohm/refused.json`.
+
+`OhmDate.cs` turns full dates into years. The map shows each year as it stood on 1 July, so a border that changed in March
+1815 already shows its new shape in 1815.
+
+#### Colors: `Palette`
+
+Each state keeps one color for its whole history, in both sources. There are 28 colors for far more states, so colors repeat. Starting with the
+largest states, each one gets the color that differs most from states nearby at the same time.
+
+#### The files it writes
+
+- `index.json` holds everything except the shapes: name, years, color, label position, area, source and license.
+- `0.json`, `1.json` and so on (called *chunks*) hold the shapes. A chunk has 120 records for Cliopatria and 20 for OHM, in order of start year.
+
+The page loads the index once, and loads a chunk only when it needs one of its shapes.
+
+### Cities, step by step
+
+City information comes from several sources that spell names differently and disagree about positions. `CityTables.cs`
+joins it into *places*. A place is one spot on the map, with its dated names, its population figures and the periods when it was a capital.
+
+- **Matching:** names are compared in lower case without accents, and must be close together. A shared Wikidata number also counts.
+- **Which population wins:** Buringh's European table, then the US census list, then the hand-made `cited.csv`, then Wikidata.
+- **Capitals:** OHM's own capital for a border wins. Otherwise Wikidata's is used, but only if it lies inside or close to the state's border in
+  those years.
+
+`populations.csv` and `capitals.csv` hold the same information as spreadsheets. The map does not use them.
+
+### The base map
+
+- `OceanCutter.cs` cuts the sea into pieces of at most about 1,500 points. As one huge shape with thousands of islands, it was drawn wrongly, with strips
+  of sea across India.
+- `ReliefTiler.cs` cuts one large relief picture into 512-pixel tiles for zoom levels 0 to 5. The tiles use the usual web map grid, but the page
+  bends them around a globe.
+
+## The map page
+
+There is no framework and no build step. The browser runs these files as they are:
+
+| File | What it does |
+|---|---|
+| `index.html`, `app.css` | The page: map, year, layer panel, buttons and slider |
+| `app.js` | Almost everything: map setup, showing a year, playback, popups |
+| `cities.js` | Decides which cities matter most in a year |
+| `timeline.js` | Year arithmetic, reading typed years, and the slider scale |
+| `lib/maplibre/` | MapLibre GL JS, the library that draws the globe |
+
+### The layers
+
+The map is a stack of layers. The order matters, because later layers cover earlier ones:
+
+1. Relief picture
+2. Cliopatria's umbrellas and states
+3. OHM's states, then their territories
+4. The relief picture again, partly see-through
+5. Sea, lakes and rivers
+6. Modern borders and cities, if turned on
+7. City and state names
+
+State colors are solid, so detailed borders fully hide the rough ones below. The second relief picture brings the mountains back on top. The
+"Color strength" slider changes how see-through that picture is.
+
+The projection is `vertical-perspective`, a true globe at every zoom level. MapLibre's setting named `globe` would change to flat Mercator
+when zoomed in.
+
+### Showing a year: `showYear`
+
+Everything goes through this one function: the slider, the buttons, playback and the start of the page. It:
+
+1. Finds the records whose years include the shown year.
+2. Updates the cities.
+3. Stops if the borders are the same as those already on the map.
+4. Loads the chunks it does not have yet.
+5. Stops if a newer year was asked for in the meantime. Without this, a slow download could overwrite a later year.
+6. Leaves out OHM territories that are only provinces of a larger state (`withoutProvinces`).
+7. Gives the shapes to MapLibre, with one name label per state.
+
+### Playback: `play`
+
+On every screen refresh, the loop works out how many years are due at the chosen speed. It moves by whole years and keeps the remainder.
+It also starts loading the chunks needed 50 years ahead, so playback rarely waits.
+
+### Cities: `citiesFor`
+
+Each city gets a score: its population in that year, multiplied if it is a capital, with more for a larger state. Capitals of the largest
+states always come first. A city's place in the ranking decides from which zoom level it shows.
+
+Between two population figures up to 100 years apart, `estimate` assumes steady percentage growth. A single figure counts for 25 years. The popup
+says when a number is an estimate.
+
+### The address bar and `window.atlas`
+
+The year and view are kept in the address, for example `#year=1839&map=6.78/42.170/-81.052`, so a view can be bookmarked.
+
+`window.atlas` lets other code control the map. `atlas.renderFrame(year, camera)` draws one exact picture and waits until it is complete. It is
+there for a future video export, which does not exist yet.
+
+## The tests
+
+`dotnet test tests/HistoryVisualized.Tests` runs in a few seconds. The tests use small made-up shapes, such as a square state with
+a sea to the south, and check one rule each. They do not cover the JavaScript, and they do not check the full import. After changing the
+importer, also look at the map.
+
+## Where to change things
+
+| To change | Look at |
+|---|---|
+| The last year shown | `Timeline.LastShown` |
+| The population of a city outside Europe | `data/populations/cited.csv` (each line needs a citation) |
+| Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
+| How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |
+| The colors of states | `Palette.Build` |
+| The region with detailed borders | The OpenHistoricalMap query in `tools/fetch-data.ps1` |
+| How the map looks | The `layers` list in `app.js` |
+| Which cities show first | `citiesFor` in `cities.js` |
+
+Changes to the importer or its data need a new import. Changes in `wwwroot` only need a page reload.
+
+## Known limits
+
+- Borders on rivers that are no longer borders, such as the Po, are as rough as Cliopatria unless OHM covers them.
+- At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
+- Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
+- After 2024 the borders are assumed, not known.
