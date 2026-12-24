@@ -1,4 +1,5 @@
 using System.Text.Json;
+using NetTopologySuite.Geometries;
 
 namespace HistoryVisualized.Import;
 
@@ -48,7 +49,8 @@ public static class BaseImporter
                 w.WriteString("license", source.License);
                 w.WriteEndObject();
                 w.WritePropertyName("geometry");
-                GeoJson.WriteRounded(w, f.GetProperty("geometry"));
+                if (layer.Output.StartsWith("ocean")) GeoJson.Write(w, new MultiPolygon([.. OceanCutter.Cut(GeoJson.ToGeometry(f.GetProperty("geometry")))]), GeoJson.Decimals);
+                else GeoJson.WriteRounded(w, f.GetProperty("geometry"));
                 w.WriteEndObject();
             }
             w.WriteEndArray();
