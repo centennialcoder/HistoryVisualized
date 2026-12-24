@@ -38,7 +38,7 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, CommonsLicenses commons, string output, string ohmOutput)
+    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -51,11 +51,13 @@ public static class BorderImporter
         var umbrella = FindUmbrellas(raw);
 
         var shapes = new (Envelope Box, Coordinate Label)[features.Length];
+        var geometries = new Geometry[features.Length];
         Parallel.For(0, features.Length, i =>
         {
-            var g = GeoJson.ToGeometry(features[i].GetProperty("geometry"));
+            var g = geometries[i] = GeoJson.ToGeometry(features[i].GetProperty("geometry"));
             shapes[i] = (g.EnvelopeInternal, GeoJson.LabelPoint(g));
         });
+        var fitted = CoastFitter.Extend(raw.Select((r, i) => new CoastFitter.Shape(geometries[i], r.From, r.To, shapes[i].Label)).ToArray(), [.. ReadOcean(ocean), .. ReadLakes(lakes)]);
 
         int firstYear = raw.Min(r => r.From), lastYear = raw.Max(r => r.To);
         var ohm = OhmImporter.ReadBorders(ohmInput, commons, firstYear, lastYear);
@@ -95,7 +97,8 @@ public static class BorderImporter
             for (int i = c * ChunkSize; i < Math.Min(features.Length, (c + 1) * ChunkSize); i++)
             {
                 w.WritePropertyName(i.ToString());
-                GeoJson.WriteRounded(w, features[i].GetProperty("geometry"));
+                if (fitted[i] == geometries[i]) GeoJson.WriteRounded(w, features[i].GetProperty("geometry"));
+                else GeoJson.Write(w, fitted[i], GeoJson.Decimals);
             }
             w.WriteEndObject();
         });
@@ -106,7 +109,24 @@ public static class BorderImporter
             ChangeYears = Timeline.ChangeYears(raw.Select(r => (r.From, r.To))),
             Borders = borders,
         }, Json));
-        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks");
+        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks, {fitted.Where((g, i) => g != geometries[i]).Count()} extended to the coast");
+    }
+
+    public static List<Polygon> ReadOcean(string file)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllBytes(file));
+        return doc.RootElement.GetProperty("features").EnumerateArray().SelectMany(f => OceanCutter.Cut(GeoJson.ToGeometry(f.GetProperty("geometry")))).ToList();
+    }
+
+    /// <summary>Lakes the size of Lake St. Clair and larger. Reservoirs are left out, because most of history never had them.</summary>
+    public static List<Polygon> ReadLakes(string file)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllBytes(file));
+        return doc.RootElement.GetProperty("features").EnumerateArray()
+            .Where(f => !GeoJson.IsEmpty(f.GetProperty("geometry")) && Text(f.GetProperty("properties"), "featurecla") != "Reservoir")
+            .Select(f => NetTopologySuite.Geometries.Utilities.GeometryFixer.Fix(GeoJson.ToGeometry(f.GetProperty("geometry"))))
+            .Where(g => g.Area * Math.Cos(g.Centroid.Y * Math.PI / 180) * 111.2 * 111.2 > 1000)
+            .SelectMany(OceanCutter.Cut).ToList();
     }
 
     private static string Text(JsonElement p, string name) =>

@@ -23,6 +23,16 @@ every Wikimedia map the snapshot cites. Maps that have not been looked up are re
 - `src/HistoryVisualized.Web` (C#) serves `wwwroot`. Nothing runs on the server, so that folder can go on any static web host.
 - `wwwroot/app.js` draws the globe with MapLibre GL JS (included, BSD-3-Clause).
 
+## Borders at the coast
+
+Cliopatria's borders were traced from coarse images, so many stop a few kilometers inland. The importer extends them to
+Natural Earth's shoreline, including natural lakes over 1,000 km² (`CoastFitter.cs`). The downloaded file is not changed.
+
+- Only gaps up to 25 km wide between a border and the water are filled. Wider ones may be real.
+- Nothing crosses water to land that the state does not hold, except to islets under 100 km² within 10 km of its shore.
+- Neighbors keep their own land.
+- The areas shown in km² are still Cliopatria's.
+
 ## City tables
 
 The importer writes two spreadsheets to `wwwroot/data/cities`: `populations.csv` and `capitals.csv`. Each row has its source
