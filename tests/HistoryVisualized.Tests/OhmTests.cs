@@ -8,6 +8,27 @@ public class OhmTests
     private static Dictionary<string, string> Tags(params string[] kv) =>
         kv.Chunk(2).ToDictionary(p => p[0], p => p[1]);
 
+    private static readonly CommonsLicenses Commons = new(new Dictionary<string, string>
+    {
+        ["Old atlas.jpg"] = "Public domain", ["New map.svg"] = "CC BY-SA 3.0", ["Credited.png"] = "CC BY 4.0",
+        ["Gone.png"] = CommonsLicenses.NotFound,
+    });
+
+    [Theory]
+    [InlineData("https://commons.wikimedia.org/wiki/File:Old_atlas.jpg", "CC0-1.0")]
+    [InlineData("https://en.wikipedia.org/wiki/Somewhere", "CC0-1.0")]
+    [InlineData("https://commons.wikimedia.org/wiki/File:Credited.png", "CC-BY-4.0")]
+    [InlineData("https://en.wikipedia.org/wiki/Trieste#/media/File:New_map.svg", null)]
+    [InlineData("https://upload.wikimedia.org/wikipedia/commons/4/4d/New%20map.svg", null)]
+    [InlineData("https://commons.wikimedia.org/wiki/File:Old_atlas.jpg;https://commons.wikimedia.org/wiki/File:new_map.svg", null)]
+    [InlineData("https://commons.wikimedia.org/wiki/File:Gone.png", null)]
+    [InlineData("https://commons.wikimedia.org/wiki/File:Never_looked_up.png", null)]
+    public void WikimediaMapsMustHaveAnAllowedLicense(string source, string? expected)
+    {
+        Assert.Equal(expected, OhmLicense.Resolve(Tags("source", source), Commons).License);
+        if (expected is null) Assert.Null(OhmLicense.Resolve(Tags("source", source, "license", "CC0"), Commons).License);
+    }
+
     [Theory]
     [InlineData("license", "CC0", "CC0-1.0")]
     [InlineData("licence", "CC0-1.0", "CC0-1.0")]
@@ -23,15 +44,15 @@ public class OhmTests
     [InlineData("source", "OSM Contributors", null)]
     [InlineData("source:name", "openstreetmap;https://example.org", null)]
     public void LicenseTags(string key, string value, string? expected) =>
-        Assert.Equal(expected, OhmLicense.Resolve(Tags(key, value)).License);
+        Assert.Equal(expected, OhmLicense.Resolve(Tags(key, value), Commons).License);
 
     [Fact]
     public void ConflictingLicenseTagsAreRefused() =>
-        Assert.Null(OhmLicense.Resolve(Tags("license", "CC0", "licence", "ODbL")).License);
+        Assert.Null(OhmLicense.Resolve(Tags("license", "CC0", "licence", "ODbL"), Commons).License);
 
     [Fact]
     public void ExplicitLicenseBeatsOpenStreetMapSource() =>
-        Assert.Equal("CC0-1.0", OhmLicense.Resolve(Tags("license", "CC0", "source", "OSM")).License);
+        Assert.Equal("CC0-1.0", OhmLicense.Resolve(Tags("license", "CC0", "source", "OSM"), Commons).License);
 
     [Theory]
     [InlineData("1798-03-04", 1798)]

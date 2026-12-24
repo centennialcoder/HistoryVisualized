@@ -3,17 +3,27 @@ using System.Text.Json;
 using HistoryVisualized.Import;
 
 // Usage: HistoryVisualized.Import [borders] [cities] [base] [relief]   (no names = everything)
+//        HistoryVisualized.Import commons   (after fetching new OpenHistoricalMap data: looks up the maps it cites)
 string root = AppContext.BaseDirectory;
 while (!File.Exists(Path.Combine(root, "HistoryVisualized.slnx")))
     root = Path.GetDirectoryName(root) ?? throw new DirectoryNotFoundException("Run this from inside the repository.");
 string raw = Path.Combine(root, "data", "raw");
 string data = Path.Combine(root, "src", "HistoryVisualized.Web", "wwwroot", "data");
 
+string ohm = Path.Combine(raw, "openhistoricalmap");
+string commonsFile = Path.Combine(root, "data", "commons-licenses.json");
+
+if (args is ["commons"])
+{
+    await CommonsLicenses.Update([Path.Combine(ohm, "central-europe.json"), Path.Combine(ohm, "cities.json")], commonsFile);
+    return 0;
+}
+
 var steps = new Dictionary<string, Action>
 {
     ["borders"] = () => BorderImporter.Run(Path.Combine(raw, "cliopatria", "cliopatria.geojson"),
-        Path.Combine(raw, "openhistoricalmap", "central-europe.json"), Path.Combine(data, "borders"), Path.Combine(data, "ohm")),
-    ["cities"] = () => OhmImporter.RunCities(Path.Combine(raw, "openhistoricalmap", "cities.json"), Path.Combine(data, "ohm"), -3400, 2024),
+        Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile), Path.Combine(data, "borders"), Path.Combine(data, "ohm")),
+    ["cities"] = () => OhmImporter.RunCities(Path.Combine(ohm, "cities.json"), CommonsLicenses.Load(commonsFile), Path.Combine(data, "ohm"), -3400, 2024),
     ["base"] = () => BaseImporter.Run(Path.Combine(raw, "natural-earth"), Path.Combine(data, "base")),
     ["relief"] = () => ReliefTiler.Run(Path.Combine(raw, "natural-earth", "NE2_HR_LC_SR_W", "NE2_HR_LC_SR_W.tif"), Path.Combine(data, "relief")),
 };

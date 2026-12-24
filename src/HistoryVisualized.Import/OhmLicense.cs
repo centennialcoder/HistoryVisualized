@@ -18,20 +18,39 @@ public static partial class OhmLicense
     };
 
     /// <summary>The license, or null with the reason why the element must not be used.</summary>
-    public static (string? License, string? Refusal) Resolve(IReadOnlyDictionary<string, string> tags)
+    public static (string? License, string? Refusal) Resolve(
+        IReadOnlyDictionary<string, string> tags, CommonsLicenses commons)
+    {
+        var (license, refusal) = FromTags(tags);
+        if (license is null) return (null, refusal);
+        foreach (var (key, value) in tags.Where(t => IsSourceKey(t.Key)))
+            foreach (string file in CommonsLicenses.FilesIn(value))
+            {
+                string? found = commons[file];
+                if (found is null || !Known.TryGetValue(Compact(found), out var map))
+                    return (null, $"based on a Wikimedia map with license '{found ?? "unknown, run the commons step"}'");
+                if (map == "CC-BY-4.0") license = map; // a free map leaves the entry's own license as it is
+            }
+        return (license, null);
+    }
+
+    public static bool IsSourceKey(string key) => key.StartsWith("source") || key == "attribution";
+
+    private static string Compact(string text) => new(text.ToLowerInvariant().Where(char.IsAsciiLetterOrDigit).ToArray());
+
+    private static (string? License, string? Refusal) FromTags(IReadOnlyDictionary<string, string> tags)
     {
         string? result = null;
         foreach (string key in LicenseKeys)
         {
             if (!tags.TryGetValue(key, out var text) || string.IsNullOrWhiteSpace(text)) continue;
-            string compact = new(text.ToLowerInvariant().Where(char.IsAsciiLetterOrDigit).ToArray());
-            if (!Known.TryGetValue(compact, out var license) || !Sources.IsAllowed(license))
+            if (!Known.TryGetValue(Compact(text), out var license) || !Sources.IsAllowed(license))
                 return (null, $"license '{text.Trim()}'");
             result = Strictest(result, license);
         }
         if (result is not null) return (result, null);
         foreach (var (key, value) in tags)
-            if ((key.StartsWith("source") || key == "attribution") && OpenStreetMap().IsMatch(value))
+            if (IsSourceKey(key) && OpenStreetMap().IsMatch(value))
                 return (null, "copied from OpenStreetMap without a license tag");
         return ("CC0-1.0", null);
     }

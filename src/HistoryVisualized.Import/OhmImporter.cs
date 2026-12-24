@@ -30,19 +30,20 @@ public static class OhmImporter
 
     private sealed record Way(Coordinate[] Line, Coordinate[] Full, string? License, string? Refusal, string[] Sources, string Credit);
 
-    public static (List<Shape> Shapes, List<Refusal> Refused, string Version) ReadBorders(string path, int firstYear, int lastYear)
+    public static (List<Shape> Shapes, List<Refusal> Refused, string Version) ReadBorders(
+        string path, CommonsLicenses commons, int firstYear, int lastYear)
     {
         using var doc = JsonDocument.Parse(File.ReadAllBytes(path));
         var elements = doc.RootElement.GetProperty("elements").EnumerateArray().ToLookup(e => e.GetProperty("type").GetString());
-        var ways = elements["way"].AsParallel().Select(ReadWay).ToDictionary(w => w.Id, w => w.Way);
+        var ways = elements["way"].AsParallel().Select(e => ReadWay(e, commons)).ToDictionary(w => w.Id, w => w.Way);
 
         var results = elements["relation"].AsParallel().AsOrdered()
-            .Select(r => ReadRelation(r, ways, firstYear, lastYear)).ToList();
+            .Select(r => ReadRelation(r, ways, commons, firstYear, lastYear)).ToList();
         var shapes = results.Where(r => r.Shape is not null).Select(r => r.Shape!).ToList();
         return (TrimOverlaps(shapes), results.Where(r => r.Refusal is not null).Select(r => r.Refusal!).ToList(), Version(doc));
     }
 
-    private static (long Id, Way Way) ReadWay(JsonElement e)
+    private static (long Id, Way Way) ReadWay(JsonElement e, CommonsLicenses commons)
     {
         var tags = Tags(e);
         var points = e.GetProperty("geometry").EnumerateArray().ToList();
@@ -51,7 +52,7 @@ public static class OhmImporter
             .Select(p => new Coordinate(p.GetProperty("lon").GetDouble(), p.GetProperty("lat").GetDouble())).ToArray();
         // Neighbors share the same line, so simplifying each line once cannot open gaps between them.
         var line = Simplify(full);
-        var (license, refusal) = OhmLicense.Resolve(tags);
+        var (license, refusal) = OhmLicense.Resolve(tags, commons);
         if (incomplete) (license, refusal) = (null, "has missing points");
         long id = e.GetProperty("id").GetInt64();
         string source = tags.GetValueOrDefault("source", "").Trim();
@@ -71,7 +72,7 @@ public static class OhmImporter
     }
 
     private static (Shape? Shape, Refusal? Refusal) ReadRelation(
-        JsonElement e, Dictionary<long, Way> ways, int firstYear, int lastYear)
+        JsonElement e, Dictionary<long, Way> ways, CommonsLicenses commons, int firstYear, int lastYear)
     {
         var tags = Tags(e);
         long id = e.GetProperty("id").GetInt64();
@@ -89,7 +90,7 @@ public static class OhmImporter
         int to = OhmDate.LastYear(end, country ? lastYear : LastTerritoryYear);
         if (from > to) return (null, null); // outside the shown period, or did not exist on any 1 July
 
-        var (license, refusal) = OhmLicense.Resolve(tags);
+        var (license, refusal) = OhmLicense.Resolve(tags, commons);
         if (license is null) return Refuse(refusal!);
         var outer = new HashSet<long>();
         var inner = new HashSet<long>();
@@ -103,6 +104,7 @@ public static class OhmImporter
         }
         var used = outer.Concat(inner).Distinct().Select(w => ways[w]).ToList();
         if (used.FirstOrDefault(w => w.License is null) is { } bad) return Refuse($"border line {bad.Refusal}");
+        string[] ownCredit = license == "CC-BY-4.0" ? [tags.GetValueOrDefault("attribution", tags.GetValueOrDefault("source", $"OpenHistoricalMap relation {id}"))] : [];
         foreach (var w in used) license = OhmLicense.Strictest(license, w.License!);
 
         var outers = Join(outer);
@@ -117,7 +119,7 @@ public static class OhmImporter
         var upstream = used.SelectMany(w => w.Sources).Concat(tags.TryGetValue("source", out var s) ? [s.Trim()] : [])
             .Distinct().Order().ToArray();
         return (new Shape(name, local, from, to, category, wikidata, id, shape, license, upstream,
-            used.Where(w => w.License == "CC-BY-4.0").Select(w => w.Credit).Distinct().ToArray()), null);
+            used.Where(w => w.License == "CC-BY-4.0").Select(w => w.Credit).Concat(ownCredit).Distinct().ToArray()), null);
 
         List<Coordinate[]>? Join(HashSet<long> ids)
         {
@@ -184,7 +186,7 @@ public static class OhmImporter
         foreach (var g in refused.GroupBy(r => r.Reason).OrderByDescending(g => g.Count())) Console.WriteLine($"  {g.Count()} refused: {g.Key}");
     }
 
-    public static void RunCities(string input, string output, int firstYear, int lastYear)
+    public static void RunCities(string input, CommonsLicenses commons, string output, int firstYear, int lastYear)
     {
         var source = Sources.OpenHistoricalMap;
         Sources.Require(source);
@@ -206,7 +208,7 @@ public static class OhmImporter
                 string record = $"node/{e.GetProperty("id").GetInt64()}";
                 string local = tags.GetValueOrDefault("name", "").Trim(), name = tags.GetValueOrDefault("name:en", local).Trim();
                 string? start = tags.GetValueOrDefault("start_date"), end = tags.GetValueOrDefault("end_date");
-                var (license, refusal) = OhmLicense.Resolve(tags);
+                var (license, refusal) = OhmLicense.Resolve(tags, commons);
                 if (name == "" || !OhmDate.IsValid(start) || end is not null && !OhmDate.IsValid(end)) refusal = "no usable name or date";
                 if (refusal is not null) { refused.Add(new Refusal(record, name, start ?? "", end ?? "", refusal)); continue; }
                 int from = Math.Max(firstYear, OhmDate.FirstYear(start!)), to = OhmDate.LastYear(end, lastYear);

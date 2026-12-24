@@ -38,7 +38,7 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, string output, string ohmOutput)
+    public static void Run(string input, string ohmInput, CommonsLicenses commons, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -58,7 +58,7 @@ public static class BorderImporter
         });
 
         int firstYear = raw.Min(r => r.From), lastYear = raw.Max(r => r.To);
-        var ohm = OhmImporter.ReadBorders(ohmInput, firstYear, lastYear);
+        var ohm = OhmImporter.ReadBorders(ohmInput, commons, firstYear, lastYear);
 
         // The same state gets the same color in both sources, matched by Wikidata id and then by name.
         var keys = raw.Select(r => DisplayName(r.Name)).Distinct().Select((n, i) => (n, i)).ToDictionary(x => x.n, x => x.i);
