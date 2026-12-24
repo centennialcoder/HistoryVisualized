@@ -10,7 +10,7 @@ public static class Sources
         "cliopatria", "Cliopatria", "0.2.2", "CC-BY-4.0",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://github.com/Seshat-Global-History-Databank/cliopatria",
-        "Historical borders: Cliopatria, Seshat Global History Databank, CC BY 4.0, modified (coordinates rounded, colors and label points added, borders aligned with Natural Earth's modern borders and coastline, and with OpenHistoricalMap; states of 2024, its last year, are assumed to continue unchanged)");
+        "Historical borders: Cliopatria, Seshat Global History Databank, CC BY 4.0, modified (coordinates rounded, colors and label points added, borders aligned with Natural Earth's modern borders, coastline and rivers, and with OpenHistoricalMap; states of 2024, its last year, are assumed to continue unchanged)");
 
     public static readonly DataSource NaturalEarth = new(
         "natural-earth", "Natural Earth", "5.1.2", "Public-Domain",

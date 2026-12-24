@@ -99,7 +99,7 @@ public sealed class CityTables
                 g.Select(c => new Figure(int.Parse(c[4]), (long)Number(c[5]), c[6] == "estimate", source, c[7], c[8])).OrderBy(f => f.Year).ToList());
         }).ToList();
 
-    private static string[] SplitCsv(string line)
+    public static string[] SplitCsv(string line)
     {
         var fields = new List<string>();
         var field = new StringBuilder();

@@ -63,14 +63,15 @@ for central Europe only. `BorderImporter.Run` does the following:
 1. **Read Cliopatria.** Some records are groups, such as "(Holy Roman Empire)". If their members are on the map at the same time,
    the group becomes an *umbrella*, drawn as a dashed outline.
 2. **Continue to today.** Cliopatria ends in 2024. States that still exist then are assumed to continue to `Timeline.LastShown`.
-3. **Align with modern borders** (`BorderSnapper.cs`).
-4. **Extend to the coast** (`CoastFitter.cs`).
-5. **Read the OHM borders** (`OhmImporter.cs`).
-6. **Choose colors** (`Palette.cs`).
-7. **Clean up states that both sources have** (`TwinFitter.cs`).
-8. **Write the files.**
+3. **Move borders onto rivers that used to be borders** (`RiverBorders.cs`).
+4. **Align with modern borders** (`BorderSnapper.cs`).
+5. **Extend to the coast** (`CoastFitter.cs`).
+6. **Read the OHM borders** (`OhmImporter.cs`).
+7. **Choose colors** (`Palette.cs`).
+8. **Clean up states that both sources have** (`TwinFitter.cs`).
+9. **Write the files.**
 
-Steps 3, 4 and 7 improve the rough outlines. They never change the downloaded files.
+Steps 3, 4, 5 and 8 improve the rough outlines. They never change the downloaded files.
 
 #### Aligning with modern borders: `BorderSnapper`
 
@@ -83,6 +84,15 @@ rebuilds all outlines from those decisions. Both neighbors always get the same a
 
 To replace an edge, it finds the shortest way along the modern border between the two places nearest to the edge's ends.
 Small areas that would be squashed keep their old outline.
+
+#### Rivers that used to be borders: `RiverBorders`
+
+`data/river-borders.csv` names the rivers, the years and the source. For each river, the code finds the way along Natural Earth's
+river lines between the listed points. `BorderSnapper` then moves the borders of those years onto it, with a wider reach (25 km),
+because a source says that the border was this river.
+
+A neighbor that outlives the listed years moves too if it shares the border, or a gap would open. Points on a listed river are then left alone when the
+borders are aligned with modern ones.
 
 #### Extending to the coast: `CoastFitter`
 
@@ -218,6 +228,7 @@ importer, also look at the map.
 |---|---|
 | The last year shown | `Timeline.LastShown` |
 | The population of a city outside Europe | `data/populations/cited.csv` (each line needs a citation) |
+| Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
 | How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |
 | The colors of states | `Palette.Build` |
@@ -229,7 +240,7 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 
 ## Known limits
 
-- Borders on rivers that are no longer borders, such as the Po, are as rough as Cliopatria unless OHM covers them.
+- Borders on rivers that are no longer borders are as rough as Cliopatria, unless OHM covers them or the river is in `river-borders.csv`.
 - At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
 - Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
 - After 2024 the borders are assumed, not known.

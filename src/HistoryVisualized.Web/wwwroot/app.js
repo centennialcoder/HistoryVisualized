@@ -359,6 +359,8 @@ const describeBorder = b => {
   if (b.folder === 'borders') parts.push(element('p', `${b.area.toLocaleString('en-US')} km²`));
   if (b.wikipedia) parts.push(link('Wikipedia', `https://en.wikipedia.org/wiki/${encodeURIComponent(b.wikipedia.replaceAll(' ', '_'))}`), element('p', ''));
   else if (/^Q\d+$/.test(b.wikidata)) parts.push(link('Wikidata', `https://www.wikidata.org/wiki/${b.wikidata}`), element('p', ''));
+  for (const r of (b.rivers ?? []).map(i => index.rivers[i]).filter(r => r.from <= year && year <= r.to))
+    parts.push(element('p', `River border, ${r.name}: `, { className: 'upstream' })), parts.at(-1).append(link(r.citation, r.url));
   if (b.upstream?.length) {
     const more = b.upstream.length > 3 ? ` and ${b.upstream.length - 3} more` : '';
     parts.push(element('p', `Based on: ${b.upstream.slice(0, 3).map(i => detail.upstream[i]).join('; ')}${more}`, { className: 'upstream' }));

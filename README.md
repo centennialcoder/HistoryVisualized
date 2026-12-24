@@ -65,7 +65,17 @@ Natural Earth's shoreline, including natural lakes over 1,000 km² (`CoastFitter
 
 Many old borders ran where a border runs today, often along a river. Where one of Cliopatria's borders stays within 12 km of
 Natural Earth's exact modern border for at least 20 km, the importer moves it onto that line (`BorderSnapper.cs`).
-Both neighbors move together. A river that is no longer a border, such as the Po, is not matched.
+Both neighbors move together. A river that is no longer a border, such as the Po, is handled by the list below.
+
+## Rivers that used to be borders
+
+`data/river-borders.csv` lists rivers that were borders in the past but are not today, such as the Po from 1815 to 1859. Each line gives
+the years, a few points along the river, and the treaty or article that names it. In those years, rough borders within 25 km of the river
+are moved onto its exact course from Natural Earth. The popup of a moved border names the source.
+
+To add a river, add a line and run the `borders` step. The import stops if a line has no source, or if its points are not on one connected river.
+Only add rivers where Cliopatria's border really is close by. The Mississippi, for example, is left out: before 1803, Cliopatria
+draws the land each power actually held, far from the river.
 
 ## States that both sources know
 

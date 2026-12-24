@@ -47,6 +47,7 @@ var steps = new Dictionary<string, Action>
         Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile),
         Path.Combine(raw, "natural-earth", "ne_10m_ocean.geojson"), Path.Combine(raw, "natural-earth", "ne_10m_lakes.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_admin_0_boundary_lines_land.geojson"),
+        Path.Combine(root, "data", "river-borders.csv"), Path.Combine(raw, "natural-earth", "ne_10m_rivers_lake_centerlines.geojson"),
         Path.Combine(data, "borders"), Path.Combine(data, "ohm")),
     ["cities"] = () => CityImporter.Run(ohm, cliopatria, Path.Combine(raw, "buringh", "european-urban-population.tab"),
         Path.Combine(root, "data", "buringh-corrections.csv"), Path.Combine(root, "data", "populations"), wikidataFile,

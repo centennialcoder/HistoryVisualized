@@ -16,9 +16,9 @@ public sealed class BorderSnapper
 {
     public const double NearKm = 12, RunKm = 20;
     private const double StepKm = 10;             // long edges are looked at in steps of about this length
-    private const double DetourKm = 15;           // the exact line may not stray farther than this from the edge it replaces
     private const double MinRatio = 0.5, MaxRatio = 2; // length along the exact line, compared with the rough border
     private const double MaxAreaChange = 0.4;     // a small area that would change more than this keeps its outline
+    private const double SameLineKm = 3;
     private const double Tolerance = 0.01;        // degrees, about 1 km
     private const double KmPerDegree = 111.2;
 
@@ -26,13 +26,16 @@ public sealed class BorderSnapper
     private sealed record Trace(Coordinate[] Between, double Km);
     private readonly record struct Edge(Coordinate A, Coordinate B);
 
+    private readonly double near;
+    private double DetourKm => near * 1.25; // the exact line may not stray farther than this from the edge it replaces
     private readonly List<Coordinate> nodes = [];
     private readonly List<List<(int To, double Km)>> links = [];
     private readonly STRtree<(int A, int B)> tree = new();
 
     /// <param name="lines">Exact borders. Lines that meet must share the point where they meet.</param>
-    public BorderSnapper(IEnumerable<LineString> lines)
+    public BorderSnapper(IEnumerable<LineString> lines, double nearKm = NearKm)
     {
+        near = nearKm;
         var ids = new Dictionary<Coordinate, int>();
         int Node(Coordinate c)
         {
@@ -69,13 +72,24 @@ public sealed class BorderSnapper
     }
 
     /// <summary>Returns the moved shapes. A shape that needs no change comes back as the same object.</summary>
-    public Geometry[] Snap(IReadOnlyList<Geometry> shapes)
+    /// <param name="settled">Points that are already exact. They move only if they lie on nearly the same line.</param>
+    public Geometry[] Snap(IReadOnlyList<Geometry> shapes, IReadOnlySet<Coordinate>? settled = null)
     {
         // Every ring as points at most StepKm apart. The points added here depend only on the edge, not on whose border it is.
         var rings = shapes.AsParallel().AsOrdered().Select(g => Polygons(g)
             .Select(p => p.InteriorRings.Prepend(p.ExteriorRing).Select(r => Split(r.Coordinates)).ToArray()).ToArray()).ToArray();
+        var fixedPoints = new HashSet<Coordinate>(settled ?? new HashSet<Coordinate>());
+        if (settled is not null)
+            foreach (var (points, added) in rings.SelectMany(p => p).SelectMany(p => p))
+                for (int i = 1, last = 0; i < points.Length; i++)
+                {
+                    if (added[i]) continue;
+                    // The points added between two settled ones are settled too.
+                    if (i > last + 1 && settled.Contains(points[last]) && settled.Contains(points[i])) fixedPoints.UnionWith(points[(last + 1)..i]);
+                    last = i;
+                }
         var spots = rings.SelectMany(p => p).SelectMany(p => p).SelectMany(r => r.Points).Distinct().AsParallel()
-            .Select(c => (c, Spot: Nearest(c))).Where(x => x.Spot is not null).ToDictionary(x => x.c, x => x.Spot!);
+            .Select(c => (c, Spot: Nearest(c))).Where(x => x.Spot is not null && (x.Spot.Km <= SameLineKm || !fixedPoints.Contains(x.c))).ToDictionary(x => x.c, x => x.Spot!);
         var traces = rings.SelectMany(p => p).SelectMany(p => p).SelectMany(r => Edges(r.Points)).Distinct()
             .Where(e => spots.ContainsKey(e.A) && spots.ContainsKey(e.B)).AsParallel()
             .Select(e => (e, Trace: Follow(e, spots[e.A], spots[e.B]))).Where(x => x.Trace is not null).ToDictionary(x => x.e, x => x.Trace!);
@@ -164,7 +178,7 @@ public sealed class BorderSnapper
 
     private Spot? Nearest(Coordinate c)
     {
-        double lon = NearKm / KmPerDegree / Squeeze(c.Y), lat = NearKm / KmPerDegree;
+        double lon = near / KmPerDegree / Squeeze(c.Y), lat = near / KmPerDegree;
         Spot? best = null;
         foreach (var (a, b) in tree.Query(new Envelope(c.X - lon, c.X + lon, c.Y - lat, c.Y + lat)))
         {
@@ -173,7 +187,7 @@ public sealed class BorderSnapper
             double t = Math.Clamp(((c.X - p.X) * s * dx + (c.Y - p.Y) * dy) / (dx * dx + dy * dy), 0, 1);
             var on = t == 0 ? p : t == 1 ? q : new Coordinate(p.X + t * (q.X - p.X), p.Y + t * (q.Y - p.Y));
             double km = Km(c, on);
-            if (km <= NearKm && (best is null || km < best.Km)) best = new Spot(on, a, b, km);
+            if (km <= near && (best is null || km < best.Km)) best = new Spot(on, a, b, km);
         }
         return best;
     }
@@ -182,7 +196,7 @@ public sealed class BorderSnapper
     private Trace? Follow(Edge edge, Spot a, Spot b)
     {
         if ((a.A, a.B) == (b.A, b.B)) return new Trace([], Km(a.Point, b.Point));
-        double limit = MaxRatio * Length(edge) + 2 * NearKm;
+        double limit = MaxRatio * Length(edge) + 2 * near;
         var cost = new Dictionary<int, double>();
         var previous = new Dictionary<int, int>();
         var queue = new PriorityQueue<int, double>();
@@ -236,7 +250,7 @@ public sealed class BorderSnapper
     private static double Length(Edge e) => Km(e.A, e.B);
     private static double Area(Coordinate[] ring) => ring.Length < 4 ? 0 : Math.Abs(NetTopologySuite.Algorithm.Area.OfRing(ring));
     private static double Squeeze(double lat) => Math.Max(0.1, Math.Cos(lat * Math.PI / 180));
-    private static double Km(Coordinate a, Coordinate b) =>
+    public static double Km(Coordinate a, Coordinate b) =>
         KmPerDegree * Math.Sqrt(Math.Pow((a.X - b.X) * Squeeze((a.Y + b.Y) / 2), 2) + Math.Pow(a.Y - b.Y, 2));
 
     private static double FromEdge(Coordinate c, Edge e)

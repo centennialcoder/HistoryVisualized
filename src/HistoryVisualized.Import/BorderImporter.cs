@@ -6,7 +6,7 @@ namespace HistoryVisualized.Import;
 
 public sealed record Border(
     int Id, string Name, int From, int To, bool Umbrella, string Color, double[] Label, double Area,
-    string Wikipedia, string Wikidata, int Chunk, string Source, string SourceVersion, string License);
+    string Wikipedia, string Wikidata, int Chunk, string Source, string SourceVersion, string License, int[]? Rivers = null);
 
 /// <summary>Turns the Cliopatria file into an index of records plus geometry chunks ordered by start year.</summary>
 public static class BorderImporter
@@ -38,7 +38,7 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string modernBorders, string output, string ohmOutput)
+    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string modernBorders, string riverList, string riverLines, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -58,7 +58,9 @@ public static class BorderImporter
             var g = geometries[i] = GeoJson.ToGeometry(features[i].GetProperty("geometry"));
             shapes[i] = (g.EnvelopeInternal, GeoJson.LabelPoint(g));
         });
-        var snapped = new BorderSnapper(BorderSnapper.ReadLines(modernBorders)).Snap(geometries);
+        var rivers = RiverBorders.ReadList(File.ReadLines(riverList));
+        var (onRivers, riverPoints, riversOf) = RiverBorders.Fit(geometries, raw.Select(r => (r.From, r.To)).ToList(), rivers, RiverBorders.Trace(rivers, BorderSnapper.ReadLines(riverLines)));
+        var snapped = new BorderSnapper(BorderSnapper.ReadLines(modernBorders)).Snap(onRivers, riverPoints);
         var fitted = CoastFitter.Extend(raw.Select((r, i) => new CoastFitter.Shape(snapped[i], r.From, r.To, shapes[i].Label)).ToArray(), [.. ReadOcean(ocean), .. ReadLakes(lakes)]);
 
         int firstYear = raw.Min(r => r.From), lastYear = raw.Max(r => r.To);
@@ -96,7 +98,8 @@ public static class BorderImporter
             [Math.Round(shapes[i].Label.X, 3), Math.Round(shapes[i].Label.Y, 3)],
             Math.Round(props[i].GetProperty("Area").GetDouble()),
             Text(props[i], "Wikipedia"), Text(props[i], "Wikidata"), id / ChunkSize,
-            source.Id, source.Version, source.License);
+            source.Id, source.Version, source.License,
+            riversOf[i].Where(n => rivers[n].From <= p.To && rivers[n].To >= p.From).ToArray() is { Length: > 0 } list ? list : null);
         }).ToArray();
 
         Directory.CreateDirectory(output);
@@ -121,9 +124,10 @@ public static class BorderImporter
             LastYear = lastYear,
             SourceLastYear = sourceLastYear,
             ChangeYears = Timeline.ChangeYears(pieces.Select(p => (p.From, p.To))),
+            Rivers = rivers.Select(r => new { r.Name, r.From, r.To, r.Citation, r.Url }),
             Borders = borders,
         }, Json));
-        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks, {snapped.Where((g, i) => g != geometries[i]).Count()} aligned with modern borders, {fitted.Where((g, i) => g != snapped[i]).Count()} extended to the coast, {borders.Length - raw.Length} split beside detailed borders");
+        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks, {onRivers.Where((g, i) => g != geometries[i]).Count()} moved onto listed rivers, {snapped.Where((g, i) => g != onRivers[i]).Count()} aligned with modern borders, {fitted.Where((g, i) => g != snapped[i]).Count()} extended to the coast, {borders.Length - raw.Length} split beside detailed borders");
     }
 
     public static List<Polygon> ReadOcean(string file)
