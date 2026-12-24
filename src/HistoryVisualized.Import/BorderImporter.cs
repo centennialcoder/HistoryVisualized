@@ -38,7 +38,7 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string output, string ohmOutput)
+    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string modernBorders, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -57,20 +57,22 @@ public static class BorderImporter
             var g = geometries[i] = GeoJson.ToGeometry(features[i].GetProperty("geometry"));
             shapes[i] = (g.EnvelopeInternal, GeoJson.LabelPoint(g));
         });
-        var fitted = CoastFitter.Extend(raw.Select((r, i) => new CoastFitter.Shape(geometries[i], r.From, r.To, shapes[i].Label)).ToArray(), [.. ReadOcean(ocean), .. ReadLakes(lakes)]);
+        var snapped = new BorderSnapper(BorderSnapper.ReadLines(modernBorders)).Snap(geometries);
+        var fitted = CoastFitter.Extend(raw.Select((r, i) => new CoastFitter.Shape(snapped[i], r.From, r.To, shapes[i].Label)).ToArray(), [.. ReadOcean(ocean), .. ReadLakes(lakes)]);
 
         int firstYear = raw.Min(r => r.From), lastYear = raw.Max(r => r.To);
         var ohm = OhmImporter.ReadBorders(ohmInput, commons, firstYear, lastYear);
 
         // The same state gets the same color in both sources, matched by Wikidata id and then by name.
         var keys = raw.Select(r => DisplayName(r.Name)).Distinct().Select((n, i) => (n, i)).ToDictionary(x => x.n, x => x.i);
-        var byWikidata = new Dictionary<string, int>();
-        for (int i = 0; i < raw.Length; i++)
-            if (Text(props[i], "Wikidata") is { Length: > 0 } q) byWikidata.TryAdd(q, keys[DisplayName(raw[i].Name)]);
+        // Several records can have the same id, such as a state before and after it became independent.
+        var byWikidata = raw.Select((r, i) => (Record: r, Id: Text(props[i], "Wikidata"))).Where(x => x.Id != "").ToLookup(x => x.Id, x => x.Record);
         var ohmKeys = ohm.Shapes.Select(s =>
         {
-            if (byWikidata.TryGetValue(s.Wikidata, out int key)) return key;
-            if (!keys.TryGetValue(s.Name, out key)) keys[s.Name] = key = keys.Count;
+            var same = byWikidata[s.Wikidata].OrderByDescending(r => DisplayName(r.Name) == s.Name)
+                .ThenByDescending(r => Math.Min(r.To, s.To) - Math.Max(r.From, s.From)).FirstOrDefault();
+            if (same is not null) return keys[DisplayName(same.Name)];
+            if (!keys.TryGetValue(s.Name, out int key)) keys[s.Name] = key = keys.Count;
             return key;
         }).ToArray();
         var areas = raw.Select((r, i) => new Palette.Area(keys[DisplayName(r.Name)], r.From, r.To,
@@ -80,25 +82,35 @@ public static class BorderImporter
         var colors = Palette.Assign(keys.Count, areas.ToArray());
         OhmImporter.WriteBorders(ohm.Shapes, ohm.Refused, ohm.Version, ohmKeys.Select(k => colors[k]).ToArray(), ohmOutput);
 
-        var borders = raw.Select((r, i) => new Border(i, DisplayName(r.Name), r.From, r.To, umbrella[i],
+        var pieces = TwinFitter.Fit(
+            raw.Select((r, i) => new TwinFitter.State(DisplayName(r.Name), Text(props[i], "Wikidata"), r.From, r.To, fitted[i], !umbrella[i], snapped[i])).ToList(),
+            ohm.Shapes.Where(s => s.Kind == "country").Select(s => new TwinFitter.State(s.Name, s.Wikidata, s.From, s.To, s.Geometry)).ToList())
+            .OrderBy(p => p.From).ToArray();
+
+        var borders = pieces.Select((p, id) =>
+        {
+            var (i, r) = (p.Index, raw[p.Index]);
+            return new Border(id, DisplayName(r.Name), p.From, p.To, umbrella[i],
             colors[keys[DisplayName(r.Name)]],
             [Math.Round(shapes[i].Label.X, 3), Math.Round(shapes[i].Label.Y, 3)],
             Math.Round(props[i].GetProperty("Area").GetDouble()),
-            Text(props[i], "Wikipedia"), Text(props[i], "Wikidata"), i / ChunkSize,
-            source.Id, source.Version, source.License)).ToArray();
+            Text(props[i], "Wikipedia"), Text(props[i], "Wikidata"), id / ChunkSize,
+            source.Id, source.Version, source.License);
+        }).ToArray();
 
         Directory.CreateDirectory(output);
-        int chunks = (features.Length + ChunkSize - 1) / ChunkSize;
+        int chunks = (pieces.Length + ChunkSize - 1) / ChunkSize;
         Parallel.For(0, chunks, c =>
         {
             using var file = File.Create(Path.Combine(output, $"{c}.json"));
             using var w = new Utf8JsonWriter(file);
             w.WriteStartObject();
-            for (int i = c * ChunkSize; i < Math.Min(features.Length, (c + 1) * ChunkSize); i++)
+            for (int i = c * ChunkSize; i < Math.Min(pieces.Length, (c + 1) * ChunkSize); i++)
             {
                 w.WritePropertyName(i.ToString());
-                if (fitted[i] == geometries[i]) GeoJson.WriteRounded(w, features[i].GetProperty("geometry"));
-                else GeoJson.Write(w, fitted[i], GeoJson.Decimals);
+                var (index, geometry) = (pieces[i].Index, pieces[i].Geometry);
+                if (geometry == geometries[index]) GeoJson.WriteRounded(w, features[index].GetProperty("geometry"));
+                else GeoJson.Write(w, Shapes.Areas(geometry), GeoJson.Decimals);
             }
             w.WriteEndObject();
         });
@@ -106,10 +118,10 @@ public static class BorderImporter
         {
             FirstYear = firstYear,
             LastYear = lastYear,
-            ChangeYears = Timeline.ChangeYears(raw.Select(r => (r.From, r.To))),
+            ChangeYears = Timeline.ChangeYears(pieces.Select(p => (p.From, p.To))),
             Borders = borders,
         }, Json));
-        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks, {fitted.Where((g, i) => g != geometries[i]).Count()} extended to the coast");
+        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks, {snapped.Where((g, i) => g != geometries[i]).Count()} aligned with modern borders, {fitted.Where((g, i) => g != snapped[i]).Count()} extended to the coast, {borders.Length - raw.Length} split beside detailed borders");
     }
 
     public static List<Polygon> ReadOcean(string file)

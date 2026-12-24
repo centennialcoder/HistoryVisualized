@@ -58,6 +58,18 @@ Natural Earth's shoreline, including natural lakes over 1,000 km² (`CoastFitter
 - Neighbors keep their own land.
 - The areas shown in km² are still Cliopatria's.
 
+## Borders that still exist today
+
+Many old borders ran where a border runs today, often along a river. Where one of Cliopatria's borders stays within 12 km of
+Natural Earth's exact modern border for at least 20 km, the importer moves it onto that line (`BorderSnapper.cs`).
+Both neighbors move together. A river that is no longer a border, such as the Po, is not matched.
+
+## States that both sources know
+
+OpenHistoricalMap's detailed borders are drawn over Cliopatria's rough ones. Where the rough version of the same state sticks out in a
+strip up to 25 km wide, the strip goes to the rough neighbor beside it (`TwinFitter.cs`). Wider areas stay, because only Cliopatria may have them.
+A record is split into several where this applies to only some of its years.
+
 ## City tables
 
 The importer writes two spreadsheets to `wwwroot/data/cities`: `populations.csv` and `capitals.csv`. Each row has its source
