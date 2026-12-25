@@ -43,6 +43,25 @@ dotnet run --project src/HistoryVisualized.Web
 `dotnet run -c Release --project src/HistoryVisualized.Import -- pack` writes `dist/map-data.zip`, with the credits in `data/CREDITS.txt`.
 Attach that file to a GitHub release. Run it again after every import that should be published.
 
+### Putting it on the web
+
+`tools/deploy.ps1` publishes `wwwroot`, with the map data, to [Cloudflare Pages](https://pages.cloudflare.com/). It needs [Node.js](https://nodejs.org) (LTS)
+and a free Cloudflare account. Once only:
+
+```powershell
+npx.cmd wrangler@4 login
+npx.cmd wrangler@4 pages project create historyvisualized --production-branch main --force
+```
+
+Then, after every change or import that should go online:
+
+```powershell
+./tools/deploy.ps1
+```
+
+`./tools/deploy.ps1 -Local` serves the site at http://localhost:8788 the way Cloudflare does, without publishing.
+To use your own domain, add it in the Cloudflare dashboard under the project's Custom domains.
+
 ## How it fits together
 
 - `src/HistoryVisualized.Import` (C#) turns the downloaded data into small files under `wwwroot/data`.
