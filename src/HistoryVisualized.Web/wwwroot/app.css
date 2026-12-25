@@ -3,6 +3,8 @@
 html, body { margin: 0; height: 100%; overflow: hidden; background: #05080d; color: #eef2f6; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
 #map { position: absolute; inset: 0; }
 #year { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 38px; font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px #000, 0 0 2px #000; pointer-events: none; white-space: nowrap; }
+#status { position: absolute; z-index: 10; top: 45%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: min(420px, 90vw); padding: 12px 18px; background: #18202c; border: 1px solid var(--line); border-radius: 8px; text-align: center; overflow-wrap: anywhere; }
+#status.failed { border-color: #d9654f; }
 #layers { position: absolute; top: 12px; left: 12px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 #layers summary { cursor: pointer; font-weight: 600; }
 #layers label { display: block; margin-top: 6px; }
@@ -31,7 +33,7 @@ a { color: #8fc3ff; }
 .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #18202c; }
 .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #18202c; }
 .maplibregl-ctrl-bottom-right { bottom: 118px; }
-@media (max-width: 700px) { #year { top: auto; bottom: 150px; font-size: 28px; } .maplibregl-ctrl-bottom-right { bottom: 160px; } #ticks span:nth-child(even) { display: none; } }
+@media (max-width: 700px) { #year { top: auto; bottom: calc(var(--controls, 130px) + 16px); font-size: 28px; } .maplibregl-ctrl-bottom-right { bottom: calc(var(--controls, 130px) + 58px); } #ticks span:nth-child(even) { display: none; } }
 .maplibregl-popup-content { max-height: 60vh; overflow-y: auto; overflow-wrap: anywhere; }
 .upstream { font-size: 12px; opacity: .75; }
 #about { max-height: 80vh; overflow-y: auto; overflow-wrap: anywhere; }

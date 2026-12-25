@@ -164,7 +164,7 @@ There is no framework and no build step. The browser runs these files as they ar
 
 | File | What it does |
 |---|---|
-| `index.html`, `app.css` | The page: map, year, layer panel, buttons and slider |
+| `index.html`, `app.css` | The page: map, year, layer panel, buttons and slider. Also says when the map is loading or cannot start |
 | `app.js` | Almost everything: map setup, showing a year, playback, popups |
 | `cities.js` | Decides which cities matter most in a year |
 | `timeline.js` | Year arithmetic, reading typed years, and the slider scale |

@@ -11,6 +11,7 @@
 <body>
   <main id="map"></main>
   <div id="year" aria-live="off"></div>
+  <div id="status" role="status">Loading map…</div>
 
   <details id="layers" open>
     <summary>Layers</summary>
@@ -56,6 +57,22 @@
     <p>Map drawing: <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a>, BSD-3-Clause.</p>
     <form method="dialog"><button>Close</button></form>
   </dialog>
-  <script type="module" src="app.js"></script>
+  <script>
+    // Kept out of app.js, so it can still say what is wrong when a browser cannot run that file.
+    (function () {
+      var status = document.getElementById('status');
+      function fail(text, error) {
+        status.textContent = text + (error ? ' (' + (error.message || error) + ')' : '');
+        status.className = 'failed';
+        if (error) console.error(error);
+      }
+      if (!document.createElement('canvas').getContext('webgl2'))
+        return fail('This browser cannot show the globe, because 3D graphics (WebGL 2) are missing or turned off. '
+          + 'Update the browser, turn on graphics acceleration in its settings, or try another browser.');
+      import('./app.js').then(function () { status.remove(); }, function (error) {
+        fail('The map could not start. Reload the page. If that does not help, update the browser or try another one.', error);
+      });
+    })();
+  </script>
 </body>
 </html>

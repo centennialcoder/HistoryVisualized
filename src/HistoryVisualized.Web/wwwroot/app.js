@@ -110,6 +110,9 @@ const map = new maplibregl.Map({
 map.addControl(new maplibregl.NavigationControl(), 'top-right');
 map.addControl(new maplibregl.ScaleControl(), 'bottom-right');
 
+// The buttons wrap on narrow screens, so app.css needs the panel's real height to keep the year above it.
+new ResizeObserver(() => document.documentElement.style.setProperty('--controls', `${$('controls').offsetHeight}px`)).observe($('controls'));
+
 /** Draws a dot or star at twice its size, so it stays sharp on dense screens. */
 function drawIcon(points) {
   const canvas = Object.assign(document.createElement('canvas'), { width: 32, height: 32 });
