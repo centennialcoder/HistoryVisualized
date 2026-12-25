@@ -184,6 +184,9 @@ The map is a stack of layers. The order matters, because later layers cover earl
 7. Modern borders and cities, if turned on
 8. City and state names
 
+Where both sources outline the same empire, `oneOutline` in `app.js` picks one: Cliopatria's while Cliopatria also colors the empire
+as one state, and otherwise OHM's. `clearSpot` moves the empire's name to where no detailed state covers it.
+
 State colors are solid, so detailed borders fully hide the rough ones below. The second relief picture brings the mountains and the sea floor back on top.
 The "Color strength" slider changes how see-through that picture is. It shows no lakes, so lakes lie above it, tinted to match the sea.
 

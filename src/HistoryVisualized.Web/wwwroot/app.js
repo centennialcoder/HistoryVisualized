@@ -75,7 +75,7 @@ const map = new maplibregl.Map({
       { id: 'umbrella-fill', type: 'fill', source: 'borders', filter: ['==', ['get', 'kind'], 'umbrella'], paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.33, 'fill-antialias': false } },
       { id: 'polity-fill', type: 'fill', source: 'borders', filter: ['==', ['get', 'kind'], 'country'], layout: { 'fill-sort-key': ['-', 0, ['get', 'area']] }, paint: { 'fill-color': ['get', 'color'], 'fill-antialias': false } },
       { id: 'polity-line', type: 'line', source: 'borders', filter: ['==', ['get', 'kind'], 'country'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#000000', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.7, 4, 1.4, 8, 2.6] } },
-      { id: 'umbrella-line', type: 'line', source: 'borders', filter: ['==', ['get', 'kind'], 'umbrella'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#6b0014', 'line-dasharray': [3, 2], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 4, 2, 8, 3.2] } },
+      { id: 'umbrella-line', type: 'line', source: 'borders', filter: ['all', ['==', ['get', 'kind'], 'umbrella'], ['get', 'outline']], layout: { 'line-join': 'round' }, paint: { 'line-color': '#6b0014', 'line-dasharray': [3, 2], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 4, 2, 8, 3.2] } },
       { id: 'detail-fill', type: 'fill', source: 'detail', filter: ['==', ['get', 'kind'], 'country'], layout: { 'fill-sort-key': ['-', 0, ['get', 'area']] }, paint: { 'fill-color': ['get', 'color'], 'fill-antialias': false } },
       { id: 'detail-line', type: 'line', source: 'detail', filter: ['==', ['get', 'kind'], 'country'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#000000', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.7, 4, 1.4, 8, 2.6] } },
       { id: 'territory-fill', type: 'fill', source: 'detail', filter: ['==', ['get', 'kind'], 'territory'], layout: { 'fill-sort-key': ['-', 0, ['get', 'area']] }, paint: { 'fill-color': ['get', 'color'], 'fill-antialias': false } },
@@ -206,6 +206,38 @@ function withoutProvinces(active, shapeOf) {
   return active.filter(b => b.kind !== 'territory' || !isProvince(b));
 }
 
+/**
+ * Where both sources outline the same empire, only one outline is drawn. Cliopatria's is kept while Cliopatria also colors the
+ * empire as one state, so the line follows the color. Otherwise the detailed one is kept: Cliopatria's then covers only minor states.
+ */
+function oneOutline(active) {
+  const names = (folder, kind) => new Set(active.filter(b => b.folder === folder && b.kind === kind).map(b => b.name));
+  const colored = names('borders', 'country'), rough = names('borders', 'umbrella');
+  const kept = active.filter(b => !(b.folder === 'ohm' && b.kind === 'umbrella' && colored.has(b.name) && rough.has(b.name)));
+  const detailed = new Set(kept.filter(b => b.folder === 'ohm' && b.kind === 'umbrella').map(b => b.name));
+  for (const b of kept) b.outline = b.folder === 'ohm' || !detailed.has(b.name);
+  return kept;
+}
+
+const empireNames = new Set(detail.borders.filter(b => b.kind === 'umbrella').map(b => b.name));
+
+/** The point of an empire that is farthest from its edges and from the detailed states drawn over it. */
+function clearSpot(empire, shape, isCovered) {
+  if (!isCovered(empire.label)) return empire.label;
+  const [west, south, east, north] = boxOf(shape), size = 24, narrow = Math.cos((south + north) / 2 * Math.PI / 180);
+  const clear = [], blocked = [];
+  for (let i = -1; i <= size; i++) for (let j = -1; j <= size; j++) {
+    const point = [west + (i + 0.5) / size * (east - west), south + (j + 0.5) / size * (north - south)];
+    (covers(empire, shape, point) && !isCovered(point) ? clear : blocked).push(point);
+  }
+  let best = empire.label, most = 0;
+  for (const p of clear) {
+    const room = Math.min(...blocked.map(q => Math.hypot((p[0] - q[0]) * narrow, p[1] - q[1])));
+    if (room > most) [best, most] = [p, room];
+  }
+  return best;
+}
+
 let year = null;
 let shown = '';
 let request = 0;
@@ -232,23 +264,26 @@ async function showYear(newYear) {
   shown = key;
   popup?.remove(); // it described borders that are no longer shown
   const shapeOf = b => loaded.get(chunkOf(b))[b.id];
-  active = withoutProvinces(active, shapeOf);
+  active = oneOutline(withoutProvinces(active, shapeOf));
   const features = folder => collection(active.filter(b => b.folder === folder).map(b => ({
-    type: 'Feature', geometry: shapeOf(b), properties: { key: b.key, color: b.color, kind: b.kind, area: b.area },
+    type: 'Feature', geometry: shapeOf(b), properties: { key: b.key, color: b.color, kind: b.kind, area: b.area, outline: b.outline },
   })));
   map.getSource('borders').setData(features('borders'));
   map.getSource('detail').setData(features('ohm'));
 
   // One label per state: skip rough borders hidden under detailed ones, and umbrellas named like a member.
+  // An empire keeps its name, because the detailed states over it are its members.
   const detailed = active.filter(b => b.folder === 'ohm');
   const cover = detailed.filter(b => b.kind !== 'umbrella');
   const members = new Set(active.filter(b => b.kind !== 'umbrella').map(b => b.name));
   const detailedNames = new Set(detailed.map(b => b.name));
+  const isCovered = point => cover.some(d => covers(d, shapeOf(d), point));
   const labeled = active.filter(b => b.folder === 'ohm'
     ? b.kind !== 'umbrella' || !members.has(b.name)
-    : !detailedNames.has(b.name) && !(b.kind === 'umbrella' && members.has(b.name)) && !cover.some(d => covers(d, shapeOf(d), b.label)));
+    : !detailedNames.has(b.name) && !(b.kind === 'umbrella' && members.has(b.name)) && (empireNames.has(b.name) || !isCovered(b.label)));
   map.getSource('names').setData(collection(labeled.map(b => ({
-    type: 'Feature', geometry: { type: 'Point', coordinates: b.label }, properties: { name: b.name, area: b.area },
+    type: 'Feature', geometry: { type: 'Point', coordinates: b.folder === 'borders' && empireNames.has(b.name) ? clearSpot(b, shapeOf(b), isCovered) : b.label },
+    properties: { name: b.name, area: b.area },
   }))));
   return true;
 }
