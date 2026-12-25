@@ -63,9 +63,17 @@ Natural Earth's shoreline, including natural lakes over 1,000 km² (`CoastFitter
 
 ## Lakes that changed
 
-Until 1986 the map shows the Aral Sea at its full size of the 1960s, and from 1987, when it split in two, what is left of it today
-(`DatedLakes.cs`). Both outlines come from Natural Earth. The real sea shrank step by step, but there are no free outlines for the years between.
-Borders before 1987 reach the old shore. After that, the dried seabed is divided along the exact modern border.
+Some lakes appear only in the years they existed (`DatedLakes.cs`, which also names the sources of the years):
+
+| Lake | Full size shown | After that |
+|---|---|---|
+| Aral Sea | until 1986 | what is left of it today |
+| Lake Chad | until 1973 | what is left of it today |
+| Lop Nur | until 470, and from 1921 to 1963 | dry |
+| Lake Texcoco, with the lakes joined to it | until 1899 | drained |
+
+All outlines come from Natural Earth. The real lakes shrank step by step, but there are no free outlines for the years between.
+Borders before 1987 reach the old shore of the Aral Sea. After that, its dried bed is divided along the exact modern border.
 
 ## Borders that still exist today
 

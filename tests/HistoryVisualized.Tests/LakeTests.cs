@@ -9,7 +9,7 @@ public class LakeTests
     private static Geometry Box(double x1, double x2, double y1, double y2) =>
         GeometryFactory.Default.ToGeometry(new Envelope(x1, x2, y1, y2));
 
-    private static readonly DatedLake Old = new("Old", 1986, Box(0, 2, 0, 2));
+    private static readonly DatedLake Old = new("Old", null, 1986, true, Box(0, 2, 0, 2));
 
     [Fact]
     public void ARemnantStartsWhenTheOldLakeEnds()
@@ -49,15 +49,25 @@ public class LakeTests
     }
 
     [Fact]
-    public void ReadsTheAralSeaAndRefusesAFileWithoutIt()
+    public void LakesChangeWhenAPeriodStartsOrEnds()
+    {
+        DatedLake[] lakes = [Old, new("Returns", null, -1, false, Old.Shape), new("Returns", 1921, 1963, false, Old.Shape)];
+        Assert.Equal([1, 1921, 1964, 1987], DatedLake.ChangeYears(lakes));
+    }
+
+    [Fact]
+    public void ReadsEveryPeriodAndRefusesAFileThatLacksALake()
     {
         string file = Path.GetTempFileName();
-        string Lake(string name) => """{"features":[{"properties":{"name":"NAME"},"geometry":{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]]]}}]}""".Replace("NAME", name);
+        void Write(params string[] names) => File.WriteAllText(file, "{\"features\":[" + string.Join(",", names.Select(n =>
+            """{"properties":{"name":"NAME"},"geometry":{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]]]}}""".Replace("NAME", n))) + "]}");
         try
         {
-            File.WriteAllText(file, Lake("Aral Sea"));
-            Assert.Equal(1986, Assert.Single(DatedLake.Read(file)).To);
-            File.WriteAllText(file, Lake("Lake Chad"));
+            Write("Aral Sea", "Lake Chad", "Lop Nur", "Lake Texcoco");
+            var lakes = DatedLake.Read(file);
+            Assert.Equal([(null, 470), (1921, 1963)], lakes.Where(l => l.Name == "Lop Nur").Select(l => (l.From, l.To)));
+            Assert.Equal("Aral Sea", Assert.Single(lakes, l => l.FitBorders).Name);
+            Write("Aral Sea", "Lake Chad", "Lop Nur");
             Assert.Throws<InvalidDataException>(() => DatedLake.Read(file));
         }
         finally { File.Delete(file); }

@@ -26,7 +26,7 @@ public static class BaseImporter
         Directory.CreateDirectory(output);
         var dated = DatedLake.Read(Path.Combine(input, "ne_10m_lakes_historic.geojson"));
         // The page changes its lakes only in these years.
-        File.WriteAllText(Path.Combine(output, "lake-years.json"), JsonSerializer.Serialize(dated.Select(d => Timeline.Next(d.To)).Distinct().Order()));
+        File.WriteAllText(Path.Combine(output, "lake-years.json"), JsonSerializer.Serialize(DatedLake.ChangeYears(dated)));
         Parallel.ForEach(Layers, layer =>
         {
             using var doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(input, layer.File + ".geojson")));
@@ -62,6 +62,7 @@ public static class BaseImporter
                     w.WriteString("type", "Feature");
                     w.WriteStartObject("properties");
                     w.WriteString("name", lake.Name);
+                    if (lake.From is { } first) w.WriteNumber("from", first);
                     w.WriteNumber("to", lake.To);
                     WriteSource(w);
                     w.WritePropertyName("geometry");

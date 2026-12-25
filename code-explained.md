@@ -154,7 +154,7 @@ joins it into *places*. A place is one spot on the map, with its dated names, it
 
 - `OceanCutter.cs` cuts the sea into pieces of at most about 1,500 points. As one huge shape with thousands of islands, it was drawn wrongly, with strips
   of sea across India.
-- `DatedLakes.cs` gives the old Aral Sea its last year, and the lakes left of it their first year. The page shows a lake only in its years.
+- `DatedLakes.cs` gives four old lakes, such as the Aral Sea, their years, and the lakes left of them their first year. The page shows a lake only in its years.
 - `ReliefTiler.cs` cuts one large relief picture into 512-pixel tiles for zoom levels 0 to 5. The tiles use the usual web map grid, but the page
   bends them around a globe.
 
@@ -235,7 +235,7 @@ importer, also look at the map.
 | The population of a city outside Europe | `data/populations/cited.csv` (each line needs a citation) |
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
-| A lake that changed | `LastYears` in `DatedLakes.cs` (the old outline must be in Natural Earth's historic lakes) |
+| A lake that changed | `Periods` in `DatedLakes.cs` (the old outline must be in Natural Earth's historic lakes) |
 | How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |
 | The colors of states | `Palette.Build` |
 | The region with detailed borders | The OpenHistoricalMap query in `tools/fetch-data.ps1` |
@@ -249,5 +249,5 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 - Borders on rivers that are no longer borders are as rough as Cliopatria, unless OHM covers them or the river is in `river-borders.csv`.
 - At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
 - Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
-- The Aral Sea changes in one step in 1987, although it really shrank from the 1960s on.
+- Old lakes change in one step, although they really shrank over years.
 - After 2024 the borders are assumed, not known.

@@ -6,36 +6,55 @@ using NetTopologySuite.Operation.Polygonize;
 
 namespace HistoryVisualized.Import;
 
-/// <summary>Lakes that had another shape in the past. Natural Earth has the old outlines, but not their years.</summary>
-public sealed record DatedLake(string Name, int To, Geometry Shape)
+/// <summary>
+/// The outline of a lake as it was from one year to another. Natural Earth has the old outlines, but not their years.
+/// FitBorders is set where Cliopatria leaves the lake out of the states around it.
+/// </summary>
+public sealed record DatedLake(string Name, int? From, int To, bool FitBorders, Geometry Shape)
 {
-    /// <summary>
-    /// The Aral Sea shrank step by step: 68,000 km² in 1960, 60,200 in 1971, 55,700 in 1976, 41,000 in 1987, and under 10,000 today
-    /// (P. Micklin, Desiccation of the Aral Sea, Science 241, 1988). There are outlines only for the full sea and for today's
-    /// remnants, so the map changes in 1987, when the sea split in two. Until then, the full sea is the closer one.
-    /// </summary>
-    private static readonly Dictionary<string, int> LastYears = new() { ["Aral Sea"] = 1986 };
+    private sealed record Period(string Lake, int? From, int To, bool FitBorders = false);
+
+    // There are no free outlines for the years in which a lake shrank, so each one changes in a single step.
+    private static readonly Period[] Periods =
+    [
+        // 68,000 km² in 1960, 60,200 in 1971, 55,700 in 1976, 41,000 in 1987, and under 10,000 today (P. Micklin, Desiccation of the
+        // Aral Sea, Science 241, 1988). It split in two in 1987; until then, the full sea is closer than today's remnants.
+        new("Aral Sea", null, 1986, FitBorders: true),
+        // 15,400 km² and still one lake in January 1973, 4,398 km² in 1975
+        // (https://en.wikipedia.org/wiki/Lake_Chad, https://earthobservatory.nasa.gov/features/LakeChad).
+        new("Lake Chad", null, 1973),
+        // The water level fell from 360 to 470 (https://link.springer.com/article/10.1007/s40333-021-0099-9). Later the river ended in other
+        // basins, returned in 1921, and the lake was dry again by 1964 (https://en.wikipedia.org/wiki/Lop_Nur).
+        new("Lop Nur", null, 470),
+        new("Lop Nur", 1921, 1963),
+        // The outline includes the lakes joined to it, from Zumpango to Chalco. Drained step by step from 1608; 417 to 536 km² were left in the
+        // 1860s (https://www.mdpi.com/2073-445X/11/4/542). The great drainage canal opened in 1900 (https://en.wikipedia.org/wiki/Desagüe).
+        new("Lake Texcoco", null, 1899),
+    ];
 
     public static List<DatedLake> Read(string file)
     {
         using var doc = JsonDocument.Parse(File.ReadAllBytes(file));
-        var lakes = doc.RootElement.GetProperty("features").EnumerateArray()
-            .Select(f => (Name: f.GetProperty("properties").GetProperty("name").GetString() ?? "", Shape: f.GetProperty("geometry")))
-            .Where(f => LastYears.ContainsKey(f.Name)).Select(f => new DatedLake(f.Name, LastYears[f.Name], GeoJson.ToGeometry(f.Shape))).ToList();
-        if (lakes.Count != LastYears.Count) throw new InvalidDataException($"{file} lacks one of these lakes: {string.Join(", ", LastYears.Keys)}");
-        return lakes;
+        var shapes = doc.RootElement.GetProperty("features").EnumerateArray()
+            .ToDictionary(f => f.GetProperty("properties").GetProperty("name").GetString() ?? "", f => GeoJson.ToGeometry(f.GetProperty("geometry")));
+        if (Periods.FirstOrDefault(p => !shapes.ContainsKey(p.Lake)) is { } missing) throw new InvalidDataException($"{file} lacks {missing.Lake}.");
+        return Periods.Select(p => new DatedLake(p.Lake, p.From, p.To, p.FitBorders, shapes[p.Lake])).ToList();
     }
+
+    /// <summary>The years in which a lake appears, disappears or changes.</summary>
+    public static IEnumerable<int> ChangeYears(IEnumerable<DatedLake> dated) =>
+        dated.SelectMany(d => d.From is { } from ? new[] { from, Timeline.Next(d.To) } : [Timeline.Next(d.To)]).Distinct().Order();
 
     /// <summary>The first year of a lake of today, if it is what an older and larger lake left behind.</summary>
     public static int? FirstYear(Geometry lake, IEnumerable<DatedLake> dated) =>
-        dated.FirstOrDefault(d => d.Shape.EnvelopeInternal.Intersects(lake.EnvelopeInternal)
+        dated.LastOrDefault(d => d.Shape.EnvelopeInternal.Intersects(lake.EnvelopeInternal)
             && d.Shape.Intersection(lake).Area > lake.Area / 2) is { } old ? Timeline.Next(old.To) : null;
 
     /// <summary>Extends the borders of the years before the change to the old shore.</summary>
     public static Geometry[] ExtendToOldShores(IReadOnlyList<CoastFitter.Shape> shapes, IEnumerable<DatedLake> dated)
     {
         var result = shapes.Select(s => s.Geometry).ToArray();
-        foreach (var lake in dated)
+        foreach (var lake in dated.Where(d => d.FitBorders))
         {
             var area = lake.Shape.EnvelopeInternal.Copy();
             area.ExpandBy(1);
@@ -55,7 +74,7 @@ public sealed record DatedLake(string Name, int To, Geometry Shape)
     public static Geometry[] FillDriedBeds(IReadOnlyList<CoastFitter.Shape> shapes, IEnumerable<DatedLake> dated, IReadOnlyList<LineString> modernBorders)
     {
         var result = shapes.Select(s => s.Geometry).ToArray();
-        foreach (var lake in dated)
+        foreach (var lake in dated.Where(d => d.FitBorders))
         {
             var region = lake.Shape.Buffer(ShoreWidth);
             var polygonizer = new Polygonizer();
