@@ -379,7 +379,12 @@ const describeBorder = b => {
     parts.push(element('p', `The source ends in ${index.sourceLastYear}. Later years assume no change.`, { className: 'upstream' }));
   // Detailed borders of coastal states include territorial waters, so their area is not the land area.
   if (b.folder === 'borders') parts.push(element('p', `${b.area.toLocaleString('en-US')} km²`));
-  if (b.wikipedia) parts.push(link('Wikipedia', `https://en.wikipedia.org/wiki/${encodeURIComponent(b.wikipedia.replaceAll(' ', '_'))}`), element('p', ''));
+  if (b.wikipedia) {
+    // The detailed borders name the language first, as in "de:Hochstift Fulda", because some states have no English page.
+    const [, language, title] = b.folder === 'ohm' ? b.wikipedia.match(/^(\w+):(.+)$/) : [, 'en', b.wikipedia];
+    const text = language === 'en' ? 'Wikipedia' : `Wikipedia (in ${new Intl.DisplayNames(['en'], { type: 'language' }).of(language)})`;
+    parts.push(link(text, `https://${language}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`), element('p', ''));
+  }
   else if (/^Q\d+$/.test(b.wikidata)) parts.push(link('Wikidata', `https://www.wikidata.org/wiki/${b.wikidata}`), element('p', ''));
   for (const r of (b.rivers ?? []).map(i => index.rivers[i]).filter(r => r.from <= year && year <= r.to))
     parts.push(element('p', `River border, ${r.name}: `, { className: 'upstream' })), parts.at(-1).append(link(r.citation, r.url));

@@ -18,7 +18,11 @@ public sealed record WikidataFacts(string Retrieved, CapitalClaim[] Capitals, Di
 /// <summary>Asks Wikidata (CC0) for the capitals of the states on the map and the dated populations of the cities.</summary>
 public static partial class Wikidata
 {
+    /// <summary>Marks an id in data/wikipedia-pages.json that OpenHistoricalMap gives a state by mistake.</summary>
+    public const string Person = "person";
+
     private const int BatchSize = 400;
+    private static readonly string[] Languages = ["en", "de", "it", "fr"];
 
     public static bool IsId(string? text) => text is not null && Id().IsMatch(text);
 
@@ -36,12 +40,37 @@ public static partial class Wikidata
         return isEnd ? afterJuly ? year : Timeline.Previous(year) : afterJuly ? Timeline.Next(year) : year;
     }
 
+    /// <summary>
+    /// Finds the Wikipedia page of each item: the English one, or else a German, Italian or French one. The answers are written
+    /// like "en:Duchy of Carinthia" and are empty if there is no such page.
+    /// </summary>
+    public static async Task FetchArticles(IEnumerable<string> items, string output)
+    {
+        using var http = Client();
+        string[] ids = items.Where(IsId).Distinct().Order(StringComparer.Ordinal).ToArray();
+        var found = new SortedDictionary<string, string>(ids.ToDictionary(i => i, _ => ""), StringComparer.Ordinal);
+        await foreach (var r in Ask(http, ids, BatchSize, """
+            SELECT ?item ?language ?title ?person WHERE { VALUES ?item { IDS }
+              BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?person)
+              OPTIONAL { ?page schema:about ?item ; schema:isPartOf ?site ; schema:inLanguage ?language ; schema:name ?title .
+                FILTER(?site IN (<https://en.wikipedia.org/>, <https://de.wikipedia.org/>, <https://it.wikipedia.org/>, <https://fr.wikipedia.org/>)) } }
+            """))
+        {
+            string item = Entity(r("item")!);
+            if (r("person") == "true") found[item] = Person;
+            else if (r("language") is { } language && (found[item] == "" || Rank(language) < Rank(found[item][..2])))
+                found[item] = $"{language}:{r("title")}";
+        }
+        File.WriteAllText(output, JsonSerializer.Serialize(found, new JsonSerializerOptions(BorderImporter.Json) { WriteIndented = true }) + "\n");
+        Console.WriteLine($"wikipedia: {found.Count} states, " + string.Join(", ", found.Values
+            .GroupBy(v => v == "" ? "without a page" : v == Person ? "with the id of a person" : v[..2]).Select(g => $"{g.Count()} {g.Key}")));
+
+        static int Rank(string language) => Array.IndexOf(Languages, language);
+    }
+
     public static async Task Fetch(IEnumerable<string> states, IEnumerable<string> cities, string output)
     {
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(70) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("HistoryVisualized-importer/1.0");
-        http.DefaultRequestHeaders.Accept.ParseAdd("application/sparql-results+json");
-
+        using var http = Client();
         var capitals = new List<CapitalClaim>();
         await foreach (var r in Ask(http, states.Where(IsId).Distinct().Order(), 2000, """
             SELECT ?item ?city ?name ?lat ?lon ?from ?to WHERE { VALUES ?item { IDS }
@@ -82,6 +111,14 @@ public static partial class Wikidata
             new WikidataFacts(DateTime.UtcNow.ToString("yyyy-MM-dd"), distinct, labels, populations), BorderImporter.Json));
         Console.WriteLine($"wikidata: {distinct.Length} capitals of {distinct.Select(c => c.State).Distinct().Count()} states, "
             + $"{figures.Count} population figures for {populations.Count} cities");
+    }
+
+    private static HttpClient Client()
+    {
+        var http = new HttpClient { Timeout = TimeSpan.FromSeconds(70) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("HistoryVisualized-importer/1.0");
+        http.DefaultRequestHeaders.Accept.ParseAdd("application/sparql-results+json");
+        return http;
     }
 
     private static async IAsyncEnumerable<Func<string, string?>> Ask(

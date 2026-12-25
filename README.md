@@ -27,6 +27,7 @@ This downloads about 610 MB from the original sources and needs PowerShell and a
 ./tools/fetch-data.ps1
 dotnet run -c Release --project src/HistoryVisualized.Import -- commons
 dotnet run -c Release --project src/HistoryVisualized.Import -- wikidata
+dotnet run -c Release --project src/HistoryVisualized.Import -- wikipedia
 dotnet run -c Release --project src/HistoryVisualized.Import
 dotnet run --project src/HistoryVisualized.Web
 ```
@@ -34,7 +35,8 @@ dotnet run --project src/HistoryVisualized.Web
 - If Windows blocks the script, run `powershell -ExecutionPolicy Bypass -File tools/fetch-data.ps1` instead.
 - `commons` looks up the license of every Wikimedia map that OpenHistoricalMap cites. Maps that have not been looked up are refused.
 - `wikidata` looks up capitals and city populations.
-- After changing the importer, only the fourth command is needed. It can rerun a single part: add `-- borders`, `-- cities`, `-- base` or `-- relief`.
+- `wikipedia` looks up the Wikipedia page of each state in OpenHistoricalMap.
+- After changing the importer, only the fifth command is needed. It can rerun a single part: add `-- borders`, `-- cities`, `-- base` or `-- relief`.
 - OpenHistoricalMap and Wikidata change daily, so the result differs a little from the ready-made data. For a newer snapshot,
   delete `data/raw/openhistoricalmap` and run all the commands again.
 

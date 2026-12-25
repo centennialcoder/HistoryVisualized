@@ -6,7 +6,7 @@ namespace HistoryVisualized.Import;
 
 public sealed record OhmBorder(
     int Id, string Name, string LocalName, int From, int To, string Kind, string Color, double[] Label, double[] Box,
-    double Area, string Wikidata, int Chunk, string Record, int[] Upstream,
+    double Area, string Wikipedia, string Wikidata, int Chunk, string Record, int[] Upstream,
     string Source, string SourceVersion, string License);
 
 /// <summary>
@@ -142,9 +142,13 @@ public static class OhmImporter
             return list;
         }).OrderBy(s => s.From).ThenBy(s => s.Relation).ToList();
 
+    /// <summary>The Wikipedia page of a state, such as "en:Duchy of Carinthia", and its Wikidata id. Both are empty if the id is a person's.</summary>
+    public static (string Wikipedia, string Wikidata) Links(string wikidata, IReadOnlyDictionary<string, string> pages) =>
+        pages.GetValueOrDefault(wikidata, "") is var page && page == Wikidata.Person ? ("", "") : (page, wikidata);
+
     /// <summary>Writes the border index and geometry, and returns the credits that CC BY lines require.</summary>
     public static void WriteBorders(
-        List<Shape> shapes, List<Refusal> refused, string version, string[] colors, string output)
+        List<Shape> shapes, List<Refusal> refused, string version, string[] colors, IReadOnlyDictionary<string, string> pages, string output)
     {
         var source = Sources.OpenHistoricalMap;
         Sources.Require(source);
@@ -155,10 +159,11 @@ public static class OhmImporter
         {
             var label = GeoJson.LabelPoint(s.Geometry);
             var box = s.Geometry.EnvelopeInternal;
+            var (wikipedia, wikidata) = Links(s.Wikidata, pages);
             return new OhmBorder(i, s.Name, s.LocalName, s.From, s.To, s.Kind, colors[i],
                 [Math.Round(label.X, 3), Math.Round(label.Y, 3)],
                 [Math.Round(box.MinX, 3), Math.Round(box.MinY, 3), Math.Round(box.MaxX, 3), Math.Round(box.MaxY, 3)],
-                Math.Round(Rings.SquareKilometers(s.Geometry), 1), s.Wikidata, i / ChunkSize, $"relation/{s.Relation}",
+                Math.Round(Rings.SquareKilometers(s.Geometry), 1), wikipedia, wikidata, i / ChunkSize, $"relation/{s.Relation}",
                 s.Upstream.Select(u => upstreamIndex[u]).ToArray(), source.Id, version, s.License);
         }).ToArray();
 

@@ -5,6 +5,7 @@ using HistoryVisualized.Import;
 // Usage: HistoryVisualized.Import [borders] [cities] [base] [relief]   (no names = everything)
 //        HistoryVisualized.Import commons   (after fetching new OpenHistoricalMap data: looks up the maps it cites)
 //        HistoryVisualized.Import wikidata  (looks up capitals and city populations; needed once, and after new data)
+//        HistoryVisualized.Import wikipedia (after fetching new OpenHistoricalMap data: looks up the pages of its states)
 //        HistoryVisualized.Import pack      (zips the finished map data for others to download)
 string root = AppContext.BaseDirectory;
 while (!File.Exists(Path.Combine(root, "HistoryVisualized.slnx")))
@@ -16,10 +17,18 @@ string ohm = Path.Combine(raw, "openhistoricalmap");
 string cliopatria = Path.Combine(raw, "cliopatria", "cliopatria.geojson");
 string wikidataFile = Path.Combine(raw, "wikidata", "facts.json");
 string commonsFile = Path.Combine(root, "data", "commons-licenses.json");
+string pagesFile = Path.Combine(root, "data", "wikipedia-pages.json");
 
 if (args is ["commons"])
 {
     await CommonsLicenses.Update([Path.Combine(ohm, "central-europe.json"), Path.Combine(ohm, "cities.json")], commonsFile);
+    return 0;
+}
+
+if (args is ["wikipedia"])
+{
+    var states = OhmImporter.ReadBorders(Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile), Timeline.FirstShown, Timeline.LastShown).Shapes;
+    await Wikidata.FetchArticles(states.Select(s => s.Wikidata), pagesFile);
     return 0;
 }
 
@@ -44,7 +53,7 @@ if (args is ["wikidata"])
 var steps = new Dictionary<string, Action>
 {
     ["borders"] = () => BorderImporter.Run(cliopatria,
-        Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile),
+        Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile), pagesFile,
         Path.Combine(raw, "natural-earth", "ne_10m_ocean.geojson"), Path.Combine(raw, "natural-earth", "ne_10m_lakes.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_lakes_historic.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_admin_0_boundary_lines_land.geojson"),

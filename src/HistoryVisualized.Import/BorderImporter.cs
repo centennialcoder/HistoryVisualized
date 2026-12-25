@@ -38,7 +38,7 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, CommonsLicenses commons, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines, string output, string ohmOutput)
+    public static void Run(string input, string ohmInput, CommonsLicenses commons, string wikipediaPages, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -88,7 +88,8 @@ public static class BorderImporter
             .Concat(ohm.Shapes.Select((s, i) => (Box: s.Geometry.EnvelopeInternal, Shape: s, Key: ohmKeys[i]))
                 .Select(x => new Palette.Area(x.Key, x.Shape.From, x.Shape.To, x.Box.MinX, x.Box.MinY, x.Box.MaxX, x.Box.MaxY)));
         var colors = Palette.Assign(keys.Count, areas.ToArray());
-        OhmImporter.WriteBorders(ohm.Shapes, ohm.Refused, ohm.Version, ohmKeys.Select(k => colors[k]).ToArray(), ohmOutput);
+        OhmImporter.WriteBorders(ohm.Shapes, ohm.Refused, ohm.Version, ohmKeys.Select(k => colors[k]).ToArray(),
+            JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllBytes(wikipediaPages))!, ohmOutput);
 
         var pieces = TwinFitter.Fit(
             raw.Select((r, i) => new TwinFitter.State(DisplayName(r.Name), Text(props[i], "Wikidata"), r.From, r.To, fitted[i], !umbrella[i], snapped[i])).ToList(),

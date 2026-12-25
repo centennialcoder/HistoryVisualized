@@ -49,10 +49,11 @@ CC0, public domain and CC BY 4.0. `Sources.Require` stops the import if a source
 | `base` | `BaseImporter.cs`, `OceanCutter.cs` | `base/`: sea, lakes, rivers, modern borders and cities |
 | `relief` | `ReliefTiler.cs` | `relief/`: the shaded background, cut into image tiles |
 
-Three more commands are run separately:
+Four more commands are run separately:
 
 - `commons` looks up the license of each Wikimedia map that OpenHistoricalMap cites.
 - `wikidata` looks up capitals and city populations.
+- `wikipedia` looks up the Wikipedia page of each state in OHM: English, or else German, Italian or French.
 - `pack` zips the finished map files together with their credits.
 
 ### Borders, step by step
@@ -234,6 +235,7 @@ importer, also look at the map.
 | The last year shown | `Timeline.LastShown` |
 | The population of a city outside Europe | `data/populations/cited.csv` (each line needs a citation) |
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
+| The Wikipedia page of a detailed state | `data/wikipedia-pages.json` (the `wikipedia` command writes it anew) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
 | A lake that changed | `Periods` in `DatedLakes.cs` (the old outline must be in Natural Earth's historic lakes) |
 | How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |

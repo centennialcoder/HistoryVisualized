@@ -113,4 +113,13 @@ public class OhmTests
     [InlineData("node/1", -51.1, 69.22, "place", false)] // Ilulissat, a real town in Greenland
     public void RecognizesTestCities(string record, double lon, double lat, string tag, bool expected) =>
         Assert.Equal(expected, OhmImporter.IsTestEntry(record, lon, lat, new Dictionary<string, string> { [tag] = "yes" }));
+
+    [Theory]
+    [InlineData("Q1", "en:Duchy of Carinthia", "Q1")]
+    [InlineData("Q2", "", "Q2")] // no page, so the Wikidata link stays
+    [InlineData("Q3", "", "")] // the id of a person, entered by mistake
+    [InlineData("Q4", "", "Q4")] // not looked up yet
+    public void LinksStatesToWikipedia(string id, string wikipedia, string wikidata) =>
+        Assert.Equal((wikipedia, wikidata), OhmImporter.Links(id, new Dictionary<string, string>
+            { ["Q1"] = "en:Duchy of Carinthia", ["Q2"] = "", ["Q3"] = Wikidata.Person }));
 }
