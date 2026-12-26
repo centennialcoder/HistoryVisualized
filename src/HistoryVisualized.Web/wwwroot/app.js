@@ -1,6 +1,7 @@
 import * as maplibregl from './lib/maplibre/maplibre-gl.mjs';
 import { addYears, formatYear, makeScale, parseYear } from './timeline.js';
 import { citiesFor, populationAt } from './cities.js';
+import { everydayNames, makeSearch, simplify, viewOf } from './search.js';
 
 const $ = id => document.getElementById(id);
 const getJson = async url => {
@@ -246,6 +247,14 @@ function clearSpot(empire, shape, isCovered) {
   return best;
 }
 
+/** The borders drawn in a year, out of the active ones, and a function that gives their shapes. */
+async function drawn(active) {
+  const ids = [...new Set(active.map(chunkOf))];
+  const loaded = new Map(await Promise.all(ids.map(async id => [id, await loadChunk(id)])));
+  const shapeOf = b => loaded.get(chunkOf(b))[b.id];
+  return { shapeOf, pick: () => oneOutline(withoutProvinces(active, shapeOf)) };
+}
+
 let year = null;
 let shown = '';
 let request = 0;
@@ -266,13 +275,11 @@ async function showYear(newYear) {
   showLakes();
   const key = active.map(b => b.key).join();
   if (key === shown) return true;
-  const ids = [...new Set(active.map(chunkOf))];
-  const loaded = new Map(await Promise.all(ids.map(async id => [id, await loadChunk(id)])));
+  const { shapeOf, pick } = await drawn(active);
   if (mine !== request) return false;
   shown = key;
   popup?.remove(); // it described borders that are no longer shown
-  const shapeOf = b => loaded.get(chunkOf(b))[b.id];
-  active = oneOutline(withoutProvinces(active, shapeOf));
+  active = pick();
   const features = folder => collection(active.filter(b => b.folder === folder).map(b => ({
     type: 'Feature', geometry: shapeOf(b), properties: { key: b.key, color: b.color, kind: b.kind, area: b.area, outline: b.outline },
   })));
@@ -469,6 +476,201 @@ for (const s of sources) {
 }
 $('aboutButton').onclick = () => $('about').showModal();
 $('credits').onclick = () => $('licenses').showModal();
+
+// ---- Search ----
+
+const kinds = { country: 'State', territory: 'Member state', umbrella: 'Empire or league', city: 'City', modern: 'Modern city' };
+
+/** All states by name, and all cities by place. The smaller cities are downloaded here, on the first search. */
+async function searchEntries() {
+  const states = new Map();
+  for (const b of borderByKey.values()) {
+    if (!states.has(b.name)) states.set(b.name, { kind: b.kind, name: b.name, names: [b.name, ...everydayNames(b.name)], borders: [], area: 0 });
+    const state = states.get(b.name);
+    if (b.kind !== 'umbrella') state.kind = b.kind;
+    state.borders.push(b);
+    state.area = Math.max(state.area, b.area);
+    // "de:Hochstift Fulda" and "Georgia (country)" are searched without the language and the note.
+    if (b.kind !== 'umbrella' && b.wikipedia) state.names.push(b.wikipedia.replace(/^\w{2,3}:/, '').replace(/ \(.*\)$/, ''));
+    if (b.localName) state.names.push(b.localName);
+  }
+  for (const s of states.values()) {
+    s.borders.sort((a, b) => a.from - b.from);
+    s.from = s.borders[0].from;
+    s.to = Math.max(...s.borders.map(b => b.to));
+    s.weight = Math.min(1, 0.2 + Math.log10(1 + s.area) / 9) * (s.kind === 'umbrella' ? 0.6 : 1);
+  }
+
+  const cities = cityData.places.map(place => {
+    const starts = [...place.cities.map(c => c.from), ...place.capitals.map(c => c.from), ...place.figures.map(f => f[0])].sort((a, b) => a - b);
+    const from = starts.find(y => citiesFor([place], y).length);
+    return { kind: 'city', name: place.name, names: [place.name, ...place.cities.flatMap(c => [c.name, c.localName ?? ''])], at: place.at, place, from,
+      weight: Math.min(1, Math.log10(1 + Math.max(0, ...place.figures.map(f => f[1]))) / 7) };
+  }).filter(c => c.from !== undefined);
+  const near = new Map(); // the lists overlap, so a town already listed under the same name nearby is not listed again
+  const isNew = (spelling, [x, y]) => {
+    const name = simplify(spelling);
+    const known = near.get(name) ?? near.set(name, []).get(name);
+    return !known.some(([a, b]) => Math.abs(a - x) < 0.3 && Math.abs(b - y) < 0.3) && known.push([x, y]) > 0;
+  };
+  for (const c of cities) for (const name of new Set(c.names)) isNew(name, c.at);
+
+  const [small, modern] = await Promise.all(['data/cities/others.json', 'data/base/modern-cities.json'].map(getJson));
+  const towns = new Map();
+  for (const { properties: p, geometry } of small.features) {
+    const at = geometry.coordinates, key = `${p.name}/${at.map(x => x.toFixed(1))}`;
+    if (towns.has(key)) towns.get(key).records.push(p);
+    else if (isNew(p.name, at)) towns.set(key, { kind: 'city', name: p.name, names: [p.name, p.localName ?? ''], at, records: [p], weight: 0 });
+  }
+  for (const t of towns.values()) t.from = Math.min(...t.records.map(r => r.from));
+  const today = modern.features.filter(f => isNew(f.properties.name, f.geometry.coordinates)).map(({ properties: p, geometry }) =>
+    ({ kind: 'modern', name: p.name, names: [p.name], at: geometry.coordinates, modern: p, weight: Math.min(1, Math.log10(1 + Math.max(0, p.pop_max)) / 7) * 0.8 }));
+  return [...states.values(), ...cities, ...towns.values(), ...today];
+}
+
+const isShownIn = (entry, y) => entry.borders ? entry.borders.some(b => b.from <= y && y <= b.to)
+  : entry.place ? citiesFor([entry.place], y).length > 0
+  : entry.modern ? y >= 1950 : entry.records.some(r => r.from <= y && y <= r.to);
+
+const turnOn = group => {
+  const box = document.querySelector(`[data-group="${group}"]`);
+  if (!box.checked) { box.checked = true; setGroup(group, true); }
+};
+
+let findToken = 0;
+/** Goes to a state or city. The year changes only if it is not on the map now: then to the first year that shows it. */
+async function goTo(entry) {
+  const mine = ++findToken;
+  stop();
+  popup?.remove();
+  const start = year;
+  if (innerWidth <= 700) $('layers').open = false; // it covers most of a narrow map
+  if (entry.borders) {
+    if (entry.borders.every(b => b.folder === 'ohm')) turnOn('detail');
+    const usable = entry.borders.filter(b => b.folder !== 'ohm' || isOn('detail'));
+    const now = usable.some(b => b.from <= start && start <= b.to);
+    // Provinces of a larger state are left out of the map. A few years are tried, because each may need a download.
+    let target, found = [], province = null;
+    for (const y of [...new Set([...now ? [start] : [], ...usable.map(b => b.from)])].slice(0, 4)) {
+      const { shapeOf, pick } = await drawn(activeIn(y));
+      if (mine !== findToken || year !== start) return; // the visitor has moved on
+      const named = list => list.filter(b => b.name === entry.name).map(b => ({ b, shape: shapeOf(b) }));
+      found = named(pick());
+      if (found.length) { target = y; break; }
+      province ??= { y, found: named(activeIn(y)) };
+    }
+    const hidden = !found.length;
+    if (hidden) ({ y: target, found } = province);
+    turnOn(found.some(f => f.b.kind !== 'umbrella') ? 'polities' : 'umbrellas');
+    const points = found.flatMap(({ shape }) => (shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates).flatMap(polygon => polygon[0]));
+    const { clientWidth: width, clientHeight: height } = map.getContainer();
+    const side = innerWidth > 700 && $('layers').open ? $('layers').offsetWidth + 24 : 24;
+    const largest = found.reduce((a, f) => f.b.area > a.b.area ? f : a);
+    const view = viewOf(points, { width: Math.max(width / 2, width - 2 * side), height: Math.max(height / 3, height - 2 * ($('controls').offsetHeight + 50)), screenHeight: height, fallback: largest.b.label, maxZoom: 9 });
+    map.flyTo({ ...view, bearing: 0, pitch: 0 });
+    if (!await showYear(target) || !hidden || mine !== findToken) return;
+    const about = document.createElement('div');
+    about.append(...describeBorder(largest.b));
+    about.children[0].after(element('p', 'Not outlined on this map, because it was part of a larger state.'));
+    popup?.remove();
+    popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(largest.b.label).setDOMContent(about).addTo(map);
+    popup.year = year;
+    return;
+  }
+  turnOn(entry.modern ? 'modernCities' : 'cities');
+  map.flyTo({ center: entry.at, zoom: Math.max(7, map.getZoom()), bearing: 0, pitch: 0 }); // every city is drawn from zoom 7
+  if (!await showYear(entry.modern || isShownIn(entry, start) ? start : entry.from) || mine !== findToken) return;
+  const content = document.createElement('div');
+  const { modern, place, records } = entry;
+  content.append(...(place ? describePlace(place)
+    : records ? describeCity(records.find(r => r.from <= year && year <= r.to))
+    : [element('h3', modern.name), element('p', 'Modern city'), sourceLine(modern)]));
+  popup?.remove();
+  popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(entry.at).setDOMContent(content).addTo(map);
+  Object.assign(popup, { year, hasCity: !modern });
+}
+
+let search = null; // a promise, made on first use
+const prepareSearch = () => {
+  search ??= searchEntries().then(makeSearch);
+  search.catch(() => search = null); // allow a retry after a failed download
+  return search;
+};
+let results = [], chosen = -1, searchToken = 0;
+const closeResults = () => {
+  searchToken++;
+  $('results').hidden = true;
+  $('search').setAttribute('aria-expanded', false);
+  $('search').removeAttribute('aria-activedescendant');
+};
+const showResults = (...items) => {
+  $('results').replaceChildren(...items);
+  $('results').hidden = false;
+  $('search').setAttribute('aria-expanded', true);
+};
+const choose = i => {
+  chosen = i;
+  [...$('results').children].forEach((item, k) => item.setAttribute('aria-selected', k === i));
+  $('search').setAttribute('aria-activedescendant', `result${i}`);
+  $('results').children[i].scrollIntoView({ block: 'nearest' });
+};
+const note = text => element('li', text, { className: 'note' });
+const pickResult = async i => {
+  const { entry } = results[i];
+  $('search').value = entry.name;
+  closeResults();
+  $('search').blur(); // hides the keyboard of a phone, and lets Space and the arrow keys control the map again
+  try { await goTo(entry); }
+  catch (error) { console.error(error); showResults(note('The download failed. Try again.')); }
+};
+
+/** Lists what fits the typed text. Resolves to false if the text changed in the meantime. */
+async function updateResults() {
+  const mine = ++searchToken, text = $('search').value;
+  results = []; chosen = -1;
+  if (!text.trim()) { closeResults(); return true; }
+  let find;
+  try { find = await prepareSearch(); }
+  catch (error) { console.error(error); if (mine === searchToken) showResults(note('The search could not load. Try again.')); return false; }
+  if (mine !== searchToken) return false;
+  results = find(text, entry => isShownIn(entry, year));
+  if (!results.length) { showResults(note('No country or city found')); return true; }
+  showResults(...results.map(({ entry, shown, name, label }, i) => {
+    // A city found by another of its names shows both, such as "Constantinople (Istanbul)".
+    const title = entry.at && name !== simplify(entry.name) ? `${label} (${entry.name})` : entry.name;
+    const item = element('li', title, { id: `result${i}`, role: 'option' });
+    const facts = [kinds[entry.kind]];
+    if (entry.borders) facts.push(`${formatYear(entry.from)} to ${entry.to === index.lastYear ? 'today' : formatYear(entry.to)}`);
+    // Several towns can share a name, so those also say where they are.
+    if (entry.at && results.some(r => r.entry !== entry && r.entry.at && r.entry.name === entry.name)) {
+      const [x, y] = entry.at;
+      facts.push(`${Math.abs(y).toFixed(1)}° ${y < 0 ? 'S' : 'N'}, ${Math.abs(x).toFixed(1)}° ${x < 0 ? 'W' : 'E'}`);
+    }
+    if (!shown && !entry.modern) facts.push(`goes to ${formatYear(entry.from)}`);
+    item.append(element('small', facts.join(' · ')));
+    item.onpointerdown = e => e.preventDefault(); // keeps the list open until the click
+    item.onclick = () => pickResult(i);
+    return item;
+  }));
+  choose(0);
+  $('results').scrollTop = 0;
+  return true;
+}
+$('search').onfocus = () => { prepareSearch().catch(() => {}); if ($('search').value) { $('search').select(); updateResults(); } };
+$('search').oninput = updateResults;
+$('search').onblur = closeResults;
+$('search').onkeydown = e => {
+  if (e.key === 'Escape') { closeResults(); return; }
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step || !results.length || $('results').hidden) return;
+  e.preventDefault();
+  choose((chosen + step + results.length) % results.length);
+};
+$('find').onsubmit = async e => {
+  e.preventDefault();
+  if ((!results.length || $('results').hidden) && !await updateResults()) return;
+  if (results.length) pickResult(Math.max(0, chosen));
+};
 
 // ---- Start ----
 

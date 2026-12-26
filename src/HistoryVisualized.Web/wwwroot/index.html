@@ -47,6 +47,12 @@
         </select>
       </label>
       <form id="goto"><label>Go to <input id="gotoYear" size="8" placeholder="e.g. 44 BC" aria-label="Year"></label></form>
+      <form id="find" role="search">
+        <input id="search" type="search" placeholder="Find a country or city" aria-label="Find a country or city" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+          role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+        <button>Find</button>
+        <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+      </form>
     </div>
     <div class="timeline">
       <input type="range" id="slider" min="0" max="10000" aria-label="Year">

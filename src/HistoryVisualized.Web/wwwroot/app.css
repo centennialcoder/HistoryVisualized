@@ -10,13 +10,22 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #05080d; col
 #layers label { display: block; margin-top: 6px; }
 #layers .range input { display: block; width: 100%; }
 #layers button { margin-top: 8px; }
-button, select, #gotoYear { background: #263243; color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; }
+button, select, #gotoYear, #search { background: #263243; color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; }
 button { cursor: pointer; }
 button:hover { background: #34455c; }
 button[aria-pressed="true"] { background: #2f6fb5; }
 #controls { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 16px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
 .buttons form { margin: 0; }
+#find { position: relative; display: flex; gap: 6px; }
+#search { width: 200px; }
+#results { position: absolute; z-index: 5; bottom: calc(100% + 6px); left: 0; right: 0; max-height: min(380px, 50vh); overflow-y: auto; margin: 0; padding: 4px; list-style: none; background: #18202c; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 18px rgb(0 0 0 / 50%); }
+#results li { padding: 5px 10px; border-radius: 5px; cursor: pointer; overflow-wrap: anywhere; }
+#results li small { display: block; opacity: .7; }
+#results li:hover { background: #263243; }
+#results li[aria-selected="true"] { background: #2f5580; }
+#results .note { cursor: default; background: none; }
+#controls { z-index: 3; }
 .timeline { margin-top: 6px; }
 #slider { width: 100%; margin: 0; }
 #ticks { position: relative; height: 18px; margin: 0 8px; font-size: 11px; opacity: .8; }

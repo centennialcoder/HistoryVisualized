@@ -170,6 +170,7 @@ There is no framework and no build step. The browser runs these files as they ar
 | `app.js` | Almost everything: map setup, showing a year, playback, popups |
 | `cities.js` | Decides which cities matter most in a year |
 | `timeline.js` | Year arithmetic, reading typed years, and the slider scale |
+| `search.js` | Finds states and cities by name, also when misspelled, and works out the view that shows a whole state |
 | `lib/maplibre/` | MapLibre GL JS, the library that draws the globe |
 
 ### The layers
@@ -252,6 +253,7 @@ importer, also look at the map.
 | The region with detailed borders | The OpenHistoricalMap query in `tools/fetch-data.ps1` |
 | How the map looks | The `layers` list in `app.js` |
 | Which cities show first | `citiesFor` in `cities.js` |
+| Everyday names in the search, such as "France" for the French Fifth Republic | `everyday` in `search.js` |
 
 Changes to the importer or its data need a new import. Changes in `wwwroot` only need a page reload.
 
