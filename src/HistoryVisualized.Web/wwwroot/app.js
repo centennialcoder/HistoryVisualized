@@ -61,6 +61,7 @@ const map = new maplibregl.Map({
       relief: { type: 'raster', tiles: [new URL('data/relief/', location.href).href + '{z}/{x}/{y}.webp'], tileSize: 512, maxzoom: 5 },
       ...Object.fromEntries(['ocean', 'lakes', 'rivers', 'modern-borders'].flatMap(f =>
         ['50m', '10m'].map(d => [`${f}-${d}`, geo(`${f}-${d}`)]))),
+      'river-names': geo('river-names'),
       'modern-cities': geo('modern-cities'),
       borders: { type: 'geojson', data: collection([]) },
       detail: { type: 'geojson', data: collection([]) },
@@ -95,6 +96,13 @@ const map = new maplibregl.Map({
       { id: 'cities', type: 'symbol', source: 'cities', minzoom: 3, filter: ['==', ['get', 'rank'], 0],
         layout: { ...cityLayout, 'icon-image': 'city', 'icon-size': 0.5, 'text-size': 11, 'symbol-sort-key': ['+', ['*', ['get', 'rank'], 10000], ['get', 'from']] },
         paint: cityPaint },
+      // River names follow smoothed curves made for each zoom level (RiverLabels.cs). Larger cities and state names win where they collide.
+      // The spacing is small to give each name many spots to try along its river.
+      { id: 'river-names', type: 'symbol', source: 'river-names', minzoom: 3, filter: ['==', ['get', 'level'], ['min', 8, ['floor', ['zoom']]]],
+        layout: { 'symbol-placement': 'line', 'symbol-spacing': 110, 'text-max-angle': 60, 'text-field': ['get', 'name'], 'text-font': ['Segoe UI Italic'], 'text-letter-spacing': 0.08,
+          'text-offset': [0, -0.65], 'text-padding': 2, 'symbol-sort-key': ['get', 'rank'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 8, ['case', ['<=', ['get', 'rank'], 5], 14.5, 12]] },
+        paint: { 'text-color': '#1d4f74', 'text-halo-color': 'rgba(255,255,255,0.75)', 'text-halo-width': 1.3 } },
       cityLayer('major-cities', ['all', ['<=', ['get', 'minZoom'], ['zoom']], ['!', ['get', 'top']]]),
       { id: 'names', type: 'symbol', source: 'names',
         layout: { 'text-field': ['get', 'name'], 'text-font': localFont, 'text-max-width': 7, 'text-padding': 3, 'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.8, 'symbol-sort-key': ['-', 0, ['get', 'area']],
@@ -356,7 +364,7 @@ const groups = {
   polities: ['polity-fill', 'polity-line', 'detail-fill', 'detail-line', 'territory-fill', 'territory-line'],
   detail: [], // handled when the year is drawn, because labels and rough borders depend on it
   names: ['names'], cities: ['cities', 'major-cities', 'top-cities'], umbrellas: ['umbrella-fill', 'umbrella-line', 'detail-umbrella-line'],
-  rivers: pair('rivers'), modernBorders: pair('modern-borders'), modernCities: ['modern-cities'],
+  rivers: [...pair('rivers'), 'river-names'], modernBorders: pair('modern-borders'), modernCities: ['modern-cities'],
 };
 const setGroup = (name, on) => {
   for (const id of groups[name]) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');

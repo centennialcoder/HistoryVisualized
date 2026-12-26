@@ -46,7 +46,7 @@ CC0, public domain and CC BY 4.0. `Sources.Require` stops the import if a source
 |---|---|---|
 | `borders` | `BorderImporter.cs`, `OhmImporter.cs` | `borders/`, `ohm/` |
 | `cities` | `CityImporter.cs`, `CityTables.cs` | `cities/`, and city credits in `ohm/` |
-| `base` | `BaseImporter.cs`, `OceanCutter.cs` | `base/`: sea, lakes, rivers, modern borders and cities |
+| `base` | `BaseImporter.cs`, `OceanCutter.cs`, `RiverLabels.cs` | `base/`: sea, lakes, rivers, modern borders and cities |
 | `relief` | `ReliefTiler.cs` | `relief/`: the shaded background, cut into image tiles |
 
 Four more commands are run separately:
@@ -182,13 +182,16 @@ The map is a stack of layers. The order matters, because later layers cover earl
 5. The relief picture again, partly see-through
 6. Lakes and rivers
 7. Modern borders and cities, if turned on
-8. City and state names
+8. River, city and state names. Where they collide, cities and states win
 
 Where both sources outline the same empire, `oneOutline` in `app.js` picks one: Cliopatria's while Cliopatria also colors the empire
 as one state, and otherwise OHM's. `clearSpot` moves the empire's name to where no detailed state covers it.
 
 State colors are solid, so detailed borders fully hide the rough ones below. The second relief picture brings the mountains and the sea floor back on top.
 The "Color strength" slider changes how see-through that picture is. It shows no lakes, so lakes lie above it, tinted to match the sea.
+
+River names run along the rivers. MapLibre drops a name where its line bends too sharply, and real rivers wiggle almost everywhere, so
+`RiverLabels.cs` makes a smoothed copy of each river for every zoom level. Only the names use it. `RiverNames.cs` picks the English name.
 
 The projection is `vertical-perspective`, a true globe at every zoom level. MapLibre's setting named `globe` would change to flat Mercator
 when zoomed in.
@@ -240,6 +243,7 @@ importer, also look at the map.
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
 | The Wikipedia page of a detailed state | `data/wikipedia-pages.json` (the `wikipedia` command writes it anew) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
+| The name written along a river | `Better` in `RiverNames.cs` |
 | A lake that changed | `Periods` in `DatedLakes.cs` (the old outline must be in Natural Earth's historic lakes) |
 | How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |
 | The colors of states | `Palette.Build` |
@@ -255,4 +259,5 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 - At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
 - Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
 - Old lakes change in one step, although they really shrank over years.
+- River names are the modern ones in every year. Canals have a line but no name, although most did not exist yet in older years.
 - After 2024 the borders are assumed, not known.

@@ -27,6 +27,7 @@ public static class BaseImporter
         var dated = DatedLake.Read(Path.Combine(input, "ne_10m_lakes_historic.geojson"));
         // The page changes its lakes only in these years.
         File.WriteAllText(Path.Combine(output, "lake-years.json"), JsonSerializer.Serialize(DatedLake.ChangeYears(dated)));
+        RiverLabels.Run(Path.Combine(input, "ne_10m_rivers_lake_centerlines.geojson"), Path.Combine(output, "river-names.json"), WriteSource);
         Parallel.ForEach(Layers, layer =>
         {
             using var doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(input, layer.File + ".geojson")));
