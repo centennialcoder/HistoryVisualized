@@ -1,0 +1,98 @@
+ne_id,name,from,to,source
+1159123091,Lake Zaysan,,,Natural lake that a dam only raised
+1159123107,Lake Habbaniyah,,,Natural lake that a dam only raised
+1159123191,Lake Kovdozero,,,Natural lake that a dam only raised
+1159123217,Lake Imandra,,,Natural lake that a dam only raised
+1159123229,Ondozero,,,Natural lake that a dam only raised
+1159123247,Koitere,,,Natural lake that a dam only raised
+1159123265,Rikkavesi,,,Natural lake that a dam only raised
+1159123281,Lake Ilmen,,,Natural lake that a dam only raised
+1159123301,Oulujärvi,,,Natural lake that a dam only raised
+1159123319,Kemijärvi,,,Natural lake that a dam only raised
+1159123333,Umbozero,,,Natural lake that a dam only raised
+1159123397,Akkajaure,,,Natural lake that a dam only raised
+1159123415,Stora Lulevatten,,,Natural lake that a dam only raised
+1159123435,Mjøsa,,,Natural lake that a dam only raised
+1159123651,Southern Indian Lake,,,Natural lake that a dam only raised
+1159123681,Cedar Lake,,,Natural lake that a dam only raised
+1159123697,Sipiwesk Lake,,,Natural lake that a dam only raised
+1159123733,Umfreville Lake,,,Natural lake that a dam only raised
+1159123765,Lac Seul,,,Natural lake that a dam only raised
+1159123795,Lake Abitibi,,,Natural lake that a dam only raised
+1159123839,Lac Saint-Jean,,,Natural lake that a dam only raised
+1159123857,Lake Péribonca,,,Natural lake that a dam only raised
+1159124087,Lower Arrow Lake,,,Natural lake that a dam only raised
+1159124345,Upper Arrow Lake,,,Natural lake that a dam only raised
+1159124141,Lake Chelan,,,Natural lake that a dam only raised
+1159124231,Lac Bermen,,,Natural lake that a dam only raised
+1159125041,Lake Kubenskoye,,,Natural lake that a dam only raised
+1159127169,Lake Pukaki,,,Natural lake that a dam only raised
+1159127183,Lake Manapouri,,,Natural lake that a dam only raised
+1159127195,Lake Te Anau,,,Natural lake that a dam only raised
+1159127227,Lake Hawea,,,Natural lake that a dam only raised
+1159127275,Lake Coleridge,,,Natural lake that a dam only raised
+1159127287,Lake Waikaremoana,,,Natural lake that a dam only raised
+1159127329,Lake Monowai,,,Natural lake that a dam only raised
+1159122923,Khashm el-Girba,1964,,https://en.wikipedia.org/wiki/Khashm_el-Girba_Dam
+1159123003,Xinfengjiang Reservoir,1960,,https://en.wikipedia.org/wiki/Xinfengjiang_Dam
+1159123029,Victoria Reservoir (Sri Lanka),1985,,https://en.wikipedia.org/wiki/Victoria_Dam_(Sri_Lanka)
+1159123125,Lake Tharthar,1956,,https://en.wikipedia.org/wiki/Lake_Tharthar
+1159123351,Verkhnetulomskoye Reservoir,1965,,https://en.wikipedia.org/wiki/Verkhnetulomskoye_Reservoir
+1159123465,Camargos Reservoir,1960,,https://pt.wikipedia.org/wiki/Usina_Hidrelétrica_de_Camargos
+1159123531,Três Irmãos Reservoir,1991,,https://en.wikipedia.org/wiki/Três_Irmãos_Dam
+1159123547,Mascarenhas de Moraes Reservoir,1956,,https://pt.wikipedia.org/wiki/Usina_Hidrelétrica_Mascarenhas_de_Moraes
+1159123871,La Grande 2 (Robert-Bourassa Reservoir),1979,,https://www.wikidata.org/wiki/Q1337872
+1159123919,Serebryanskoye Reservoir,1972,,https://www.wikidata.org/wiki/Q3511603
+1159123939,Manicouagan Reservoir,1970,,https://en.wikipedia.org/wiki/Daniel-Johnson_dam
+1159124029,Fort Peck Lake,1940,,https://en.wikipedia.org/wiki/Fort_Peck_Dam
+1159124317,Wheeler Lake,1936,,https://en.wikipedia.org/wiki/Wheeler_Dam
+1159124413,Ossokmanuan Reservoir,1963,,https://en.wikipedia.org/wiki/Churchill_Falls_Generating_Station
+1159124425,Red Bluff Reservoir,1936,,https://en.wikipedia.org/wiki/Red_Bluff_Dam
+1159124439,Brantley Lake,1987,,https://en.wikipedia.org/wiki/Brantley_Dam
+1159124479,Trinity Lake,1962,,https://en.wikipedia.org/wiki/Trinity_Dam
+1159124537,American Falls Reservoir,1927,,https://en.wikipedia.org/wiki/American_Falls_Dam
+1159124547,Presa de la Boquilla,1916,,https://es.wikipedia.org/wiki/Presa_de_la_Boquilla
+1159124567,Infiernillo Reservoir,1964,,https://en.wikipedia.org/wiki/Infiernillo_Dam
+1159124635,Presa Marte R. Gómez,1946,,https://es.wikipedia.org/wiki/Presa_Marte_R._Gómez
+1159124659,Lake Marion,1941,,https://en.wikipedia.org/wiki/Lake_Marion_(South_Carolina)
+1159124773,Presa Manuel Ávila Camacho,1946,,https://es.wikipedia.org/wiki/Presa_Manuel_Ávila_Camacho
+1159124783,Presa Vicente Guerrero,1971,,https://en.wikipedia.org/wiki/Vicente_Guerrero_Dam
+1159124935,Lake Mitchell,1923,,https://en.wikipedia.org/wiki/Coosa_River
+1159124989,Kakhovka Reservoir,1956,2022,https://en.wikipedia.org/wiki/Kakhovka_Reservoir
+1159125027,Sobradinho Reservoir,1979,,https://en.wikipedia.org/wiki/Sobradinho_Dam
+1159125107,Toktogul Reservoir,1976,,https://en.wikipedia.org/wiki/Toktogul_Dam
+1159125243,Ilha Solteira Reservoir,1973,,https://en.wikipedia.org/wiki/Ilha_Solteira_Dam
+1159125251,Vilyuy Reservoir,1969,,https://en.wikipedia.org/wiki/Vilyuy_Dam
+1159125269,Kostroma Reservoir (arm of the Gorky Reservoir),1955,,https://en.wikipedia.org/wiki/Gorky_Reservoir
+1159125457,Entrepeñas Reservoir,1956,,https://en.wikipedia.org/wiki/Entrepeñas_Reservoir
+1159125483,Hirakud Reservoir,1957,,https://en.wikipedia.org/wiki/Hirakud_Dam
+1159125497,Nagarjuna Sagar,1967,,https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam
+1159125505,Danjiangkou Reservoir,1973,,https://en.wikipedia.org/wiki/Danjiangkou_Reservoir
+1159125549,Vaal Dam,1938,,https://en.wikipedia.org/wiki/Vaal_Dam
+1159125611,Orellana Reservoir,1961,,https://es.wikipedia.org/wiki/Embalse_de_Orellana
+1159125639,Xin'anjiang Reservoir (Qiandao Lake),1959,,https://www.wikidata.org/wiki/Qiandao_Lake
+1159125665,Cíjara Reservoir,1956,,https://en.wikipedia.org/wiki/Cíjara_Dam
+1159125673,Porto Primavera Reservoir,1999,,https://en.wikipedia.org/wiki/Eng_Sérgio_Motta_Dam
+1159125735,Guri Reservoir,1978,,https://en.wikipedia.org/wiki/Guri_Dam
+1159125781,Embalse Ezequiel Ramos Mexía,1972,,https://en.wikipedia.org/wiki/El_Chocón_Dam
+1159125835,Guárico Reservoir,1956,,https://en.wikipedia.org/wiki/Calabozo
+1159125877,Vanderkloof Dam,1977,,https://en.wikipedia.org/wiki/Vanderkloof_Dam
+1159125983,Chavantes Reservoir,1971,,https://pt.wikipedia.org/wiki/Usina_Hidrelétrica_de_Chavantes
+1159126009,Senanayake Samudraya,1953,,https://en.wikipedia.org/wiki/Senanayake_Samudraya
+1159126023,Buendía Reservoir,1958,,https://es.wikipedia.org/wiki/Embalse_de_Buendía
+1159126037,Beidagang Reservoir,1980,,https://en.wikipedia.org/wiki/Beidagang_Reservoir
+1159126063,Kaunas Reservoir,1959,,https://en.wikipedia.org/wiki/Kaunas_Reservoir
+1159127261,Lake Benmore,1965,,https://en.wikipedia.org/wiki/Lake_Benmore
+1159127371,Lake Dunstan,1993,,https://en.wikipedia.org/wiki/Lake_Dunstan
+1159123597,Miguel Alemán Reservoir,1954,,https://en.wikipedia.org/wiki/Miguel_Alemán_Dam
+1159108013,Lake Havasu,1938,,https://en.wikipedia.org/wiki/Lake_Havasu
+1159108561,Canyon Ferry Lake,1954,,https://en.wikipedia.org/wiki/Canyon_Ferry_Dam
+1159110551,Hebgen Lake,1914,,https://en.wikipedia.org/wiki/Hebgen_Dam
+1159110565,Lake Walcott,1906,,https://en.wikipedia.org/wiki/Minidoka_Dam
+1159110583,Lake Granby,1950,,https://en.wikipedia.org/wiki/Lake_Granby
+1159116959,Koka Reservoir,1960,,https://en.wikipedia.org/wiki/Koka_Reservoir
+1159126735,Lake Razazah (Lake Milh),1975,,https://en.wikipedia.org/wiki/Lake_Milh
+1159126453,Salton Sea,1905,,https://en.wikipedia.org/wiki/Salton_Sea
+1159127033,Aydar Lake,1969,,https://en.wikipedia.org/wiki/Aydar_Lake
+1159115721,Pong Dam lake,1974,,https://en.wikipedia.org/wiki/Pong_Dam
+1159122817,Songhua Lake,1943,,https://en.wikipedia.org/wiki/Fengman_Dam

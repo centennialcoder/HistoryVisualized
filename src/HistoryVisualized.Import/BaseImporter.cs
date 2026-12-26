@@ -19,14 +19,16 @@ public static class BaseImporter
         ("ne_10m_populated_places_simple", "modern-cities", ["name", "scalerank", "min_zoom", "pop_max", "adm0cap"]),
     ];
 
-    public static void Run(string input, string output)
+    public static void Run(string input, string reservoirList, string output)
     {
         var source = Sources.NaturalEarth;
         Sources.Require(source);
         Directory.CreateDirectory(output);
         var dated = DatedLake.Read(Path.Combine(input, "ne_10m_lakes_historic.geojson"));
+        using var fineLakes = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(input, "ne_10m_lakes.geojson")));
+        var reservoirs = Reservoirs.Read(fineLakes.RootElement.GetProperty("features"), File.ReadLines(reservoirList));
         // The page changes its lakes only in these years.
-        File.WriteAllText(Path.Combine(output, "lake-years.json"), JsonSerializer.Serialize(DatedLake.ChangeYears(dated)));
+        File.WriteAllText(Path.Combine(output, "lake-years.json"), JsonSerializer.Serialize(DatedLake.ChangeYears(dated).Union(Reservoirs.ChangeYears(reservoirs.Values)).Order()));
         RiverLabels.Run(Path.Combine(input, "ne_10m_rivers_lake_centerlines.geojson"), Path.Combine(output, "river-names.json"), WriteSource);
         Parallel.ForEach(Layers, layer =>
         {
@@ -49,7 +51,12 @@ public static class BaseImporter
                         w.WritePropertyName(p.Name.ToLowerInvariant());
                         p.Value.WriteTo(w);
                     }
-                if (lakes && DatedLake.FirstYear(GeoJson.ToGeometry(f.GetProperty("geometry")), dated) is { } from) w.WriteNumber("from", from);
+                if (lakes)
+                {
+                    var years = reservoirs.GetValueOrDefault(f.GetProperty("properties").GetProperty("ne_id").GetInt64());
+                    if ((DatedLake.FirstYear(GeoJson.ToGeometry(f.GetProperty("geometry")), dated) ?? years?.From) is { } from) w.WriteNumber("from", from);
+                    if (years?.To is { } to) w.WriteNumber("to", to);
+                }
                 WriteSource(w);
                 w.WritePropertyName("geometry");
                 if (layer.Output.StartsWith("ocean")) GeoJson.Write(w, new MultiPolygon([.. OceanCutter.Cut(GeoJson.ToGeometry(f.GetProperty("geometry")))]), GeoJson.Decimals);

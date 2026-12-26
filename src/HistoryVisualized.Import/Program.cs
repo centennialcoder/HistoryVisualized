@@ -62,7 +62,7 @@ var steps = new Dictionary<string, Action>
     ["cities"] = () => CityImporter.Run(ohm, cliopatria, Path.Combine(raw, "buringh", "european-urban-population.tab"),
         Path.Combine(root, "data", "buringh-corrections.csv"), Path.Combine(root, "data", "populations"), wikidataFile,
         CommonsLicenses.Load(commonsFile), Path.Combine(data, "cities"), Path.Combine(data, "ohm"), Timeline.FirstShown, Timeline.LastShown),
-    ["base"] = () => BaseImporter.Run(Path.Combine(raw, "natural-earth"), Path.Combine(data, "base")),
+    ["base"] = () => BaseImporter.Run(Path.Combine(raw, "natural-earth"), Path.Combine(root, "data", "reservoirs.csv"), Path.Combine(data, "base")),
     ["relief"] = () => ReliefTiler.Run(Path.Combine(raw, "natural-earth", "NE2_HR_LC_SR_W", "NE2_HR_LC_SR_W.tif"), Path.Combine(data, "relief")),
 };
 if (args.FirstOrDefault(a => !steps.ContainsKey(a)) is { } unknown)

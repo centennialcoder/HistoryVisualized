@@ -156,6 +156,7 @@ joins it into *places*. A place is one spot on the map, with its dated names, it
 - `OceanCutter.cs` cuts the sea into pieces of at most about 1,500 points. As one huge shape with thousands of islands, it was drawn wrongly, with strips
   of sea across India.
 - `DatedLakes.cs` gives four old lakes, such as the Aral Sea, their years, and the lakes left of them their first year. The page shows a lake only in its years.
+- `Reservoirs.cs` gives man-made lakes the years in which they existed.
 - `ReliefTiler.cs` cuts one large relief picture into 512-pixel tiles for zoom levels 0 to 5. The tiles use the usual web map grid, but the page
   bends them around a globe.
 
@@ -243,6 +244,7 @@ importer, also look at the map.
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
 | The Wikipedia page of a detailed state | `data/wikipedia-pages.json` (the `wikipedia` command writes it anew) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
+| The years of a reservoir | `data/reservoirs.csv` (each line needs a source; read by `Reservoirs.cs`) |
 | The name written along a river | `Better` in `RiverNames.cs` |
 | A lake that changed | `Periods` in `DatedLakes.cs` (the old outline must be in Natural Earth's historic lakes) |
 | How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |
@@ -258,6 +260,7 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 - Borders on rivers that are no longer borders are as rough as Cliopatria, unless OHM covers them or the river is in `river-borders.csv`.
 - At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
 - Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
+- Reservoirs appear at full size in one year. Some small ones that Natural Earth does not mark as reservoirs show in every year.
 - Old lakes change in one step, although they really shrank over years.
 - River names are the modern ones in every year. Canals have a line but no name, although most did not exist yet in older years.
 - After 2024 the borders are assumed, not known.

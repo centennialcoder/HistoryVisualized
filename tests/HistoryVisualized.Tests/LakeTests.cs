@@ -72,4 +72,22 @@ public class LakeTests
         }
         finally { File.Delete(file); }
     }
+
+    [Fact]
+    public void ReservoirsGetTheirYearsFromTheListFirst()
+    {
+        static string Lake(int id, string kind, int year) => $$$"""{"properties":{"ne_id":{{{id}}},"name":"L{{{id}}}","featurecla":"{{{kind}}}","year":{{{year}}} }}""";
+        static System.Text.Json.JsonElement Lakes(params string[] all) => System.Text.Json.JsonDocument.Parse($"[{string.Join(",", all)}]").RootElement;
+        string[] list = ["ne_id,name,from,to,source", "2,Raised lake,,,Natural lake", "3,Burst dam,1956,2022,somewhere"];
+        var lakes = Lakes(Lake(1, "Reservoir", 1970), Lake(2, "Reservoir", 1926), Lake(3, "Reservoir", -99), Lake(4, "Lake", -99));
+        var years = Reservoirs.Read(lakes, list);
+        Assert.Equal(new(1970, null), years[1]);
+        Assert.Equal(new(null, null), years[2]);
+        Assert.Equal(new(1956, 2022), years[3]);
+        Assert.False(years.ContainsKey(4));
+        Assert.Equal([1956, 1970, 2023], Reservoirs.ChangeYears(years.Values));
+        Assert.Throws<InvalidDataException>(() => Reservoirs.Read(lakes, list[..2])); // 3 has no year
+        Assert.Throws<InvalidDataException>(() => Reservoirs.Read(lakes, [.. list, "9,Unknown,1900,,somewhere"]));
+        Assert.Throws<InvalidDataException>(() => Reservoirs.Read(lakes, [.. list[..2], "3,No source,1956,,"]));
+    }
 }

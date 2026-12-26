@@ -96,6 +96,13 @@ Some lakes appear only in the years they existed (`DatedLakes.cs`, which also na
 All outlines come from Natural Earth. The real lakes shrank step by step, but there are no free outlines for the years between.
 Borders before 1987 reach the old shore of the Aral Sea. After that, its dried bed is divided along the exact modern border.
 
+## Reservoirs
+
+Man-made lakes, such as Lake Nasser, appear in the year they were filled or their dam opened. Most years come from Natural Earth.
+`data/reservoirs.csv` adds missing years and corrects wrong ones, with a source on each line. It also lists natural lakes that Natural Earth
+calls reservoirs because a dam raised them. Those lines have no year, and the lakes show in every year at today's size.
+The import stops if a reservoir has no year and no line. Small man-made lakes that Natural Earth marks as plain lakes may still show too early.
+
 ## Borders that still exist today
 
 Many old borders ran where a border runs today, often along a river. Where one of Cliopatria's borders stays within 12 km of
