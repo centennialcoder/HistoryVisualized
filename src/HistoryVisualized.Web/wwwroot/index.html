@@ -27,6 +27,7 @@
     <label><input type="checkbox" data-group="modernBorders"> Modern borders</label>
     <label><input type="checkbox" data-group="modernCities"> Modern cities</label>
     <label class="range">Color strength <input type="range" id="opacity" min="0" max="100" value="60"></label>
+    <button type="button" id="aboutButton">About</button>
     <button type="button" id="credits">Sources and licenses</button>
   </details>
 
@@ -54,6 +55,14 @@
   </footer>
 
   <dialog id="about">
+    <h2>About this map</h2>
+    <p>This is an interactive globe showing how the borders of all the countries change over time.</p>
+    <p>I was inspired by the wonderful series of atlases published by Colin McEvedy, such as <a href="https://www.penguinrandomhouse.com/books/286352/the-new-penguin-atlas-of-ancient-history-by-colin-mcevedy-illustrated-by-john-woodcock/" target="_blank" rel="noopener"><cite>The New Penguin Atlas of Ancient History</cite></a>, and the numerous historical atlases I read as a child in my father's library.</p>
+    <p>Mark Scherer, Christmas 2026</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="licenses">
     <h2>Sources and licenses</h2>
     <p>HistoryVisualized © 2026 Mark Scherer. The <a href="https://github.com/centennialcoder/HistoryVisualized" target="_blank" rel="noopener">code</a> is under the <a href="https://github.com/centennialcoder/HistoryVisualized/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>. The map data and MapLibre keep their own licenses, listed below.</p>
     <ul id="sources"></ul>

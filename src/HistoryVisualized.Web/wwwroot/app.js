@@ -467,7 +467,8 @@ for (const s of sources) {
   }
   $('sources').append(item);
 }
-$('credits').onclick = () => $('about').showModal();
+$('aboutButton').onclick = () => $('about').showModal();
+$('credits').onclick = () => $('licenses').showModal();
 
 // ---- Start ----
 
