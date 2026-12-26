@@ -13,7 +13,7 @@ public class MapTests
         NewCaledonia = "New Caledonia (Hudson's Bay Company)", Union = "Province of Canada", Rupert = "Rupert's Land", Northwest = "North-Western Territory", Columbia = "British Columbia",
         Oregon = "Oregon Country: open to the United States and Britain", Mexico1824 = "Federated Republic of Mexico", Mexico1836 = "Centralist Republic of Mexico", Mexico1846 = "Second Federal Republic of Mexico";
 
-    private sealed record Shape(string Name, int From, int To, bool Umbrella, Geometry Geometry);
+    private sealed record Shape(string Name, int From, int To, bool Umbrella, double Km2, Geometry Geometry);
 
     private static readonly Lazy<List<Shape>> Map = new(() =>
     {
@@ -24,7 +24,7 @@ public class MapTests
         {
             int chunk = b.GetProperty("chunk").GetInt32();
             if (!chunks.TryGetValue(chunk, out var doc)) chunks[chunk] = doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, $"{chunk}.json")));
-            return new Shape(b.GetProperty("name").GetString()!, b.GetProperty("from").GetInt32(), b.GetProperty("to").GetInt32(), b.GetProperty("umbrella").GetBoolean(), GeoJson.ToGeometry(doc.RootElement.GetProperty(b.GetProperty("id").GetInt32().ToString())));
+            return new Shape(b.GetProperty("name").GetString()!, b.GetProperty("from").GetInt32(), b.GetProperty("to").GetInt32(), b.GetProperty("umbrella").GetBoolean(), b.GetProperty("area").GetDouble(), GeoJson.ToGeometry(doc.RootElement.GetProperty(b.GetProperty("id").GetInt32().ToString())));
         }).ToList();
     });
 
@@ -131,6 +131,31 @@ public class MapTests
     [MapTheory]
     [InlineData(1800, "British Empire"), InlineData(1866, "British Empire"), InlineData(1931, "British Empire"), InlineData(1932, "")]
     public void CanadaIsInTheOutlineOfTheBritishEmpireUntil1931(int year, string empire) => Assert.Equal(empire, Owner(-79.4, 43.7, year, umbrella: true).Trim('(', ')'));
+
+    [MapFact]
+    public void EachColonyHasOneCapitalOnItsOwnLandInEveryYear()
+    {
+        var listed = CityTables.ReadCapitals(File.ReadLines(Repository.File("data", "treaties", "capitals.csv"))).Select(c => c.Capital).ToList();
+        using var doc = JsonDocument.Parse(File.ReadAllBytes(Repository.File("src", "HistoryVisualized.Web", "wwwroot", "data", "cities", "places.json")));
+        var shown = doc.RootElement.GetProperty("places").EnumerateArray().SelectMany(p => p.GetProperty("capitals").EnumerateArray()
+            .Select(c => (State: c.GetProperty("state").GetString()!, From: c.GetProperty("from").GetInt32(), To: c.GetProperty("to").GetInt32(), Tier: c.GetProperty("tier").GetInt32(),
+                City: p.GetProperty("name").GetString()!, Lon: p.GetProperty("at")[0].GetDouble(), Lat: p.GetProperty("at")[1].GetDouble()))).ToLookup(c => c.State);
+        var wrong = new List<string>();
+        foreach (string state in listed.Select(c => c.State).Distinct())
+            foreach (var shape in Map.Value.Where(s => s.Name == state && !s.Umbrella))
+                for (int year = shape.From; year <= Math.Min(shape.To, 2026); year++)
+                {
+                    if (state is "New Brunswick" or "Cape Breton Island" && year == 1784) continue; // founded the year after
+                    var capitals = shown[state].Where(c => c.From <= year && year <= c.To).ToList();
+                    if (capitals.Count != 1) { wrong.Add($"{state} {year}: {capitals.Count} capitals"); continue; }
+                    var c = capitals[0];
+                    if (!shape.Geometry.IsWithinDistance(new Point(c.Lon, c.Lat), 0.02)) wrong.Add($"{state} {year}: {c.City} is outside");
+                    double km2 = shape.Km2;
+                    if (state != "Canada" && c.Tier != (km2 >= 300_000 ? 1 : km2 >= 30_000 ? 2 : 3)) wrong.Add($"{state} {year}: size {c.Tier} for {km2:F0} km2");
+                }
+        Assert.Empty(wrong);
+        foreach (var c in listed) if (!Map.Value.Any(s => s.Name == c.State && s.From <= c.To && c.From <= s.To)) Assert.Fail($"{c.State} is not on the map.");
+    }
 
     [MapFact]
     public void NoFortIsLeftInNorthAmerica()

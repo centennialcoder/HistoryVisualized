@@ -134,6 +134,7 @@ The same goes for Puerto Rico, Guam, the Philippines, Cuba and Hawaii around 189
 | `zones.csv` | A point inside each area that the lines enclose |
 | `owners.csv` | Who held each area, from which treaty on |
 | `states.csv` | Name, color and article of each colony that Cliopatria does not have |
+| `capitals.csv` | Capitals of the Canadian colonies, and Ottawa until Wikidata has it in 1932 |
 | `hudson-bay.geojson` | The watershed of Hudson Bay, made by `tools/hudson-bay.py` from heights (NOAA) and rivers (Natural Earth) |
 
 - **Dates:** the map shows each year as it stood on 1 July, and a treaty counts from the day it took effect, not from its signing. So Louisiana
@@ -146,6 +147,8 @@ The same goes for Puerto Rico, Guam, the Philippines, Cuba and Hawaii around 189
   Canada appears in 1867. It gets Rupert's Land and the North-Western Territory in 1871 (15 July 1870), British Columbia in 1872 (20 July 1871),
   Prince Edward Island in 1873, the Arctic islands in 1881 and Newfoundland in 1949. It leaves the British Empire's outline in 1932, as in Cliopatria.
   Provinces that Canada made from its own land, such as Manitoba, are not drawn.
+- **Capitals** follow the same 1 July rule, so the seat of the Province of Canada moves from Kingston to Montreal, Toronto, Quebec, Toronto, Quebec and Ottawa.
+  The lands of the Hudson's Bay Company and the Queen Charlotte Islands have none.
 - **Native nations:** a treaty line shows what states agreed among themselves. Much of the land was still held by Native nations, which Cliopatria
   does not draw here after 1782. The popup says so.
 - **The Confederacy** keeps the land it controlled each year as Cliopatria draws it, without areas under 3,000 km², and with all of Texas.

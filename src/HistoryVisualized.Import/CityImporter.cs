@@ -8,10 +8,10 @@ public static class CityImporter
 {
     private const int MinYearsBetweenFigures = 5; // for the map; the spreadsheet keeps every figure
 
-    public static void Run(string ohmFolder, string cliopatria, string buringh, string corrections, string lists, string wikidata, CommonsLicenses commons,
+    public static void Run(string ohmFolder, string cliopatria, string buringh, string corrections, string lists, string treatyCapitals, string wikidata, CommonsLicenses commons,
         string output, string ohmOutput, int firstYear, int lastYear)
     {
-        foreach (var source in new[] { Sources.OpenHistoricalMap, Sources.Buringh, Sources.UsCensus, Sources.CitedCities, Sources.Wikidata }) Sources.Require(source);
+        foreach (var source in new[] { Sources.OpenHistoricalMap, Sources.Buringh, Sources.UsCensus, Sources.CitedCities, Sources.Wikidata, Sources.Treaties }) Sources.Require(source);
         var facts = WikidataFacts.Load(wikidata);
         var cities = OhmImporter.ReadCities(Path.Combine(ohmFolder, "cities.json"), commons, facts.Labels, ohmOutput, firstYear, lastYear);
         var european = CityTables.ReadEuropeanCities(File.ReadLines(buringh), File.ReadLines(corrections));
@@ -21,7 +21,8 @@ public static class CityImporter
         tables.AddListedCities(census, Sources.UsCensus.Id);
         tables.AddListedCities(CityTables.ReadList(File.ReadLines(Path.Combine(lists, "cited.csv")), Sources.CitedCities.Id), Sources.CitedCities.Id);
         tables.AddPopulations(facts.Populations);
-        tables.AddCapitals(States(cliopatria, Path.Combine(ohmFolder, "central-europe.json"), commons, facts, firstYear, lastYear), facts);
+        tables.AddCapitals(States(cliopatria, Path.Combine(ohmFolder, "central-europe.json"), commons, facts, firstYear, lastYear), facts,
+            CityTables.ReadCapitals(File.ReadLines(treatyCapitals)));
         tables.LinkSuccessors();
 
         // The English name, for years in which no dated city record gives the name of the time.
@@ -82,7 +83,7 @@ public static class CityImporter
         SaveCsv(Path.Combine(output, "capitals.csv"), "city,longitude,latitude,state,from,to,dates,source,source_version,license,record",
             places.SelectMany(p => p.Capitals.Select(c => new object[] { p.Name, Math.Round(p.Lon, 3), Math.Round(p.Lat, 3), c.State, c.From, c.To,
                 c.Dated ? "from source" : "assumed: whole life of the state", c.Source,
-                c.Source == Sources.Wikidata.Id ? facts.Retrieved : cities[0].SourceVersion, "CC0-1.0", c.Record })));
+                Version(c.Source), License(c.Source), c.Record })));
 
         Console.WriteLine($"cities: {places.Count} places with a population or capital role, {others.Count} other city records; "
             + $"{places.Count(p => p.Figures.Count > 0)} places with {places.Sum(p => p.Figures.Count)} population figures; "

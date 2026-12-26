@@ -396,6 +396,7 @@ const sourceLine = p => {
   const line = element('small', `Source: ${sourceById.get(p.source).title}, ${p.sourceVersion}, ${p.license}`);
   if (p.source === 'wikidata' && p.record) line.append(' (', link(p.record, `https://www.wikidata.org/wiki/${p.record}`), ')');
   if (p.source === 'openhistoricalmap') line.append(' (', link(p.record, `https://www.openhistoricalmap.org/${p.record}`), ')');
+  if (p.source === 'treaties' && p.record?.startsWith('https://')) line.append(' (', link('article', p.record), ')');
   return line;
 };
 const describeCity = p => {

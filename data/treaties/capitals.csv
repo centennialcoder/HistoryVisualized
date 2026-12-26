@@ -1,0 +1,23 @@
+state,city,wikidata,longitude,latitude,from,to,tier,url,note
+Quebec,Quebec,Q2145,-71.207,46.813,1783,1791,1,https://en.wikipedia.org/wiki/Province_of_Quebec_(1763–1791),
+Upper Canada,Newark,Q448372,-79.072,43.255,1792,1795,2,https://en.wikipedia.org/wiki/Niagara-on-the-Lake,Now Niagara-on-the-Lake
+Upper Canada,York,Q172,-79.38,43.653,1796,1840,2,https://en.wikipedia.org/wiki/Upper_Canada,Moved on 1 February 1796; named Toronto from 1834
+Lower Canada,Quebec,Q2145,-71.207,46.813,1792,1840,1,https://en.wikipedia.org/wiki/Quebec_City,
+Province of Canada,Kingston,Q202973,-76.481,44.231,1841,1843,1,https://en.wikipedia.org/wiki/Province_of_Canada,
+Province of Canada,Montreal,Q340,-73.559,45.496,1844,1849,1,https://en.wikipedia.org/wiki/Province_of_Canada,Parliament was burned down in April 1849; the government left in the autumn
+Province of Canada,Toronto,Q172,-79.38,43.653,1850,1851,1,https://en.wikipedia.org/wiki/Province_of_Canada,
+Province of Canada,Quebec,Q2145,-71.207,46.813,1852,1855,1,https://en.wikipedia.org/wiki/Province_of_Canada,Moved in the autumn of 1851
+Province of Canada,Toronto,Q172,-79.38,43.653,1856,1859,1,https://en.wikipedia.org/wiki/Province_of_Canada,Moved in the autumn of 1855
+Province of Canada,Quebec,Q2145,-71.207,46.813,1860,1865,1,https://en.wikipedia.org/wiki/Province_of_Canada,Moved in the autumn of 1859
+Province of Canada,Ottawa,Q1930,-75.69,45.421,1866,1866,1,https://en.wikipedia.org/wiki/Ottawa,Moved in the autumn of 1865
+Canada,Ottawa,Q1930,-75.69,45.421,1867,1931,1,https://en.wikipedia.org/wiki/Ottawa,Wikidata has it from 1932 on
+New Brunswick,Fredericton,Q2138,-66.642,45.961,1785,1866,2,https://en.wikipedia.org/wiki/New_Brunswick,Chosen in 1785
+Nova Scotia,Halifax,Q2141,-63.575,44.646,1783,1866,2,"https://en.wikipedia.org/wiki/Halifax,_Nova_Scotia",
+Cape Breton Island,Sydney,Q932261,-60.196,46.136,1785,1820,3,"https://en.wikipedia.org/wiki/Sydney,_Nova_Scotia",Founded in 1785
+St. John's Island,Charlottetown,Q2127,-63.127,46.235,1783,1798,3,https://en.wikipedia.org/wiki/Charlottetown,
+Prince Edward Island,Charlottetown,Q2127,-63.127,46.235,1799,1872,3,https://en.wikipedia.org/wiki/Charlottetown,
+Newfoundland,St. John's,Q2082,-52.712,47.56,1783,1808,2,"https://en.wikipedia.org/wiki/St._John's,_Newfoundland_and_Labrador",
+Newfoundland,St. John's,Q2082,-52.712,47.56,1809,1948,1,"https://en.wikipedia.org/wiki/St._John's,_Newfoundland_and_Labrador",Larger with Labrador
+Vancouver Island,Victoria,Q2132,-123.368,48.425,1849,1866,2,"https://en.wikipedia.org/wiki/Victoria,_British_Columbia",
+British Columbia,New Westminster,Q876122,-122.911,49.206,1859,1867,1,https://en.wikipedia.org/wiki/New_Westminster,Named capital in February 1859
+British Columbia,Victoria,Q2132,-123.368,48.425,1868,1871,1,"https://en.wikipedia.org/wiki/Victoria,_British_Columbia",Named capital on 25 May 1868

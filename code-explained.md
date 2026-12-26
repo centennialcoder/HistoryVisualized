@@ -161,7 +161,7 @@ joins it into *places*. A place is one spot on the map, with its dated names, it
 - **Matching:** names are compared in lower case without accents, and must be close together. A shared Wikidata number also counts.
 - **Which population wins:** Buringh's European table, then the US census list, then the hand-made `cited.csv`, then Wikidata.
 - **Capitals:** OHM's own capital for a border wins. Otherwise Wikidata's is used, but only if it lies inside or close to the state's border in
-  those years.
+  those years. The Canadian colonies are not in Cliopatria, so their capitals come from `data/treaties/capitals.csv`.
 
 `populations.csv` and `capitals.csv` hold the same information as spreadsheets. The map does not use them.
 

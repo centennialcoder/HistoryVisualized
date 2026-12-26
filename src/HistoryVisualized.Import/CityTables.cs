@@ -187,7 +187,16 @@ public sealed class CityTables
         }
     }
 
-    public void AddCapitals(IReadOnlyList<State> states, WikidataFacts facts)
+    /// <summary>Reads data/treaties/capitals.csv: capitals of the states that are only in the treaty lists.</summary>
+    public static List<(CapitalClaim Claim, Capital Capital)> ReadCapitals(IEnumerable<string> lines) =>
+        lines.Skip(1).Where(l => l != "").Select(SplitCsv).Select(c =>
+        {
+            if (c.Length != 10 || !(int.TryParse(c[5], out int from) && int.TryParse(c[6], out int to) && from <= to) || c[7] is not ("1" or "2" or "3") || !c[8].StartsWith("https://"))
+                throw new InvalidDataException($"Bad line in capitals.csv: {string.Join(",", c)}");
+            return (new CapitalClaim(c[0], c[2], c[1], Number(c[3]), Number(c[4]), from, to), new Capital(from, to, int.Parse(c[7]), c[0], true, Sources.Treaties.Id, c[8]));
+        }).ToList();
+
+    public void AddCapitals(IReadOnlyList<State> states, WikidataFacts facts, IReadOnlyList<(CapitalClaim Claim, Capital Capital)>? listed = null)
     {
         var claims = facts.Capitals.ToLookup(c => c.State);
         var recordCity = cities.ToDictionary(c => c.Record);
@@ -207,6 +216,12 @@ public sealed class CityTables
 
         foreach (var (city, claim, capital) in found)
             (city is not null ? placeOf.GetValueOrDefault(city) ?? Link(NewPlace(city), city) : PlaceFor(claim!)).Capitals.Add(capital);
+        foreach (var (claim, capital) in listed ?? [])
+        {
+            var place = PlaceFor(claim);
+            place.Names.Add(Fold(claim.Name)); // so that the record of York joins Toronto
+            place.Capitals.Add(capital);
+        }
         AddFigures(facts.Populations); // capitals can have introduced new places
         foreach (var place in Places) place.Capitals = Merge(place.Capitals);
     }

@@ -84,6 +84,19 @@ public class CityTests
         Assert.Equal((1453, 1922, 1, true), Assert.Single(place.Capitals.Select(c => (c.From, c.To, c.Tier, c.Dated))));
     }
 
+    [Fact]
+    public void ListedCapitalJoinsTheRecordsOfItsOldAndNewName()
+    {
+        var tables = new CityTables([Record("York", 1794, 1833, -79.37, 43.65, ""), Record("Toronto", 1834, 2026, -79.38, 43.65, "Q172", "node/2")]);
+        var listed = CityTables.ReadCapitals(["header", "Upper Canada,York,Q172,-79.38,43.653,1796,1840,2,https://example.org,", "Province of Canada,Toronto,Q172,-79.38,43.653,1850,1851,1,https://example.org,"]);
+        tables.AddCapitals([], new WikidataFacts("v", [], [], []), listed);
+        tables.LinkSuccessors();
+        var place = Assert.Single(tables.Places);
+        Assert.Equal(["Toronto", "York"], place.Cities.Select(c => c.Name).Order());
+        Assert.Equal([(1796, 1840, "Upper Canada"), (1850, 1851, "Province of Canada")], place.Capitals.Select(c => (c.From, c.To, c.State)));
+        Assert.Throws<InvalidDataException>(() => CityTables.ReadCapitals(["header", "Upper Canada,York,Q172,-79.38,43.653,1840,1796,2,https://example.org,"]));
+    }
+
     [Theory]
     [InlineData("洛阳市", true)]
     [InlineData("Θεσσαλονίκη", true)]
