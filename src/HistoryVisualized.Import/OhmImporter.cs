@@ -202,12 +202,14 @@ public static class OhmImporter
 
     /// <summary>Reads the cities that pass the license check, and writes the credits they need and the list of refusals.</summary>
     public static List<City> ReadCities(
-        string input, CommonsLicenses commons, IReadOnlyDictionary<string, string> labels, string output, int firstYear, int lastYear)
+        string input, CommonsLicenses commons, IReadOnlyDictionary<string, string> labels, IReadOnlyDictionary<string, RomanName> romanNames,
+        string output, int firstYear, int lastYear)
     {
         using var doc = JsonDocument.Parse(File.ReadAllBytes(input));
         string version = Version(doc);
         var refused = new List<Refusal>();
         var cities = new List<City>();
+        var noRoman = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var e in doc.RootElement.GetProperty("elements").EnumerateArray())
         {
             var tags = Tags(e);
@@ -226,6 +228,10 @@ public static class OhmImporter
             string wikidata = tags.GetValueOrDefault("wikidata", "").Trim();
             // Without an English name, a name in another script is replaced by the English one from Wikidata.
             if (CityTables.IsForeignScript(name) && !tags.ContainsKey("name:en") && labels.TryGetValue(wikidata, out var label)) name = label;
+            // Failing that, data/roman-names.csv has the spelling.
+            if (CityTables.IsForeignScript(name))
+                if (romanNames.TryGetValue(name, out var roman)) (name, local) = (roman.Roman, roman.Original);
+                else noRoman.Add(name);
             cities.Add(new City(name, local, tags["place"] == "city" ? 1 : 2, from, to,
                 e.GetProperty("lon").GetDouble(), e.GetProperty("lat").GetDouble(), Wikidata.IsId(wikidata) ? wikidata : "",
                 tags.Where(t => t.Key == "name" || t.Key.StartsWith("name:")).Select(t => CityTables.Fold(t.Value)).Where(n => n.Length > 1).ToHashSet(),
@@ -236,6 +242,7 @@ public static class OhmImporter
         Save(Path.Combine(output, "refused-cities.json"), refused);
         Console.WriteLine($"openhistoricalmap cities: {cities.Count} imported, {refused.Count} refused");
         foreach (var g in refused.GroupBy(r => r.Reason).OrderByDescending(g => g.Count())) Console.WriteLine($"  {g.Count()} refused: {g.Key}");
+        if (noRoman.Count > 0) Console.WriteLine($"  WARNING: add a Roman spelling to data/roman-names.csv for: {string.Join(", ", noRoman)}");
         return cities;
     }
 

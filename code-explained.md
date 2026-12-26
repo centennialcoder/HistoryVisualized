@@ -159,7 +159,11 @@ City information comes from several sources that spell names differently and dis
 joins it into *places*. A place is one spot on the map, with its dated names, its population figures and the periods when it was a capital.
 
 - **Matching:** names are compared in lower case without accents, and must be close together. A shared Wikidata number also counts.
-- **Which population wins:** Buringh's European table, then the US census list, then the hand-made `cited.csv`, then Wikidata.
+- **Which population wins:** Buringh's European table, then the lists in `data/populations` in the order that `CityImporter.cs` reads them, then
+  Wikidata. A later source only adds years that the earlier ones do not cover. A figure of 0 marks the end of a town that joined another.
+- **What is left out:** towns known never to have reached 5,000 people, unless they were capitals.
+- **Names:** `LabelOf` puts the original after the Roman spelling when it is in another script. The spellings come from `data/roman-names.csv` and
+  `data/native-names.csv`. The map and the popups show `label`, everything else uses `name`.
 - **Capitals:** OHM's own capital for a border wins. Otherwise Wikidata's is used, but only if it lies inside or close to the state's border in
   those years. The Canadian colonies are not in Cliopatria, so their capitals come from `data/treaties/capitals.csv`.
 
@@ -232,7 +236,8 @@ It also starts loading the chunks needed 50 years ahead, so playback rarely wait
 ### Cities: `citiesFor`
 
 Each city gets a score: its population in that year, multiplied if it is a capital, with more for a larger state. Capitals of the largest
-states always come first. A city's place in the ranking decides from which zoom level it shows.
+states always come first. A city's place in the ranking decides from which zoom level it shows. Large cities (`largeZoom`) show by zoom 5 whatever
+their place: those above 100,000 people since 1900, and above 20,000 before. The dot sizes in `sizeLimits` also fill the "City sizes" window.
 
 Between two population figures up to 100 years apart, `estimate` assumes steady percentage growth. A single figure counts for 25 years. The popup
 says when a number is an estimate.
@@ -257,7 +262,8 @@ Great Lakes. It is skipped if there is no map data. After changing the importer,
 | To change | Look at |
 |---|---|
 | The last year shown | `Timeline.LastShown` |
-| The population of a city outside Europe | `data/populations/cited.csv` (each line needs a citation) |
+| The population of a city | The lists in `data/populations` (see the README) |
+| How a city name is spelled | `data/roman-names.csv` and `data/native-names.csv` |
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
 | Borders in North America since 1783 | `data/treaties` (see the README) |
 | The Wikipedia page of a detailed state | `data/wikipedia-pages.json` (the `wikipedia` command writes it anew) |

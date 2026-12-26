@@ -73,14 +73,14 @@ public class CityTests
         var tables = new CityTables([Record("Constantinople", 330, 1929, 28.95, 41.01, "Q16869"), Record("Istanbul", 1930, 2024, 28.98, 41.01, "Q406", "node/2")]);
         tables.AddListedCities([new("Istanbul", ["istanbul", "constantinople"], 28.95, 41.02, [new(1500, 200000, false, "buringh", ""), new(2000, 8803000, false, "buringh", "")])], "buringh");
         var facts = new WikidataFacts("v", [new("Q12560", "Q16869", "Constantinople", 28.95, 41.01, 1453, 1922), new("Q12560", "Q9", "Far away", 60, 10, null, null)], [],
-            new() { ["Q406"] = new() { [1990] = 6620241, [2020] = 15462452 } });
+            new() { ["Q406"] = new() { [1700] = 700000, [1950] = 90000000, [1990] = 6620241, [1995] = 7000000, [2020] = 15462452 } });
         tables.AddPopulations(facts.Populations);
         var square = new Envelope(25, 35, 35, 45);
         tables.AddCapitals([new("Ottoman Empire", "Q12560", 1300, 1922, 1e6, GeometryFactory.Default.ToGeometry(square), [], "Q12560")], facts);
 
         var place = Assert.Single(tables.Places); // the capital outside the border is not used
         Assert.Equal(2, place.Cities.Count);
-        Assert.Equal([1500, 2000, 2020], place.Figures.Select(f => f.Year)); // Wikidata only continues Buringh's series
+        Assert.Equal([1500, 1990, 2000, 2020], place.Figures.Select(f => f.Year)); // Wikidata continues Buringh's series, and since 1800 fills it where it fits
         Assert.Equal((1453, 1922, 1, true), Assert.Single(place.Capitals.Select(c => (c.From, c.To, c.Tier, c.Dated))));
     }
 
@@ -120,6 +120,117 @@ public class CityTests
         var tables = new CityTables([]);
         tables.AddListedCities(CityTables.ReadList([ListHeader, "Kansas City,,-94.74,39.12,1900,51418,count,Census,", "Kansas City,,-94.62,39.1,1900,163752,count,Census,"], "us-census"), "us-census");
         Assert.Equal([51418, 163752], tables.Places.Select(p => Assert.Single(p.Figures).People));
+    }
+
+    private const string TableHeader = "city,aliases,longitude,latitude,1890,1900,1950";
+    private static (string, string, bool) Cite(int year) => ($"Census of {year}", "", false);
+
+    [Fact]
+    public void TableReadsOneColumnPerYearAndTheEndOfATown()
+    {
+        var city = Assert.Single(CityTables.ReadTable([TableHeader, "Brooklyn,Breuckelen,-73.95,40.65,806343,0,"], "us-census", Cite));
+        Assert.Equal([(1890, 806343L, false), (1900, 0L, true)], city.Figures.Select(f => (f.Year, f.People, f.IsEnd)));
+        Assert.Contains("breuckelen", city.Names);
+        Assert.Equal("Census of 1890", city.Figures[0].Upstream);
+    }
+
+    [Theory]
+    [InlineData("Brooklyn,,-73.95,40.65,806343,0")] // a column short
+    [InlineData("Brooklyn,,-73.95,40.65,many,0,")]
+    [InlineData("Brooklyn,,-73.95,40.65,806343,0,900000")] // has figures after its end
+    public void BrokenTableLinesStopTheImport(string line) =>
+        Assert.Throws<InvalidDataException>(() => CityTables.ReadTable([TableHeader, line], "us-census", Cite));
+
+    [Fact]
+    public void ALaterListFillsOnlyYearsFarFromTheEarlierOnes()
+    {
+        var tables = new CityTables([]);
+        tables.AddListedCities([new("Cairo", ["cairo"], 31.24, 30.04, [new(1897, 570062, false, "yearbooks", ""), new(1927, 1064567, false, "yearbooks", "")])], "yearbooks");
+        tables.AddListedCities([new("Cairo", ["cairo"], 31.26, 30.05, [new(1300, 400000, true, "cited", ""), new(1900, 1, false, "cited", ""), new(1910, 700000, false, "cited", "")])], "cited");
+        tables.AddListedCities([new("Cairo", ["cairo"], 31.24, 30.04, [new(1950, 2493514, true, "un-cities", "")])], "un-cities");
+        tables.AddListedCities(CityTables.ReadWikidataCities(["header", "Q85,Cairo,31.24,30.04,1937:1312000;1996:6800000"]), "wikidata");
+        tables.AddPopulations(new Dictionary<string, SortedDictionary<int, long>> { ["Q85"] = new() { [1937] = 1312000, [1996] = 6800000 } });
+        // The city proper of 1996 would not fit the United Nations' urban area.
+        Assert.Equal([1300, 1897, 1910, 1927, 1937, 1950], Assert.Single(tables.Places).Figures.Select(f => f.Year));
+    }
+
+    [Fact]
+    public void WikidataAddsNothingAfterATownHasJoinedAnother()
+    {
+        var tables = new CityTables([Record("Brooklyn", 1834, 2026, -73.95, 40.65, "Q18419")]);
+        tables.AddListedCities(CityTables.ReadTable([TableHeader, "Brooklyn,,-73.95,40.65,806343,0,"], "us-census", Cite), "us-census");
+        tables.AddPopulations(new Dictionary<string, SortedDictionary<int, long>> { ["Q18419"] = new() { [1860] = 266661, [2020] = 2736074 } });
+        Assert.Equal([1860, 1890, 1900], Assert.Single(tables.Places).Figures.Select(f => f.Year));
+    }
+
+    [Fact]
+    public void WikidataDistrictBesideItsCityIsLeftOut()
+    {
+        var tables = new CityTables([]);
+        tables.AddListedCities([new("Karachi", ["karachi"], 67.01, 24.86, [new(1950, 1055000, true, "un-cities", "")])], "un-cities");
+        tables.AddListedCities(CityTables.ReadWikidataCities(["header", "Q1,Saddar Town,67.02,24.86,1998:616151", "Q2,Thatta,67.92,24.75,1998:220000"]), "wikidata");
+        Assert.Equal(["Karachi", "Thatta"], tables.Places.Select(p => p.Name));
+    }
+
+    /// <summary>The committed lists must load, and hold no double entries that would draw a city twice.</summary>
+    [Theory]
+    [InlineData("us-census.csv", 5000)]
+    [InlineData("canada-census.csv", 100)]
+    [InlineData("un-cities.csv", 1000)]
+    public void CommittedTablesAreSound(string file, int atLeast)
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "data", "buringh-corrections.csv"))) root = Path.GetDirectoryName(root)!;
+        var list = CityTables.ReadTable(File.ReadLines(Path.Combine(root, "data", "populations", file)), "x", Cite);
+        Assert.InRange(list.Count, atLeast, 10000);
+        Assert.All(list, c => Assert.True(Math.Abs(c.Lon) <= 180 && Math.Abs(c.Lat) <= 90 && c.Figures.Count > 0, c.Name));
+        Assert.Equal(list.Count, list.Select(c => (c.Name, c.Lon, c.Lat)).Distinct().Count());
+        if (file.EndsWith("census.csv")) Assert.All(list, c => Assert.True(c.Figures.Max(f => f.People) >= 5000, c.Name));
+    }
+
+    [Theory]
+    [InlineData("Beijing", "北京", "Beijing (北京)")]
+    [InlineData("Seoul", "서울", "Seoul (서울)")]
+    [InlineData("Moscow", "Москва", "Moscow (Москва)")]
+    [InlineData("Cairo", "القاهرة", "Cairo (القاهرة)")]
+    [InlineData("Macau", "澳門 Macau", "Macau (澳門)")]
+    [InlineData("Vienna", "Wien", null)] // the same letters need no second name on the map
+    [InlineData("Ur", "𒌶", null)] // most computers have no font for cuneiform
+    [InlineData("Paris", "", null)]
+    public void LabelHasTheOriginalScriptInParentheses(string name, string original, string? expected) => Assert.Equal(expected, CityTables.LabelOf(name, original));
+
+    [Fact]
+    public void RomanNamesMustBeInRomanLetters()
+    {
+        var names = CityTables.ReadRomanNames(["header", "洛阳市,Luoyang,", "القلعة - Alcalà,Alcalà,القلعة"]);
+        Assert.Equal(new RomanName("Luoyang", "洛阳市"), names["洛阳市"]);
+        Assert.Equal(new RomanName("Alcalà", "القلعة"), names["القلعة - Alcalà"]);
+        Assert.Throws<InvalidDataException>(() => CityTables.ReadRomanNames(["header", "洛阳市,洛阳,"]));
+    }
+
+    [Fact]
+    public void NativeNameNeedsTheSameCity()
+    {
+        var find = CityTables.ReadNativeNames(["header", "Harkov,36.25,50,Харків,Kharkiv", "Belgorod,30.22,50.38,Білогородка,Bilogorodka", "Belgorod,36.6,50.6,Белгород,"]);
+        var tables = new CityTables([]);
+        tables.AddListedCities([.. new[] { ("Harkov", 36.25, 50.0), ("Belgorod", 36.6, 50.6), ("Belgorod", -80.0, 40.0) }
+            .Select(c => new CityTables.ListedCity(c.Item1, [CityTables.Fold(c.Item1)], c.Item2, c.Item3, [new(1950, 50000, true, "cited", "")]))], "cited");
+        Assert.Equal([("Харків", "Kharkiv"), ("Белгород", ""), ("", "")], tables.Places.Select(find));
+    }
+
+    /// <summary>No city may show only in a script that most readers cannot read.</summary>
+    [Fact]
+    public void CommittedNamesAreInRomanLetters()
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "data", "buringh-corrections.csv"))) root = Path.GetDirectoryName(root)!;
+        Assert.InRange(CityTables.ReadRomanNames(File.ReadLines(Path.Combine(root, "data", "roman-names.csv"))).Count, 400, 5000);
+        Assert.All(File.ReadLines(Path.Combine(root, "data", "native-names.csv")).Skip(1).Select(CityTables.SplitCsv), c =>
+        {
+            Assert.Equal(5, c.Length);
+            Assert.False(CityTables.IsForeignScript(c[4] == "" ? c[0] : c[4]), c[0]);
+            Assert.True(c[3] != "" || c[4] != "", c[0]);
+        });
     }
 
     [Fact]

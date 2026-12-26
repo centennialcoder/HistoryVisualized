@@ -9,11 +9,11 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="lib/maplibre/maplibre-gl.css">
   <!-- tools/deploy.ps1 sets each ?v= from the contents of the file, so a browser cannot combine this page with an older copy of a file. -->
-  <link rel="stylesheet" href="app.css?v=3fb4b089b3">
+  <link rel="stylesheet" href="app.css?v=d127008afd">
   <script type="importmap">
     { "imports": {
-      "./app.js": "./app.js?v=eead1c2178",
-      "./cities.js": "./cities.js?v=6e9930cbf1",
+      "./app.js": "./app.js?v=8ffee494e6",
+      "./cities.js": "./cities.js?v=8f9edd2c79",
       "./search.js": "./search.js?v=c03de90a74",
       "./timeline.js": "./timeline.js?v=2093bbd425"
     } }
@@ -30,12 +30,12 @@
     <label><input type="checkbox" data-group="detail" checked> Finer detail (central Europe)</label>
     <label><input type="checkbox" data-group="names" checked> Historical names</label>
     <label><input type="checkbox" data-group="cities" checked> Historical cities</label>
-    <small class="legend">★ capital, larger dot = more people</small>
     <label><input type="checkbox" data-group="umbrellas" checked> Empires and leagues (dashed)</label>
     <label><input type="checkbox" data-group="rivers" checked> Rivers</label>
     <label><input type="checkbox" data-group="modernBorders"> Modern borders</label>
     <label><input type="checkbox" data-group="modernCities"> Modern cities</label>
     <label class="range">Color strength <input type="range" id="opacity" min="0" max="100" value="60"></label>
+    <button type="button" id="sizesButton">City sizes</button>
     <button type="button" id="aboutButton">About</button>
     <button type="button" id="credits">Sources and licenses</button>
   </details>
@@ -78,6 +78,18 @@
     <p>Free for teachers and students to use, project and share in class. No ads.</p>
     <p>Found a mistake? Please tell me the year, the place and, if you can, a source: <a id="corrections"></a></p>
     <p>Mark Scherer, Christmas 2026</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="sizes">
+    <h2>City sizes</h2>
+    <table>
+      <thead><tr><th>City</th><th>Capital</th><th>People in the year shown</th></tr></thead>
+      <tbody id="sizeRows"></tbody>
+    </table>
+    <p>Zoom in to see smaller cities. The largest come first, and capitals show early whatever their size. In the 20th century every known city above 100,000 people shows by zoom level 5, and before 1900 every one above 20,000.</p>
+    <p>Click a city for its population, the year of the figure and where it comes from. Many figures are estimates, above all those before the first censuses around 1800. Where nothing is known, the city has the smallest dot.</p>
+    <p>Towns known never to have reached 5,000 people are left out, unless they were capitals. Larger cities also show in the years when they were still small.</p>
     <form method="dialog"><button>Close</button></form>
   </dialog>
 

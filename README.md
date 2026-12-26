@@ -169,10 +169,27 @@ and license. The map shows capitals of large states first, then cities by popula
 to 100 years apart is estimated from both. A capital that Wikidata gives without dates counts for the whole life of its
 state, but only while it lies inside (or close to) the state's borders.
 
-`data/populations` holds two lists that can be edited by hand: `us-census.csv`, and `cited.csv` for major cities outside
-Europe. Every line needs a citation, and says whether the figure is a `count` or an `estimate`. Take single figures from
-published works, and never copy a whole table from a source that is not free to use. Where a source gives a range, the
-citation says so. Buringh's figures win where they exist, then these lists, then Wikidata.
+`data/populations` holds the city lists, which can be edited by hand:
+
+| File | What it has | Form |
+|---|---|---|
+| `us-census.csv` | US cities, 1790 to 2024 | One line per city, one column per census |
+| `canada-census.csv` | Canadian cities, 1834 to 2006 | The same |
+| `un-cities.csv` | Urban areas outside Europe, the USA and Canada, 1950 to 2020 | The same, every fifth year |
+| `yearbooks.csv` | Cities outside Europe around 1900 and 1925, and towns of the American colonies | One line per figure |
+| `cited.csv` | Major cities outside Europe before 1900, and ancient ones | One line per figure |
+| `wikidata-cities.csv` | Cities that had 100,000 people, or 20,000 before 1900 | One line per city |
+
+In the first three, an empty field means no figure, and 0 means that the town no longer existed on its own, for example after
+joining a neighbor. In `yearbooks.csv` and `cited.csv` every line needs a citation, and says whether the figure is a `count` or an
+`estimate`. Take single figures from published works, and never copy a whole table from a source that is not free to use. Where a
+source gives a range, the citation says so. Buringh's figures win where they exist, then these lists, then Wikidata, which mostly
+fills gaps. The import leaves out towns known never to have reached 5,000 people, unless they were capitals.
+
+City names are written in Roman letters, with the original in parentheses if it is in another script, such as "Beijing (北京)".
+`data/native-names.csv` has those originals for cities from the lists, and today's spelling where a list has an old one.
+`data/roman-names.csv` has the Roman spelling of historical names that OpenHistoricalMap gives only in another script. The
+import prints a warning with each name that is still missing there.
 
 `data/buringh-corrections.csv` repairs mistyped coordinates in the European table. The import stops if an impossible one is left.
 
@@ -188,7 +205,10 @@ The code is MIT licensed. The map data keeps its own license:
 | [USGS Watershed Boundary Dataset](https://www.usgs.gov/national-hydrography/watershed-boundary-dataset) | Public domain | The Continental Divide and other watersheds that treaties named |
 | [ETOPO 2022](https://doi.org/10.25921/fd45-gt74), NOAA | CC0 | Heights, for the watershed of Hudson Bay |
 | [European urban population](https://doi.org/10.17026/DANS-XZY-U62Q), Eltjo Buringh | CC0 | Populations of 2,261 European cities, 700 to 2000 |
-| [US census](https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html), 100 largest cities | Public domain | Populations of US cities, 1790 to 1990 |
+| US census, from the [Census Bureau](https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html) and [Stanford's compilation](https://github.com/cestastanford/historical-us-city-populations) | Public domain | Populations of US cities, 1790 to 2024 |
+| [Canadian census](data/populations/canada-census.csv), our own list from the printed volumes | CC0; the source, Statistics Canada, must be named | Populations of Canadian cities, 1834 to 2006 |
+| [World Urbanization Prospects 2018](https://population.un.org/wup/), United Nations | CC BY 3.0 IGO (credit required) | Urban areas outside Europe, the USA and Canada since 1950 |
+| [Old year-books](data/populations/yearbooks.csv), our own list | CC0 | City sizes around 1900 and 1925, each with the book it comes from |
 | [Cited city sizes](data/populations/cited.csv), our own list | CC0 | Populations of major cities outside Europe, and of ancient Rome, each with the work it comes from |
 | [Wikidata](https://www.wikidata.org/) | CC0 | Capitals, other populations and English city names |
 | [Natural Earth 5.1.2](https://www.naturalearthdata.com/) | Public domain | Relief, coasts, rivers, modern borders, state lines and cities |

@@ -9,8 +9,15 @@ public sealed record City(
     string Name, string LocalName, int Rank, int From, int To, double Lon, double Lat, string Wikidata, HashSet<string> Names,
     string Upstream, string Credit, string Record, string SourceVersion, string License);
 
+/// <summary>The Roman spelling of a name in another script, and the name itself.</summary>
+public sealed record RomanName(string Roman, string Original);
+
 /// <summary>Population in one year. Estimated means that the source itself filled it in rather than citing a count.</summary>
-public sealed record Figure(int Year, long People, bool Estimated, string Source, string Upstream, string Url = "");
+public sealed record Figure(int Year, long People, bool Estimated, string Source, string Upstream, string Url = "")
+{
+    /// <summary>A figure of zero marks the year from which the town was no longer separate, such as Brooklyn once it joined New York.</summary>
+    public bool IsEnd => People == 0;
+}
 
 /// <summary>A period in which a place was a capital. Tier 1 is a state above 300,000 km², tier 2 above 30,000 km².</summary>
 public sealed record Capital(int From, int To, int Tier, string State, bool Dated, string Source, string Record);
@@ -31,9 +38,9 @@ public sealed class Place(string name, double lon, double lat, string source, st
 }
 
 /// <summary>Joins cities, populations and capitals from different sources into places.</summary>
-public sealed class CityTables
+public sealed partial class CityTables
 {
-    public sealed record ListedCity(string Name, HashSet<string> Names, double Lon, double Lat, List<Figure> Figures);
+    public sealed record ListedCity(string Name, HashSet<string> Names, double Lon, double Lat, List<Figure> Figures, string Wikidata = "");
 
     /// <summary>A state on the map for a period, with its shape for checking where its capital can have been.</summary>
     public sealed record State(string Name, string Wikidata, int From, int To, double Area, Geometry Shape, string[] Centers, string Record);
@@ -87,6 +94,31 @@ public sealed class CityTables
     /// <summary>True for names in scripts other than Latin.</summary>
     public static bool IsForeignScript(string name) => name.Any(c => char.IsLetter(c) && (c > '\u024F' && c is < '\u1E00' or > '\u1EFF'));
 
+    // Scripts that people read today and that every computer has a font for. Cuneiform, for example, would show as empty boxes.
+    [System.Text.RegularExpressions.GeneratedRegex(@"[\p{IsCyrillic}\p{IsGreek}\p{IsGreekExtended}\p{IsArabic}\p{IsHebrew}\p{IsCJKUnifiedIdeographs}\p{IsHiragana}\p{IsKatakana}\p{IsHangulSyllables}\p{IsGeorgian}\p{IsArmenian}\p{IsThai}\p{IsKhmer}\p{IsDevanagari}\p{IsSinhala}]")]
+    private static partial System.Text.RegularExpressions.Regex LivingScript();
+
+    /// <summary>The text on the map for a name that is written in another script at home, like "Beijing (北京)", or null for other names.</summary>
+    public static string? LabelOf(string name, string original)
+    {
+        original = original.Replace(name, "").Trim(' ', '-', '/'); // some records have both, like "澳門 Macau"
+        if (original.Length > 2) original = original.TrimEnd('市'); // the word for city
+        return !IsForeignScript(name) && LivingScript().IsMatch(original) ? $"{name} ({original})" : null;
+    }
+
+    /// <summary>Reads data/roman-names.csv.</summary>
+    public static Dictionary<string, RomanName> ReadRomanNames(IEnumerable<string> lines) =>
+        lines.Skip(1).Where(l => l != "").Select(SplitCsv).ToDictionary(c => c[0], c => c.Length == 3 && c[1] != "" && !IsForeignScript(c[1])
+            ? new RomanName(c[1], c[2] == "" ? c[0] : c[2]) : throw new InvalidDataException($"Bad line in roman-names.csv: {string.Join(",", c)}"));
+
+    /// <summary>Reads data/native-names.csv and finds the name of a place in its own script. It also has today's Roman spelling where a list has an old one.</summary>
+    public static Func<Place, (string Native, string Current)> ReadNativeNames(IEnumerable<string> lines)
+    {
+        var names = lines.Skip(1).Where(l => l != "").Select(SplitCsv).ToLookup(c => Fold(c[0]), c => (Lon: Number(c[1]), Lat: Number(c[2]), Native: c[3], Current: c[4]));
+        return p => names[Fold(p.Name)].Where(n => Distance(n.Lon, n.Lat, p.Lon, p.Lat) < 0.3).OrderBy(n => Distance(n.Lon, n.Lat, p.Lon, p.Lat))
+            .Select(n => (n.Native, n.Current)).FirstOrDefault(("", ""));
+    }
+
     /// <summary>Reads a list from data/populations. Every line must name its source.</summary>
     public static List<ListedCity> ReadList(IEnumerable<string> lines, string source) =>
         lines.Skip(1).Where(l => l != "").Select(SplitCsv).GroupBy(c => (Name: c[0], Lon: c[2], Lat: c[3])).Select(g =>
@@ -98,6 +130,34 @@ public sealed class CityTables
                 Number(g.Key.Lon), Number(g.Key.Lat),
                 g.Select(c => new Figure(int.Parse(c[4]), (long)Number(c[5]), c[6] == "estimate", source, c[7], c[8])).OrderBy(f => f.Year).ToList());
         }).ToList();
+
+    /// <summary>Reads a table with one line per city and one column per year. Empty means no figure, 0 means no longer a separate town.</summary>
+    public static List<ListedCity> ReadTable(IEnumerable<string> lines, string source, Func<int, (string Text, string Url, bool Estimated)> cite)
+    {
+        using var rows = lines.Where(l => l != "").Select(SplitCsv).GetEnumerator();
+        if (!rows.MoveNext()) throw new InvalidDataException($"The {source} table is empty.");
+        var years = rows.Current.Skip(4).Select(int.Parse).ToArray();
+        var works = years.Select(cite).ToArray();
+        var result = new List<ListedCity>();
+        while (rows.MoveNext())
+        {
+            var c = rows.Current;
+            if (c.Length != years.Length + 4 || c[0] == "" || c.Skip(4).Any(v => v != "" && !long.TryParse(v, NumberStyles.None, CultureInfo.InvariantCulture, out _)))
+                throw new InvalidDataException($"Bad line in the {source} table: {string.Join(",", c)}");
+            var figures = years.Select((y, i) => (Year: y, Text: c[i + 4], Work: works[i])).Where(f => f.Text != "")
+                .Select(f => new Figure(f.Year, long.Parse(f.Text, CultureInfo.InvariantCulture), f.Work.Estimated, source, f.Work.Text, f.Work.Url)).ToList();
+            if (figures.SkipLast(1).Any(f => f.IsEnd)) throw new InvalidDataException($"{c[0]} has figures after it ended in the {source} table.");
+            result.Add(new ListedCity(c[0], NamesOf(c[0], c[1]), Number(c[2]), Number(c[3]), figures));
+        }
+        return result;
+    }
+
+    /// <summary>Reads data/populations/wikidata-cities.csv, where the figures are written like "1900:51000;1910:63000".</summary>
+    public static List<ListedCity> ReadWikidataCities(IEnumerable<string> lines) =>
+        lines.Skip(1).Where(l => l != "").Select(SplitCsv).Select(c => new ListedCity(c[1], NamesOf(c[1], ""), Number(c[2]), Number(c[3]),
+            c[4].Split(';').Select(f => f.Split(':')).Select(f => new Figure(int.Parse(f[0]), long.Parse(f[1]), false, Sources.Wikidata.Id, c[0])).ToList(), c[0])).ToList();
+
+    private static HashSet<string> NamesOf(string name, string aliases) => aliases.Split(';').Append(name).Select(Fold).Where(n => n.Length > 1).ToHashSet();
 
     public static string[] SplitCsv(string line)
     {
@@ -117,24 +177,32 @@ public sealed class CityTables
 
     private static bool IsListed(Place place) => place.Source == Sources.Buringh.Id || Sources.IsOwnList(place.Source);
 
-    /// <summary>Adds a list of cities with populations. Lists added first win for the years they cover.</summary>
+    /// <summary>
+    /// Adds a list of cities with populations. Lists added first win: a later one only adds years at least ten from theirs, because
+    /// two works rarely mean the same area. Buringh's series is consistent through time, so nothing is added between its first and last year.
+    /// </summary>
     public void AddListedCities(IEnumerable<ListedCity> list, string source)
     {
         var added = new List<Place>();
         foreach (var e in list.Where(e => e.Figures.Count > 0))
         {
-            var place = source == Sources.Buringh.Id ? null
-                : Places.FirstOrDefault(p => p.Figures.All(f => f.Source != source) // two entries on one list are two cities, like both Kansas Citys
-                    && p.Names.Overlaps(e.Names) && Distance(p.Lon, p.Lat, e.Lon, e.Lat) < 0.15);
+            var place = source == Sources.Buringh.Id ? null : byWikidata.GetValueOrDefault(e.Wikidata) ?? Existing(e, source);
+            if (place is null && source == Sources.Wikidata.Id && IsPartOfListed(e)) continue;
             if (place is null)
             {
-                Places.Add(place = new Place(e.Name, e.Lon, e.Lat, source, ""));
+                Places.Add(place = new Place(e.Name, e.Lon, e.Lat, source, e.Wikidata));
                 added.Add(place);
             }
-            int first = place.Figures.Select(f => f.Year).DefaultIfEmpty(int.MaxValue).Min(), last = place.Figures.Select(f => f.Year).DefaultIfEmpty(int.MinValue).Max();
-            place.Figures.AddRange(e.Figures.Where(f => f.Year < first || f.Year > last));
-            place.Figures.Sort((a, b) => a.Year.CompareTo(b.Year));
+            if (e.Wikidata != "" && byWikidata.TryAdd(e.Wikidata, place)) place.WikidataIds.Add(e.Wikidata);
             place.Names.UnionWith(e.Names);
+            if (source == Sources.Wikidata.Id) continue; // AddPopulations adds these figures
+            var older = place.Figures.ToList();
+            var series = older.Where(f => f.Source == Sources.Buringh.Id).Select(f => f.Year).ToList();
+            if (series.Count > 0 && source == Sources.UnCities.Id) continue; // urban areas would not fit a series of cities
+            int end = older.Where(f => f.IsEnd).Select(f => f.Year).DefaultIfEmpty(int.MaxValue).Min();
+            place.Figures.AddRange(e.Figures.Where(f => f.Year < end && older.All(o => Math.Abs(o.Year - f.Year) >= MinYearsApart)
+                && (series.Count == 0 || f.Year < series[0] || f.Year > series[^1])));
+            place.Figures.Sort((a, b) => a.Year.CompareTo(b.Year));
         }
         // Nearest pairs first, so a city record goes to the closest place that shares its name.
         foreach (var (place, city) in added.SelectMany(p => Near(p.Lon, p.Lat, 0.15).Where(c => c.Names.Overlaps(p.Names)).Select(c => (p, c)))
@@ -149,6 +217,32 @@ public sealed class CityTables
         // Other records of the same city, usually under an older name.
         foreach (var city in cities.Where(c => c.Wikidata != ""))
             if (byWikidata.TryGetValue(city.Wikidata, out var place)) Link(place, city);
+    }
+
+    private const int MinYearsApart = 10;
+
+    /// <summary>The place that a city on a list means, if it is known already. Two entries on one list are two cities, like both Kansas Citys.</summary>
+    private Place? Existing(ListedCity e, string source)
+    {
+        double reach = source == Sources.Wikidata.Id || source == Sources.UnCities.Id ? 0.3 : 0.15;
+        var near = Places.Where(p => Math.Abs(p.Lat - e.Lat) < reach && p.Figures.All(f => f.Source != source))
+            .Select(p => (Place: p, Distance: Distance(p.Lon, p.Lat, e.Lon, e.Lat))).Where(x => x.Distance < reach).OrderBy(x => x.Distance).ToList();
+        return near.FirstOrDefault(x => x.Place.Names.Overlaps(e.Names)
+                // A list calls a city of long ago by its old name, such as Pingcheng, which must not appear on today's Datong.
+                && (Fold(x.Place.Name) == Fold(e.Name) || !Sources.IsOwnList(x.Place.Source) || x.Place.Cities.Any(c => c.To >= e.Figures[0].Year)
+                    || e.Figures[0].Year - x.Place.Figures.Max(f => f.Year) < 500)).Place
+            // Lists spell some names differently. The same spot and a similar size mean the same city.
+            ?? (source == Sources.Wikidata.Id ? near.FirstOrDefault(x => x.Distance < 0.05 && x.Place.WikidataIds.Count == 0 && IsSimilar(x.Place.Figures, e.Figures)).Place : null);
+    }
+
+    /// <summary>Wikidata also counts districts and suburbs as cities. Right beside a larger listed city, they are already in its figure.</summary>
+    private bool IsPartOfListed(ListedCity e) => Places.Any(p => IsListed(p) && Math.Abs(p.Lat - e.Lat) < 0.025 && Distance(p.Lon, p.Lat, e.Lon, e.Lat) < 0.025
+        && p.Figures.Max(f => f.People) * 1.5 > e.Figures.Max(f => f.People));
+
+    private static bool IsSimilar(List<Figure> a, List<Figure> b)
+    {
+        var (x, y) = a.Where(f => !f.IsEnd).SelectMany(f => b.Select(g => (f, g))).OrderBy(p => Math.Abs(p.f.Year - p.g.Year)).FirstOrDefault();
+        return x is not null && Math.Abs(x.Year - y.Year) <= 60 && (double)x.People / y.People is > 0.4 and < 2.5;
     }
 
     /// <summary>
@@ -171,20 +265,34 @@ public sealed class CityTables
     // OpenHistoricalMap tags the city of Kyoto with Kyoto Prefecture, which has far more people.
     private static readonly HashSet<string> NotACity = ["Q120730"];
 
-    /// <summary>Buringh's series is consistent through time, so Wikidata only continues it after its last year.
-    /// Figures within ten years of a census or cited one are left out too, because they often cover a different area.</summary>
+    /// <summary>
+    /// Wikidata fills the years that the lists leave open. Inside Buringh's series, which has only 1800, 1850 and so on, a figure must also
+    /// fit between its neighbors, since many Wikidata figures cover a different area. The United Nations' urban areas start in 1950.
+    /// </summary>
     private void AddFigures(IReadOnlyDictionary<string, SortedDictionary<int, long>> populations)
     {
         foreach (var place in Places)
         {
-            int last = place.Figures.Where(f => f.Source == Sources.Buringh.Id).Select(f => f.Year).DefaultIfEmpty(int.MinValue).Max();
+            var listed = place.Figures.Where(f => f.Source != Sources.Wikidata.Id).ToList();
+            var series = listed.Where(f => f.Source == Sources.Buringh.Id).ToList();
+            int end = listed.Where(f => f.IsEnd).Select(f => f.Year).DefaultIfEmpty(int.MaxValue).Min();
+            if (listed.Any(f => f.Source == Sources.UnCities.Id)) end = Math.Min(end, 1945);
             foreach (string id in place.WikidataIds.Except(NotACity).Order(StringComparer.Ordinal))
                 if (populations.TryGetValue(id, out var figures))
                     foreach (var (year, people) in figures)
-                        if (year > last && place.Figures.All(f => f.Year != year && !(Sources.IsOwnList(f.Source) && Math.Abs(f.Year - year) < 10)))
+                        if (year < end && place.Figures.All(f => f.Year != year) && Fits(series, year, people)
+                            && listed.All(f => Math.Abs(f.Year - year) >= MinYearsApart || f.Source == Sources.Buringh.Id && year > f.Year && f == series[^1]))
                             place.Figures.Add(new Figure(year, people, false, Sources.Wikidata.Id, id));
             place.Figures.Sort((a, b) => a.Year.CompareTo(b.Year));
         }
+    }
+
+    private static bool Fits(List<Figure> series, int year, long people)
+    {
+        if (series.Count == 0 || year > series[^1].Year) return true;
+        if (year < 1800 || year < series[0].Year) return false;
+        long a = series.Last(f => f.Year < year).People, b = series.First(f => f.Year > year).People;
+        return people >= Math.Min(a, b) / 1.4 && people <= Math.Max(a, b) * 1.4;
     }
 
     /// <summary>Reads data/treaties/capitals.csv: capitals of the states that are only in the treaty lists.</summary>

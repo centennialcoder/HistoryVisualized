@@ -1,6 +1,6 @@
 import * as maplibregl from './lib/maplibre/maplibre-gl.mjs';
 import { addYears, formatYear, makeScale, parseYear } from './timeline.js';
-import { citiesFor, populationAt } from './cities.js';
+import { citiesFor, populationAt, sizeLimits } from './cities.js';
 import { everydayNames, makeSearch, simplify, viewOf } from './search.js';
 
 const $ = id => document.getElementById(id);
@@ -36,12 +36,13 @@ const byDetail = (id, file, make) => [
   { ...make, id: `${id}-10m`, source: `${file}-10m`, minzoom: detailZoom },
 ];
 
-const cityLayout = { 'text-field': ['get', 'name'], 'text-font': localFont, 'text-variable-anchor': ['left', 'right'], 'text-justify': 'auto', 'text-radial-offset': 0.65 };
+const cityLayout = { 'text-field': ['coalesce', ['get', 'label'], ['get', 'name']], 'text-max-width': 12, 'text-font': localFont, 'text-variable-anchor': ['left', 'right'], 'text-justify': 'auto', 'text-radial-offset': 0.65 };
 const cityPaint = { 'text-color': '#3a0d0d', 'text-halo-color': 'rgba(255,255,255,0.8)', 'text-halo-width': 1.3 };
+const dotSizes = [0.5, 0.65, 0.8, 1, 1.3]; // one more than the size limits in cities.js
 const cityLayer = (id, filter) => ({
   id, type: 'symbol', source: 'major-cities', filter,
   layout: { ...cityLayout, 'icon-image': ['case', ['get', 'capital'], 'capital', 'city'], 'symbol-sort-key': ['get', 'order'],
-    'icon-size': ['*', ['case', ['get', 'capital'], 1.25, 1], ['match', ['get', 'size'], 0, 0.5, 1, 0.65, 2, 0.8, 3, 1, 1.3]],
+    'icon-size': ['*', ['case', ['get', 'capital'], 1.25, 1], ['at', ['get', 'size'], ['literal', dotSizes]]],
     'text-size': ['match', ['get', 'size'], 0, 11, 1, 11.5, 2, 12.5, 3, 14, 16.5] },
   paint: cityPaint,
 });
@@ -146,12 +147,12 @@ function showCities() {
   const early = ['all', ['==', ['get', 'rank'], 1], ['>', ['get', 'smallFrom'], year]];
   map.setFilter('cities', ['all', ['<=', ['get', 'from'], year], ['>=', ['get', 'to'], year], ['any', early, ['>=', ['zoom'], 6]]]);
   const list = citiesFor(cityData.places, year);
-  const key = list.map(c => `${c.id},${c.name},${c.minZoom},${c.size},${c.capital}`).join();
+  const key = list.map(c => `${c.id},${c.label ?? c.name},${c.minZoom},${c.size},${c.capital}`).join();
   if (key === shownCities) return;
   shownCities = key;
   map.getSource('major-cities').setData(collection(list.map(c => ({
     type: 'Feature', geometry: { type: 'Point', coordinates: c.at },
-    properties: { id: c.id, name: c.name, minZoom: c.minZoom, size: c.size, capital: c.capital, top: c.top, order: c.order },
+    properties: { id: c.id, name: c.label ?? c.name, minZoom: c.minZoom, size: c.size, capital: c.capital, top: c.top, order: c.order },
   }))));
 }
 
@@ -400,8 +401,8 @@ const sourceLine = p => {
   return line;
 };
 const describeCity = p => {
-  const parts = [element('h3', p.name)];
-  if (p.localName) parts.push(element('p', p.localName));
+  const parts = [element('h3', p.label ?? p.name)];
+  if (p.localName && !p.label?.includes(p.localName)) parts.push(element('p', p.localName));
   parts.push(element('p', `${formatYear(p.from)} to ${p.to === index.lastYear ? 'today' : formatYear(p.to)}`));
   if (p.credit ?? p.upstream) parts.push(element('p', `Based on: ${p.credit ?? p.upstream}`, { className: 'upstream' }));
   return [...parts, sourceLine(p)];
@@ -409,7 +410,7 @@ const describeCity = p => {
 const count = n => Number(n.toPrecision(n < 1000 ? 1 : 2)).toLocaleString('en-US');
 const describePlace = place => {
   const { city, population, capitals } = populationAt(place, year);
-  const parts = city ? describeCity(city) : [element('h3', place.name)];
+  const parts = city ? describeCity(city) : [element('h3', place.label ?? place.name)];
   const facts = [];
   const from = (source, record) => sourceLine({ source, record, sourceVersion: cityData.versions[source], license: sourceById.get(source).license });
   for (const c of capitals) {
@@ -419,7 +420,7 @@ const describePlace = place => {
     const { people, estimated, years, source, citation } = population;
     const note = years.length > 1 ? `estimated from ${years.map(formatYear).join(' and ')}`
       : years[0] !== year ? `figure for ${formatYear(years[0])}` : estimated ? 'estimated by the source' : '';
-    facts.push(element('p', `${years[0] === year && !estimated ? '' : 'About '}${years[0] === year ? people.toLocaleString('en-US') : count(people)} people${note ? ` (${note})` : ''}`), from(source));
+    facts.push(element('p', `${years[0] === year && !estimated ? '' : 'About '}${years[0] === year ? people.toLocaleString('en-US') : count(people)} people${source === 'un-cities' ? ' in the whole urban area' : ''}${note ? ` (${note})` : ''}`), from(source));
     const cited = cityData.citations[citation];
     if (cited) facts.splice(-1, 0, cited.url ? link(cited.text, cited.url) : element('p', cited.text, { className: 'upstream' }));
   } else facts.push(element('p', 'Population not known for this year'));
@@ -487,6 +488,23 @@ for (const s of sources) {
 }
 $('credits').onclick = () => $('licenses').showModal();
 
+// ---- Legend of city sizes ----
+
+$('sizesButton').onclick = () => $('sizes').showModal();
+$('sizeRows').append(...dotSizes.map((size, i) => {
+  const from = sizeLimits[i - 1]?.toLocaleString('en-US'), to = sizeLimits[i]?.toLocaleString('en-US');
+  const row = element('tr', '');
+  row.append(...['city', 'capital'].map(icon => {
+    const cell = element('td', ''), scale = size * (icon === 'capital' ? 1.25 : 1);
+    const image = drawIcon(icon === 'capital' ? 5 : 0), canvas = element('canvas', '', { width: image.width, height: image.height });
+    canvas.getContext('2d').putImageData(image, 0, 0);
+    canvas.style.width = `${image.width / 2 * scale}px`; // the map draws the icons at twice the resolution
+    cell.append(canvas);
+    return cell;
+  }), element('td', !from ? `under ${to}` : !to ? `${from} or more` : `${from} to ${to}`));
+  return row;
+}).reverse());
+
 // ---- Search ----
 
 const kinds = { country: 'State', territory: 'Member state', umbrella: 'Empire or league', city: 'City', modern: 'Modern city' };
@@ -514,7 +532,7 @@ async function searchEntries() {
   const cities = cityData.places.map(place => {
     const starts = [...place.cities.map(c => c.from), ...place.capitals.map(c => c.from), ...place.figures.map(f => f[0])].sort((a, b) => a - b);
     const from = starts.find(y => citiesFor([place], y).length);
-    return { kind: 'city', name: place.name, names: [place.name, ...place.cities.flatMap(c => [c.name, c.localName ?? ''])], at: place.at, place, from,
+    return { kind: 'city', name: place.name, names: [place.name, ...place.cities.flatMap(c => [c.name, c.localName ?? '']), place.label ?? ''], at: place.at, place, from,
       weight: Math.min(1, Math.log10(1 + Math.max(0, ...place.figures.map(f => f[1]))) / 7) };
   }).filter(c => c.from !== undefined);
   const near = new Map(); // the lists overlap, so a town already listed under the same name nearby is not listed again

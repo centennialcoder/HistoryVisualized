@@ -14,6 +14,7 @@ Cheb,Czech rep.,12.37,50.08,wrong longitude
 Coutances,France,-1.44,49.05,wrong latitude
 Coventry,UK,-1.51,52.41,lost decimal comma
 Frankenthal,Germany,,,left out: its row is a copy of Frankfurt am Main
+Gera,Germany,12.08,50.88,wrong latitude
 Gibraltar,UK,-5.35,36.14,lost decimal comma
 Iglesias,Italy,8.53,39.31,wrong latitude
 Itri,Italy,13.53,41.29,lost decimal comma

@@ -1,0 +1,607 @@
+city,aliases,longitude,latitude,year,population,kind,citation,url
+Adana,,35.325,36.986,1897,45000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Adana,,35.325,36.986,1927,72652,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Addis Ababa,,38.752,9.036,1928,65000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Adelaide,,138.6,-34.928,1897,146125,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Adelaide,,138.6,-34.928,1923,260542,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Agra,,78.02,27.18,1891,168662,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Agra,,78.02,27.18,1901,188022,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Agra,,78.02,27.18,1921,185532,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Aguascalientes,,-102.296,21.881,1895,31619,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Aguascalientes,,-102.296,21.881,1921,48041,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Ahmedabad,Ahmadabad,72.58,23.022,1891,148412,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Ahmedabad,Ahmadabad,72.58,23.022,1901,185889,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Ahmedabad,Ahmadabad,72.58,23.022,1921,274007,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Ajmer,,74.639,26.468,1891,68843,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Ajmer,,74.639,26.468,1901,73839,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Aleppo,,37.16,36.2,1897,127000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Aleppo,,37.16,36.2,1929,177313,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Alexandria,,29.892,31.198,1897,319766,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Alexandria,,29.892,31.198,1927,573063,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Algiers,,3.059,36.776,1891,82585,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Algiers,,3.059,36.776,1926,226218,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Aligarh,Koil,78.08,27.88,1891,61485,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Aligarh,Koil,78.08,27.88,1901,70434,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Alwar,,76.617,27.567,1891,51427,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Alwar,,76.617,27.567,1901,56771,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Amritsar,,74.877,31.627,1891,136766,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Amritsar,,74.877,31.627,1901,162429,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Amritsar,,74.877,31.627,1921,160218,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Ankara,Angora,32.839,39.936,1897,28000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Ankara,Angora,32.839,39.936,1927,74784,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Annaba,Bona;Bone,7.767,36.9,1891,30806,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Annaba,Bona;Bone,7.767,36.9,1926,51895,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Antananarivo,Tananarive,47.525,-18.91,1926,70847,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Antofagasta,,-70.398,-23.646,1920,51531,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Aomori,,140.747,40.823,1925,58794,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Arequipa,,-71.537,-16.399,1897,35000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Arequipa,,-71.537,-16.399,1928,65000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Asahikawa,,142.365,43.771,1925,72341,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Asunción,,-57.634,-25.28,1895,45000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Asyut,Assiout,31.171,27.187,1897,42012,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Asyut,Assiout,31.171,27.187,1927,57136,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Auckland,,174.765,-36.849,1896,57616,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Auckland,,174.765,-36.849,1929,209800,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Avellaneda,,-58.368,-34.663,1914,46277,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Baghdad,Bagdad,44.366,33.315,1897,145000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Bahía Blanca,,-62.267,-38.718,1914,44143,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Baku,,49.835,40.367,1897,112253,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Baku,,49.835,40.367,1924,250000,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Ballarat,,143.847,-37.561,1897,46137,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Ballarat,,143.847,-37.561,1928,42000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Baltimore,,-76.612,39.29,1752,200,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Baltimore,,-76.612,39.29,1775,5934,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Bangkok,,100.517,13.75,1897,250000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Bareilly,,79.415,28.364,1891,121039,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bareilly,,79.415,28.364,1901,131208,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bareilly,,79.415,28.364,1921,129459,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Barquisimeto,,-69.347,10.068,1888,31476,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Barranquilla,,-74.802,10.983,1897,40000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Barranquilla,,-74.802,10.983,1928,139491,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Beijing,Peking,116.408,39.904,1927,1297718,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Beirut,Beyrout,35.513,33.887,1897,120000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Beirut,Beyrout,35.513,33.887,1929,134655,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Belém,Para,-48.504,-1.456,1890,50064,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Belém,Para,-48.504,-1.456,1920,236402,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Bendigo,Sandhurst,144.267,-36.75,1897,43075,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Bendigo,Sandhurst,144.267,-36.75,1928,33870,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Bengaluru,Bangalore,77.591,12.979,1891,180366,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bengaluru,Bangalore,77.591,12.979,1901,159046,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bengaluru,Bangalore,77.591,12.979,1921,237496,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Beni Suef,,31.083,29.067,1927,39595,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Bhagalpur,,87.017,25.25,1891,69106,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bhagalpur,,87.017,25.25,1901,75760,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bhavnagar,Bhaunagar,72.15,21.77,1891,57653,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bhavnagar,Bhaunagar,72.15,21.77,1901,56442,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bhopal,,77.412,23.259,1891,70388,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bhopal,,77.412,23.259,1901,77023,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bikaner,,73.317,28.018,1891,50513,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bikaner,,73.317,28.018,1901,53075,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Bitlis,,42.117,38.4,1897,39000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Blida,,2.833,36.472,1926,24758,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Bloemfontein,,26.217,-29.1,1921,39034,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Bogotá,,-74.082,4.61,1886,120000,count,"World Almanac 1902, p. 384",https://archive.org/details/worldalmanacency1902newy
+Bogotá,,-74.082,4.61,1928,235421,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Boston,,-71.058,42.36,1680,4500,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1690,7000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1700,6700,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1710,9000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1720,11000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1722,10567,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1730,13000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1740,17000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1742,16382,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1750,15731,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1760,15631,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1765,15520,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1770,15520,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Boston,,-71.058,42.36,1780,10000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Brisbane,,153.028,-27.468,1897,105734,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Brisbane,,153.028,-27.468,1923,210000,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Bucaramanga,,-73.116,7.119,1928,44427,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Buenos Aires,Buenos Ayres,-58.382,-34.6,1895,663854,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Buenos Aires,Buenos Ayres,-58.382,-34.6,1927,2030765,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Bukhara,Bokhara,64.429,39.775,1897,75000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Bursa,Broussa;Brusa,29.081,40.191,1897,76000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Bursa,Broussa;Brusa,29.081,40.191,1927,61450,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Busan,Fusan;Pusan,129.075,35.18,1926,113092,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cairo,,31.236,30.044,1897,570062,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Cairo,,31.236,30.044,1927,1064567,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cali,,-76.52,3.44,1928,124857,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Callao,,-77.139,-12.052,1920,52843,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Camagüey,,-77.919,21.379,1928,46604,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cape Town,,18.424,-33.925,1891,51251,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Cape Town,,18.424,-33.925,1921,212997,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Caracas,,-66.914,10.506,1891,72429,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Caracas,,-66.914,10.506,1926,135253,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cartagena,,-75.525,10.424,1928,86467,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cebu City,Cebu,123.902,10.293,1928,86152,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Changsha,,112.971,28.199,1928,535800,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Charleston,,-79.931,32.777,1770,10863,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Charleston,,-79.931,32.777,1773,12000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Charleston,,-79.931,32.777,1787,15000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Chennai,Madras,80.275,13.082,1891,452518,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Chennai,Madras,80.275,13.082,1901,509346,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Chennai,Madras,80.275,13.082,1921,526911,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Chihuahua,,-106.077,28.637,1921,37078,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Chillán,,-72.103,-36.607,1920,30881,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Chongqing,Chungking,106.507,29.55,1897,300000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Chongqing,Chungking,106.507,29.55,1928,624000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Christchurch,,172.636,-43.531,1929,125410,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cienfuegos,,-80.436,22.146,1928,39017,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cochabamba,,-66.157,-17.394,1897,25000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Coimbatore,,76.963,11.001,1891,46383,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Coimbatore,,76.963,11.001,1901,53080,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Colombo,,79.861,6.927,1891,127836,count,"World Almanac 1902, p. 384",https://archive.org/details/worldalmanacency1902newy
+Colombo,,79.861,6.927,1921,244163,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Concepción,,-73.05,-36.827,1897,49607,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Concepción,,-73.05,-36.827,1920,64074,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Constantine,,6.615,36.365,1891,46581,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Constantine,,6.615,36.365,1926,93733,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Corrientes,,-58.817,-27.483,1914,28681,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cuenca,,-79.004,-2.897,1897,25000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Cuenca,,-79.004,-2.897,1928,30000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cusco,Cuzco,-71.979,-13.517,1897,20000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Cusco,Cuzco,-71.979,-13.517,1928,40000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cuttack,,85.867,20.45,1891,47186,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Cuttack,,85.867,20.45,1901,51364,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Córdoba,,-64.183,-31.417,1895,47609,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Córdoba,,-64.183,-31.417,1928,221200,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Cúcuta,,-72.505,7.89,1928,50324,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Daegu,Taegu;Taikyu,128.602,35.872,1926,82549,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Dalian,Dairen,121.63,38.92,1928,237100,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Damanhur,,30.467,31.05,1927,51709,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Damascus,,36.292,33.513,1897,150000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Damascus,,36.292,33.513,1929,193912,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Damietta,,31.821,31.417,1897,31288,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Damietta,,31.821,31.417,1927,34907,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Dandong,Antung,124.39,40.12,1928,87300,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Darbhanga,,85.9,26.155,1891,73561,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Darbhanga,,85.9,26.155,1901,66244,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Delhi,,77.217,28.667,1891,192579,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Delhi,,77.217,28.667,1901,208575,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Delhi,,77.217,28.667,1921,304420,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Dhaka,Dacca,90.394,23.729,1891,82321,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Dhaka,Dacca,90.394,23.729,1901,90542,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Dhaka,Dacca,90.394,23.729,1921,119450,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Diyarbakır,Diarbekir,40.219,37.916,1897,35000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Dunedin,,170.504,-45.874,1929,85080,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Durango,,-104.654,24.023,1895,42165,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Durango,,-104.654,24.023,1921,39091,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Durban,,31.025,-29.858,1891,25512,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Durban,,31.025,-29.858,1898,39245,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Durban,,31.025,-29.858,1921,151642,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+El Mahalla El Kubra,,31.167,30.967,1927,45642,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Erzurum,Erzeroum,41.276,39.91,1897,60000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Faiyum,Fayoum,30.833,29.3,1897,31262,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Faiyum,Fayoum,30.833,29.3,1927,52863,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Farrukhabad,,79.579,27.391,1891,78032,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Farrukhabad,,79.579,27.391,1901,67338,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Fortaleza,Ceara,-38.527,-3.727,1890,40902,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Fortaleza,Ceara,-38.527,-3.727,1920,78536,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Fukui,,136.22,36.064,1925,59943,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Fukuoka,,130.402,33.59,1896,62212,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Fukuoka,,130.402,33.59,1925,146005,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Fuzhou,Foochow,119.292,26.077,1928,312800,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Galle,,80.216,6.033,1891,33590,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Galle,,80.216,6.033,1921,39073,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Gaya,,85.017,24.75,1891,80383,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Gaya,,85.017,24.75,1901,71288,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Gaziantep,Aintab,37.379,37.063,1927,39571,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Geelong,,144.35,-38.15,1897,24807,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Geelong,,144.35,-38.15,1928,43150,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Georgetown,,-58.151,6.806,1891,53176,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Gifu,,136.759,35.426,1925,81902,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Gorakhpur,,83.367,26.761,1891,63620,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Gorakhpur,,83.367,26.761,1901,64148,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Gqeberha,Port Elizabeth,25.6,-33.958,1891,23266,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Guadalajara,,-103.342,20.676,1895,83870,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Guadalajara,,-103.342,20.676,1921,143376,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Guanajuato,,-101.257,21.018,1895,39337,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Guangzhou,Canton,113.26,23.13,1928,811800,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Guayaquil,,-79.888,-2.19,1897,50000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Guayaquil,,-79.888,-2.19,1928,100000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Gwalior,Lashkar,78.177,26.212,1891,104093,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Gwalior,Lashkar,78.177,26.212,1901,89154,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Haikou,Kiungchow,110.32,20.02,1928,59000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Hakodate,,140.729,41.769,1896,70821,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Hakodate,,140.729,41.769,1925,163972,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Hama,,36.757,35.164,1929,39960,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Hamadan,,48.517,34.8,1897,27500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Hamamatsu,,137.726,34.711,1925,92152,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Hangzhou,Hangchow,120.168,30.25,1928,426900,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Hanoi,,105.841,21.024,1897,150000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Harbin,,126.633,45.75,1928,230400,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Havana,,-82.359,23.137,1928,581076,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Himeji,,134.685,34.815,1925,55713,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Hiroshima,,132.455,34.385,1896,107685,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Hiroshima,,132.455,34.385,1925,195731,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Ho Chi Minh City,Cholon;Saigon,106.702,10.776,1928,322416,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Homs,,36.717,34.733,1929,52792,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Hong Kong,Victoria,114.158,22.283,1891,221441,count,"World Almanac 1902, p. 384",https://archive.org/details/worldalmanacency1902newy
+Hong Kong,Victoria,114.158,22.283,1924,561000,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Huế,Hue,107.587,16.464,1897,30000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Hyderabad,,68.368,25.379,1891,58048,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Hyderabad,,68.368,25.379,1901,69378,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Hyderabad,,78.475,17.362,1891,415039,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Hyderabad,,78.475,17.362,1901,448466,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Hyderabad,,78.475,17.362,1921,404187,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Ibagué,,-75.23,4.44,1928,53664,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Iloilo City,Iloilo,122.567,10.7,1928,67143,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Incheon,Chemulpo,126.649,37.464,1926,53865,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Invercargill,,168.347,-46.411,1929,23310,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Iquique,,-70.152,-20.214,1920,37421,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Isfahan,Ispahan,51.675,32.653,1897,80000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Isfahan,Ispahan,51.675,32.653,1928,100000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Izmir,Smyrna,27.14,38.42,1897,200000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Izmir,Smyrna,27.14,38.42,1927,153845,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Jabalpur,Jubbulpore,79.933,23.167,1891,84481,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jabalpur,Jubbulpore,79.933,23.167,1901,90316,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jaffna,,80.007,9.668,1891,43179,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Jaffna,,80.007,9.668,1921,42436,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Jaipur,,75.82,26.915,1891,158787,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jaipur,,75.82,26.915,1901,160167,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jaipur,,75.82,26.915,1921,120207,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Jalandhar,Jullundur,75.579,31.326,1891,66202,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jalandhar,Jullundur,75.579,31.326,1901,67735,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jeddah,Jedda,39.161,21.529,1897,30000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Jerusalem,,35.23,31.778,1897,41000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Jhansi,,78.57,25.449,1891,53779,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jhansi,,78.57,25.449,1901,55724,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jiangmen,Kongmoon,113.083,22.583,1928,70000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Jiujiang,Kiukiang,116.002,29.705,1928,70500,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Jodhpur,,73.028,26.294,1891,61759,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Jodhpur,,73.028,26.294,1901,60437,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Johannesburg,,28.042,-26.204,1921,288131,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+João Pessoa,Parahyba,-34.88,-7.12,1920,52990,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kagoshima,,130.557,31.597,1925,124734,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kanazawa,,136.656,36.561,1896,85916,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kanazawa,,136.656,36.561,1925,147420,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kandy,,80.635,7.293,1891,20558,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kandy,,80.635,7.293,1921,32562,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kanpur,Cawnpore,80.331,26.473,1891,188712,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kanpur,Cawnpore,80.331,26.473,1901,197170,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kanpur,Cawnpore,80.331,26.473,1921,216436,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Karachi,,67.01,24.86,1891,105199,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Karachi,,67.01,24.86,1901,116663,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Karachi,,67.01,24.86,1921,216883,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Karbala,Kerbela,44.033,32.617,1897,65000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kashan,,51.443,33.988,1897,27500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kawasaki,,139.703,35.531,1925,54634,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kayseri,Caesarea;Kaisarieh,35.487,38.722,1897,72000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kayseri,Caesarea;Kaisarieh,35.487,38.722,1927,39544,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kerman,,57.068,30.291,1897,42500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Khartoum,,32.527,15.603,1928,40760,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kimberley,,24.764,-28.738,1891,28718,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kingston,,-76.793,17.971,1891,46542,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kobe,,135.195,34.69,1896,184192,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kobe,,135.195,34.69,1925,644212,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kochi,,133.53,33.56,1925,65723,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kofu,,138.568,35.662,1896,35470,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kofu,,138.568,35.662,1925,68275,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kokand,,70.94,40.53,1897,82054,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kolhapur,,74.24,16.7,1891,45815,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kolhapur,,74.24,16.7,1901,54373,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kolkata,Calcutta,88.37,22.567,1891,882116,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kolkata,Calcutta,88.37,22.567,1901,1106738,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kolkata,Calcutta,88.37,22.567,1921,1132246,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Konya,Konia;Konieh,32.492,37.873,1897,45000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Konya,Konia;Konieh,32.492,37.873,1927,47286,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kumamoto,,130.708,32.803,1925,147174,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kumbakonam,,79.38,10.96,1891,54307,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kumbakonam,,79.38,10.96,1901,59673,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Kure,,132.566,34.249,1925,138863,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kurume,,130.508,33.319,1925,72221,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Kyoto,Kioto,135.768,35.012,1896,341101,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Kyoto,Kioto,135.768,35.012,1925,679963,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+La Paz,,-68.133,-16.496,1897,40000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+La Plata,,-57.95,-34.933,1895,45410,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+La Plata,,-57.95,-34.933,1928,165813,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Lahore,,74.344,31.55,1891,176854,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Lahore,,74.344,31.55,1901,202964,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Lahore,,74.344,31.55,1921,281781,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+León,,-101.683,21.122,1895,90978,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+León,,-101.683,21.122,1921,53639,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Lima,,-77.037,-12.06,1897,100000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Lima,,-77.037,-12.06,1920,176467,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Lucknow,,80.947,26.847,1891,273028,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Lucknow,,80.947,26.847,1901,264049,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Lucknow,,80.947,26.847,1921,240566,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Maceió,,-35.735,-9.666,1920,74166,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Madurai,Madura,78.119,9.92,1891,87428,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Madurai,Madura,78.119,9.92,1901,105984,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Madurai,Madura,78.119,9.92,1921,138894,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Maebashi,,139.063,36.389,1925,73688,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Manaus,Manaos,-60.022,-3.119,1920,75704,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mandalay,,96.084,21.983,1891,188815,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mandalay,,96.084,21.983,1901,183816,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mandalay,,96.084,21.983,1921,148917,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Manila,,120.977,14.596,1918,285306,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Manizales,,-75.51,5.067,1928,85203,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mansoura,Mansourah,31.383,31.05,1897,34997,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Mansoura,Mansourah,31.383,31.05,1927,63676,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mar del Plata,,-57.55,-38.0,1914,27611,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Maracaibo,,-71.633,10.633,1888,34284,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Maracaibo,,-71.633,10.633,1926,74767,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mashhad,Meshed,59.606,36.297,1897,60000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Mashhad,Meshed,59.606,36.297,1928,85000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mathura,Muttra,77.68,27.5,1891,61195,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mathura,Muttra,77.68,27.5,1901,60042,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Matsue,,133.049,35.468,1896,34625,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Matsumoto,,137.972,36.238,1925,63427,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Matsuyama,,132.766,33.839,1896,34535,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Matsuyama,,132.766,33.839,1925,58292,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mawlamyine,Moulmein,97.626,16.485,1891,55785,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mawlamyine,Moulmein,97.626,16.485,1901,58446,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mecca,,39.826,21.422,1897,60000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Medellín,,-75.568,6.25,1928,120440,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Meerut,,77.706,28.98,1891,119390,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Meerut,,77.706,28.98,1901,118129,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Meerut,,77.706,28.98,1921,122609,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Melbourne,,144.963,-37.814,1891,490900,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Melbourne,,144.963,-37.814,1923,795100,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Melbourne,,144.963,-37.814,1928,1000000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mendoza,,-68.844,-32.89,1895,28709,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Mendoza,,-68.844,-32.89,1914,58790,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mexico City,Ciudad de México;Mexico,-99.136,19.354,1895,344377,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Mexico City,Ciudad de México;Mexico,-99.136,19.354,1921,906063,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Minya,,30.75,28.083,1927,44323,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Monterrey,Monterey,-100.318,25.684,1895,56855,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Monterrey,Monterey,-100.318,25.684,1921,88458,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Montevideo,,-56.191,-34.906,1897,249251,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Montevideo,,-56.191,-34.906,1924,350956,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Moradabad,,78.777,28.839,1891,72921,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Moradabad,,78.777,28.839,1901,75128,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Morelia,,-101.192,19.703,1895,32287,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Morelia,,-101.192,19.703,1921,31148,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Morioka,,141.269,39.745,1925,50030,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mostaganem,,0.09,35.933,1926,26355,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mosul,Mossul,43.129,36.342,1897,61000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Multan,,71.471,30.198,1891,74562,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Multan,,71.471,30.198,1901,87394,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mumbai,Bombay,72.877,19.076,1891,821764,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mumbai,Bombay,72.877,19.076,1901,776006,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mumbai,Bombay,72.877,19.076,1921,1175914,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Muroran,,140.974,42.315,1925,50040,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Mysuru,Mysore,76.655,12.305,1891,74048,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mysuru,Mysore,76.655,12.305,1901,68111,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Mérida,,-89.62,20.97,1895,36720,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Mérida,,-89.62,20.97,1921,79225,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Nagano,,138.195,36.649,1896,33141,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Nagano,,138.195,36.649,1925,66555,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Nagaoka,,138.857,37.445,1925,53156,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Nagasaki,,129.88,32.75,1896,72390,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Nagasaki,,129.88,32.75,1925,189071,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Nagoya,,136.906,35.181,1896,242085,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Nagoya,,136.906,35.181,1925,768558,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Nagpur,,79.081,21.15,1891,117014,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Nagpur,,79.081,21.15,1901,127734,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Nagpur,,79.081,21.15,1921,145193,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Naha,,127.679,26.212,1896,34117,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Naha,,127.679,26.212,1925,54643,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Nanjing,Nanking,118.779,32.061,1928,497500,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Nanning,,108.315,22.819,1928,73700,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+New York,Nieuw Amsterdam,-74.006,40.713,1656,1000,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1698,4937,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1703,4436,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1712,5840,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1723,7248,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1731,8622,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1737,10664,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1746,11717,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1749,13294,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1756,13040,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1771,21863,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+New York,Nieuw Amsterdam,-74.006,40.713,1786,23614,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Newport,,-71.313,41.49,1708,2203,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Newport,,-71.313,41.49,1730,4640,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Newport,,-71.313,41.49,1748,6508,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Newport,,-71.313,41.49,1755,6753,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Newport,,-71.313,41.49,1774,9209,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Newport,,-71.313,41.49,1776,5299,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Newport,,-71.313,41.49,1782,5530,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Niigata,,139.036,37.916,1925,108941,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Ningbo,Ningpo,121.549,29.875,1928,212400,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Niterói,Nictheroy,-43.104,-22.883,1920,86238,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Oaxaca,,-96.725,17.061,1895,32641,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Oaxaca,,-96.725,17.061,1921,27792,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Oita,,131.606,33.24,1925,53352,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Okayama,,133.92,34.655,1925,124521,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Oran,,-0.633,35.697,1891,74510,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Oran,,-0.633,35.697,1926,150301,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Osaka,,135.502,34.694,1896,503690,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Osaka,,135.502,34.694,1925,2114804,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Otaru,,140.994,43.191,1925,134469,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Otsu,,135.868,35.004,1896,34556,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Pachuca,,-98.736,20.122,1895,52189,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Pachuca,,-98.736,20.122,1921,40802,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Palmerston North,,175.61,-40.355,1929,21280,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Paraná,,-60.53,-31.733,1895,24261,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Paraná,,-60.53,-31.733,1914,36089,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Patna,,85.141,25.61,1891,165192,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Patna,,85.141,25.61,1901,134785,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Patna,,85.141,25.61,1921,119976,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Pelotas,,-52.343,-31.772,1890,41591,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Peshawar,,71.567,34.014,1891,84191,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Peshawar,,71.567,34.014,1901,95147,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Philadelphia,,-75.165,39.952,1683,500,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Philadelphia,,-75.165,39.952,1700,4400,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Philadelphia,,-75.165,39.952,1749,13000,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Philadelphia,,-75.165,39.952,1753,14563,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Philadelphia,,-75.165,39.952,1760,18756,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Philadelphia,,-75.165,39.952,1769,28042,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Philadelphia,,-75.165,39.952,1776,34400,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Philadelphia,,-75.165,39.952,1783,37800,estimate,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Pietermaritzburg,,30.38,-29.6,1898,24595,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Ponce,,-66.614,18.011,1920,41912,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Port Said,,32.306,31.262,1897,42095,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Port Said,,32.306,31.262,1927,100899,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Port-au-Prince,,-72.34,18.547,1897,50000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Porto Alegre,,-51.23,-30.033,1890,52421,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Porto Alegre,,-51.23,-30.033,1920,179263,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Prayagraj,Allahabad,81.85,25.45,1891,175246,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Prayagraj,Allahabad,81.85,25.45,1901,172032,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Prayagraj,Allahabad,81.85,25.45,1921,157220,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Pretoria,,28.188,-25.746,1921,74052,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Puebla,,-98.218,19.051,1895,91917,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Puebla,,-98.218,19.051,1921,95535,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Pune,Poona,73.857,18.52,1891,161390,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Pune,Poona,73.857,18.52,1901,153320,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Pune,Poona,73.857,18.52,1921,214796,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Pyongyang,Heijo,125.748,39.017,1926,119729,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Qazvin,Kazvin,50.004,36.285,1897,27500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Qingdao,Tsingtao,120.4,36.117,1928,317800,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Qom,Kom,50.876,34.64,1897,27500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Querétaro,,-100.388,20.588,1895,32790,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Querétaro,,-100.388,20.588,1921,30073,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Quito,,-78.513,-0.22,1897,80000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Quito,,-78.513,-0.22,1928,82000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Rampur,,79.03,28.81,1891,76733,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Rampur,,79.03,28.81,1901,78758,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Rasht,Resht,49.589,37.276,1897,27500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Rawalpindi,,73.068,33.601,1891,73795,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Rawalpindi,,73.068,33.601,1901,87688,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Recife,Pernambuco,-34.881,-8.054,1890,111556,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Recife,Pernambuco,-34.881,-8.054,1920,238843,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Rio de Janeiro,,-43.206,-22.911,1890,522651,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Rio de Janeiro,,-43.206,-22.911,1920,1157873,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Rosario,,-60.639,-32.958,1895,94025,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Rosario,,-60.639,-32.958,1922,265000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Saharanpur,,77.546,29.964,1891,63194,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Saharanpur,,77.546,29.964,1901,66254,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Sakai,,135.483,34.573,1925,105009,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Salem,,-70.897,42.519,1765,4427,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Salem,,-70.897,42.519,1776,5337,count,"US Census Bureau, A Century of Population Growth (1909), p. 11",https://archive.org/details/centuryofpopulat00unit
+Salem,,78.167,11.65,1891,67710,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Salem,,78.167,11.65,1901,70621,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Salta,,-65.411,-24.788,1914,28436,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Saltillo,,-100.992,25.423,1921,40451,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Salvador,Bahia;San Salvador,-38.493,-12.983,1890,174412,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Salvador,Bahia;San Salvador,-38.493,-12.983,1920,283422,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+San Juan,,-66.106,18.466,1920,71443,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+San Luis Potosí,,-100.975,22.15,1895,69676,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+San Luis Potosí,,-100.975,22.15,1921,57353,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+San Miguel de Tucumán,Tucuman;Tucumán,-65.217,-26.817,1895,34300,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+San Miguel de Tucumán,Tucuman;Tucumán,-65.217,-26.817,1914,91216,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+San Salvador,,-89.191,13.698,1928,89066,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Santa Fe,,-60.7,-31.633,1895,24755,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Santa Fe,,-60.7,-31.633,1914,59574,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Santiago,Santiago de Chile,-70.65,-33.438,1897,302131,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Santiago,Santiago de Chile,-70.65,-33.438,1920,507296,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Santiago de Cuba,,-75.829,20.022,1928,48500,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Santiago del Estero,,-64.267,-27.784,1914,23479,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Sapporo,,141.354,43.062,1896,33987,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Sapporo,,141.354,43.062,1925,145065,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Sasebo,Saseho,129.715,33.18,1925,95385,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Sendai,,140.869,38.268,1896,77476,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Sendai,,140.869,38.268,1925,142894,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Seoul,Hanyang;Keijo,126.98,37.57,1926,315006,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Shahjahanpur,,79.905,27.88,1891,78522,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Shahjahanpur,,79.905,27.88,1901,76458,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Shanghai,,121.469,31.233,1928,2677100,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Shantou,Swatow,116.682,23.354,1928,125000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Shashi,Shasi,112.24,30.31,1897,73000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Shashi,Shasi,112.24,30.31,1928,190500,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Shimonoseki,,130.941,33.958,1925,92317,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Shiraz,,52.531,29.61,1897,27500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Shizuoka,,138.382,34.976,1925,84772,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Sialkot,,74.533,32.5,1891,55087,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Sialkot,,74.533,32.5,1901,57956,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Sidi Bel Abbès,,-0.633,35.2,1926,43148,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Singapore,,103.8,1.3,1924,457500,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Sivas,,37.017,39.75,1897,43000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Sivas,,37.017,39.75,1927,29706,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Skikda,Philippeville,6.9,36.867,1926,29242,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Solapur,Sholapur,75.901,17.67,1891,61915,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Solapur,Sholapur,75.901,17.67,1901,75288,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Solapur,Sholapur,75.901,17.67,1921,119581,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Srinagar,,74.806,34.091,1891,118960,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Srinagar,,74.806,34.091,1901,122618,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Srinagar,,74.806,34.091,1921,141735,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Sucre,,-65.26,-19.047,1897,20000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Suez,,32.533,29.967,1927,40523,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Surat,,72.84,21.205,1891,109229,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Surat,,72.84,21.205,1901,119306,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Surat,,72.84,21.205,1921,117434,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Suzhou,Soochow,120.619,31.3,1928,350000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Sydney,,151.21,-33.868,1897,417250,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Sydney,,151.21,-33.868,1923,905907,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+São Luís,Maranhão,-44.303,-2.53,1890,29308,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+São Luís,Maranhão,-44.303,-2.53,1920,52929,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+São Paulo,,-46.634,-23.55,1890,64934,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+São Paulo,,-46.634,-23.55,1920,579033,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Sétif,,5.41,36.19,1926,26677,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tabriz,,46.296,38.074,1897,180000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tabriz,,46.296,38.074,1928,180000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Taipei,Taihoku,121.562,25.038,1925,195555,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Takamatsu,,134.047,34.343,1896,34274,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Takamatsu,,134.047,34.343,1925,71897,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Talca,,-71.666,-35.427,1897,39613,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Talca,,-71.666,-35.427,1920,36079,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tanta,Tantah,31.0,30.783,1897,57289,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tanta,Tantah,31.0,30.783,1927,90016,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tashkent,Tashkend,69.28,41.311,1897,156414,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tashkent,Tashkend,69.28,41.311,1924,275000,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Tbilisi,Tiflis,44.792,41.722,1897,160645,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tbilisi,Tiflis,44.792,41.722,1924,350000,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Tehran,Teheran,51.39,35.689,1897,210000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tehran,Teheran,51.39,35.689,1924,250000,estimate,"World Almanac 1926, p. 565; latest census or estimate",https://archive.org/details/worldalmanacbook1926unse
+Temuco,,-72.59,-38.74,1920,28546,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Thanjavur,Tanjore,79.138,10.787,1891,54390,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Thanjavur,Tanjore,79.138,10.787,1901,57870,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Tianjin,Tientsin,117.206,39.147,1928,800000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tiruchirappalli,Trichinopoly,78.693,10.827,1891,90609,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Tiruchirappalli,Trichinopoly,78.693,10.827,1901,104721,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Tiruchirappalli,Trichinopoly,78.693,10.827,1921,120422,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tlemcen,,-1.317,34.883,1891,29544,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tlemcen,,-1.317,34.883,1926,26758,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tokushima,,134.555,34.07,1896,61489,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tokushima,,134.555,34.07,1925,74545,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tokyo,Edo;Tokio,139.692,35.689,1896,1299941,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tokyo,Edo;Tokio,139.692,35.689,1925,1995567,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Toluca,,-99.654,19.292,1921,34265,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Toyama,,137.214,36.696,1925,67490,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Toyohashi,,137.392,34.769,1925,82371,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Trabzon,Trebizond,39.722,41.005,1897,35000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Tripoli,Tripolis,35.834,34.437,1929,37260,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Tsu,,136.506,34.718,1925,52536,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Urfa,,38.79,37.16,1927,29918,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Utsunomiya,,139.883,36.555,1925,76138,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Vadodara,Baroda,73.2,22.3,1891,116420,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Vadodara,Baroda,73.2,22.3,1901,103790,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Valdivia,,-73.246,-39.814,1920,26854,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Valencia,,-68.0,10.167,1888,38654,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Valparaíso,,-71.62,-33.046,1897,139038,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Valparaíso,,-71.62,-33.046,1920,182422,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Van,,43.417,38.502,1897,30000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Varanasi,Banaras;Benares,83.013,25.319,1891,219467,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Varanasi,Banaras;Benares,83.013,25.319,1901,209331,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Varanasi,Banaras;Benares,83.013,25.319,1921,198447,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Veracruz,Vera Cruz,-96.153,19.19,1921,54225,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Viña del Mar,,-71.552,-33.025,1920,35441,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Wakayama,,135.171,34.23,1925,95622,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Wanzhou,Wanhsien,108.38,30.81,1928,81100,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Wellington,,174.777,-41.289,1896,41758,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Wellington,,174.777,-41.289,1929,133770,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Wenzhou,Wenchow,120.656,27.999,1928,90000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Whanganui,Wanganui,175.052,-39.932,1929,27630,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Wuhan,Hankou;Hankow;Hanyang;Wuchang,114.297,30.595,1928,818800,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Wuhu,,118.362,31.334,1928,136000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Wuzhou,Wuchow,111.317,23.483,1928,90000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Xiamen,Amoy,118.082,24.48,1928,300000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Yamagata,,140.34,38.255,1925,55994,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Yangon,Rangoon,96.156,16.805,1891,180324,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Yangon,Rangoon,96.156,16.805,1901,234881,count,"Imperial Gazetteer of India, vol. 1 (1909), p. 492",https://archive.org/details/dli.ernet.16977
+Yangon,Rangoon,96.156,16.805,1921,341962,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Yantai,Chefoo,121.448,37.464,1928,91500,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Yazd,Yezd,54.367,31.897,1897,42500,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Yichang,Ichang,111.28,30.708,1897,34000,estimate,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Yichang,Ichang,111.28,30.708,1928,110000,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Yingkou,Newchwang,122.23,40.665,1928,96700,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Yokohama,,139.634,35.45,1896,179502,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Yokohama,,139.634,35.45,1925,405888,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Yokosuka,,139.672,35.281,1925,96351,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Zacatecas,,-102.575,22.772,1895,40026,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Zagazig,,31.5,30.567,1897,35715,count,Statesman's Year-Book 1899,https://archive.org/details/statemansyearboo1899wrig
+Zagazig,,31.5,30.567,1927,52839,count,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari
+Zhenjiang,Chinkiang,119.455,32.211,1928,146700,estimate,Statesman's Year-Book 1930,https://archive.org/details/staesmansyearboo0000vari

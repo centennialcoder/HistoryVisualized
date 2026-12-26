@@ -52,5 +52,8 @@ a { color: #8fc3ff; }
 .maplibregl-popup-content { max-height: 60vh; overflow-y: auto; overflow-wrap: anywhere; }
 .upstream { font-size: 12px; opacity: .75; }
 dialog { max-height: 80vh; overflow-y: auto; overflow-wrap: anywhere; }
-.legend { display: block; margin: 0 0 4px 22px; opacity: 0.75; }
+#sizes table { border-spacing: 14px 6px; margin-left: -14px; }
+#sizes th { text-align: left; font-weight: 600; }
+#sizes canvas { display: block; margin: auto; }
+#sizes td:not(:last-child) { background: #dfe3d3; border-radius: 6px; padding: 4px; }
 .maplibregl-popup-content { max-height: 300px; overflow-y: auto; }

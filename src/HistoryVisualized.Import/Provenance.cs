@@ -37,10 +37,28 @@ public static class Sources
         "Capitals and other city populations: Wikidata, CC0");
 
     public static readonly DataSource UsCensus = new(
-        "us-census", "US Census Bureau, Population of the 100 Largest Cities 1790 to 1990", "Working Paper 27, 1998", "Public-Domain",
-        "https://www.usa.gov/government-copyright",
-        "https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html",
-        "US city populations, 1790 to 1990: US Census Bureau, public domain");
+        "us-census", "US census city populations, 1790 to 2024", "2026-12-25", "Public-Domain",
+        "https://github.com/cestastanford/historical-us-city-populations/blob/master/LICENSE",
+        "https://github.com/cestastanford/historical-us-city-populations",
+        "US city populations: US Census Bureau (Working Paper 27, 2020 census, 2024 estimates), and its censuses since 1790 as compiled by U.S. Census Bureau and Erik Steiner, Spatial History Project, Center for Spatial and Textual Analysis, Stanford University; public domain");
+
+    public static readonly DataSource CanadaCensus = new(
+        "canada-census", "Canadian census city populations, 1834 to 2006", "2026-12-25", "CC0-1.0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://github.com/centennialcoder/HistoryVisualized/tree/master/data/populations",
+        "Canadian city populations: list made for this map, CC0, from the printed censuses and Canada Year Books. Source: Statistics Canada (1981 to 2006 volumes) and the Dominion Bureau of Statistics; Statistics Canada does not endorse this map");
+
+    public static readonly DataSource Yearbooks = new(
+        "yearbooks", "City sizes from old year-books", "2026-12-25", "CC0-1.0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://github.com/centennialcoder/HistoryVisualized/blob/master/data/populations/yearbooks.csv",
+        "City sizes around 1900 and 1925 outside Europe, and in the American colonies: list made for this map, CC0, from the Statesman's Year-Book, the World Almanac, the Imperial Gazetteer of India and the US Census Bureau, all out of copyright");
+
+    public static readonly DataSource UnCities = new(
+        "un-cities", "World Urbanization Prospects 2018", "2018 revision", "CC-BY-3.0-IGO",
+        "https://creativecommons.org/licenses/by/3.0/igo/",
+        "https://population.un.org/wup/",
+        "Urban areas outside Europe, the USA and Canada since 1950: United Nations, Department of Economic and Social Affairs, Population Division (2018), World Urbanization Prospects: The 2018 Revision, CC BY 3.0 IGO, modified (every fifth year, names in English)");
 
     // Single published figures, looked up by hand. Each one names the work it comes from.
     public static readonly DataSource CitedCities = new(
@@ -68,14 +86,14 @@ public static class Sources
         "https://doi.org/10.25921/fd45-gt74",
         "Edge of the Hudson Bay watershed in Canada, the limit of Rupert's Land: worked out from ETOPO 2022, NOAA National Centers for Environmental Information, CC0");
 
-    public static bool IsOwnList(string id) => id == UsCensus.Id || id == CitedCities.Id;
+    public static bool IsOwnList(string id) => id == UsCensus.Id || id == CanadaCensus.Id || id == Yearbooks.Id || id == UnCities.Id || id == CitedCities.Id;
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Buringh, UsCensus, CitedCities, Wikidata, NaturalEarth];
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Buringh, UsCensus, CanadaCensus, Yearbooks, UnCities, CitedCities, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident.
     private static readonly HashSet<string> Allowed =
-        new(StringComparer.OrdinalIgnoreCase) { "CC0-1.0", "Public-Domain", "CC-BY-4.0" };
+        new(StringComparer.OrdinalIgnoreCase) { "CC0-1.0", "Public-Domain", "CC-BY-4.0", "CC-BY-3.0-IGO" };
 
     public static bool IsAllowed(string? license) => license is not null && Allowed.Contains(license.Trim());
 
