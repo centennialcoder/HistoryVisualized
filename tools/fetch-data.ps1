@@ -1,4 +1,4 @@
-# Downloads the pinned map data into data/raw (about 610 MB). Files already present are kept.
+# Downloads the pinned map data into data/raw (about 680 MB). Files already present are kept.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $raw = Join-Path $PSScriptRoot '..\data\raw'
@@ -20,9 +20,18 @@ if (-not (Test-Path (Join-Path $cliopatria 'cliopatria.geojson'))) { Expand-Arch
 $base = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
 foreach ($name in 'ne_50m_ocean', 'ne_10m_ocean', 'ne_50m_lakes', 'ne_10m_lakes', 'ne_10m_lakes_historic',
     'ne_50m_rivers_lake_centerlines', 'ne_10m_rivers_lake_centerlines',
-    'ne_50m_admin_0_boundary_lines_land', 'ne_10m_admin_0_boundary_lines_land', 'ne_10m_populated_places_simple') {
+    'ne_50m_admin_0_boundary_lines_land', 'ne_10m_admin_0_boundary_lines_land', 'ne_10m_populated_places_simple',
+    'ne_10m_admin_0_countries', 'ne_10m_admin_1_states_provinces', 'ne_10m_rivers_north_america') {
     Get-DataFile "$base/$name.geojson" (Join-Path $ne "$name.geojson")
 }
+
+# Watersheds from the US Geological Survey (public domain): the Missouri and Hudson Bay basins, and the St. John River in Maine.
+$usgs = Join-Path $raw 'usgs'
+New-Item -ItemType Directory -Force $usgs | Out-Null
+$wbd = 'https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer'
+$shape = 'outSR=4326&maxAllowableOffset=0.005&geometryPrecision=4&f=geojson'
+Get-DataFile "$wbd/1/query?where=huc2%20IN%20('09','10')&outFields=huc2,name&$shape" (Join-Path $usgs 'wbd-regions.geojson')
+Get-DataFile "$wbd/2/query?where=huc4%3D'0101'&outFields=huc4,name&$shape" (Join-Path $usgs 'wbd-st-john.geojson')
 
 $relief = Join-Path $ne 'NE2_HR_LC_SR_W.zip'
 Get-DataFile 'https://naciscdn.org/naturalearth/10m/raster/NE2_HR_LC_SR_W.zip' $relief

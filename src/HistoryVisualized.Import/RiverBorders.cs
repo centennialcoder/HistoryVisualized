@@ -61,11 +61,11 @@ public static class RiverBorders
         return rivers.Select(river =>
         {
             var stops = river.Waypoints.Select(w => Nearest(w, WaypointKm)).ToArray();
-            if (stops.Contains(-1)) throw new InvalidDataException($"No river near a waypoint of {river.Name} in river-borders.csv.");
+            if (stops.Contains(-1)) throw new InvalidDataException($"No river near a waypoint of {river.Name}.");
             var course = new List<Coordinate>();
             for (int i = 1; i < stops.Length; i++)
                 course.AddRange((Path(stops[i - 1], stops[i]) ?? throw new InvalidDataException(
-                    $"No connected river between waypoints {i} and {i + 1} of {river.Name} in river-borders.csv.")).Skip(i > 1 ? 1 : 0));
+                    $"No connected river between waypoints {i} and {i + 1} of {river.Name}.")).Skip(i > 1 ? 1 : 0));
             return GeometryFactory.Default.CreateLineString(course.ToArray());
         }).ToList();
 

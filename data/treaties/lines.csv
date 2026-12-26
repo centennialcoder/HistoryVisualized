@@ -1,0 +1,52 @@
+line,kind,points,from
+us-canada,shared:CAN,,"Today's border. Sets the line of 1783, 1818, 1842 and 1846, except where another line below applies"
+us-mexico,shared:MEX,,"Today's border: Rio Grande (1848) and the Gadsden line (1854)"
+haro,points,us-canada@-122.753 48.9925;us-canada@-123.0353 48.9925;us-canada@-123.0905 48.9925;-123.3217 49.0;-123.0081 48.8331;-123.0081 48.7694;-123.2683 48.6911;-123.115 48.4278;-123.2489 48.2817;-123.5411 48.2244;-124.0133 48.2967;-124.7275 48.4933;-126 48.5,"Oregon Treaty, art. 1, and the 1872 award: Haro Strait"
+rosario,points,haro@-123.0081 48.8331;-122.8 48.78;-122.735 48.70;-122.745 48.60;-122.755 48.50;-122.78 48.35;haro@-123.2489 48.2817,"The British reading of the Oregon Treaty: Rosario Strait"
+fundy,points,us-canada@-67.176 45.1787;-67.13 45.13;-67.04 45.08;-67.015 45.0;-66.99 44.935;-66.965 44.90;-66.967 44.87;-66.975 44.855;-66.95 44.82;-66.96 44.75;-67.10 44.60;-67.40 44.0,"Mouth of the St. Croix to the Atlantic"
+dixon,points,us-canada@-130.0196 55.908;-130.12 55.7;-130.13 55.55;-130.08 55.3;-130.0 55.2;-130.15 55.05;-130.28 54.95;-130.55 54.79;-130.63 54.7167;-132.7 54.6667;-135 54.5,"Treaty of Saint Petersburg, art. 3: Portland Canal and 54 degrees 40 minutes"
+beaufort,points,us-canada@-141.0056 69.651;-141 72,"Treaty of Saint Petersburg, art. 3: 141 degrees west"
+rio-grande-sea,points,us-mexico@-97.1393 25.9658;-96 25.95,Mouth of the Rio Grande
+san-diego-sea,points,us-mexico@-117.1251 32.5317;-118.5 32.5,"Guadalupe Hidalgo, art. 5"
+mississippi,river:Mississippi,-95.2225 47.2662;-93.2 45.0;-91.2 43.2;-90.2 38.7;-91.05 33.5;-91.45 31.5;-91.148 30.2832,"Treaty of Paris 1783, art. 2: the middle of the Mississippi"
+lake-of-the-woods,points,mississippi@-95.2225 47.2662;us-canada@-95.153 49.384,"The treaty of 1783 ran due west from the Lake of the Woods, which misses the Mississippi. A straight line joins them here"
+orleans,points,mississippi@-91.148 30.2832;-90.95 30.34;-90.88 30.34;-90.72 30.24;-90.55 30.30;-90.41 30.30;-90.32 30.29;-90.05 30.18;-89.80 30.155;-89.73 30.17;-89.62 30.16;-89.45 30.13;-89.2 30.15;-88.3 30.05;-87.8 29.5,"Treaty of Paris 1763, art. 7: Iberville, Amite, lakes Maurepas and Pontchartrain"
+florida,state:US-FL,-87.518 30.28;-87.6 31.0;-85.0 31.0;-84.86 30.71;-82.21 30.57;-82.05 30.36;-81.45 30.71,"Treaty of Paris 1783, art. 2: 31 degrees north, Chattahoochee, Flint and St. Marys; Perdido River"
+perdido-sea,points,florida@-87.518 30.28;-87.5 29.6,Mouth of the Perdido
+st-marys-sea,points,florida@-81.45 30.71;-81 30.71,Mouth of the St. Marys
+parallel-31,points,-91.9 31;florida@-87.6 31,"Treaty of Paris 1783, art. 2"
+parallel-32-28,points,-91.3 32.4667;-84.5 32.4667,"Northern limit of British West Florida since 1764, which Spain claimed until 1796"
+chattahoochee,state:US-GA,-85.18 32.87;-85.0066 31.0001,Chattahoochee River
+vermont,state:US-VT,-73.35 45.01;-73.26 42.745;-72.46 42.73;-71.5 45.01,Today's state border
+sabine-red,state:US-TX,-93.84 29.69;-94.04 33.55;-100 34.56;-100 36.5,"Adams-Onís Treaty, art. 3: Sabine, Red River, 100 degrees west"
+sabine-sea,points,sabine-red@-93.84 29.69;-93.8 29.2,Mouth of the Sabine
+meridian-100,points,sabine-red@-100 36.5;-100 38.1,"Adams-Onís Treaty, art. 3"
+arkansas,river:Arkansas,-99.487 37.81;-102.907 38.093;-105.3 38.45;-106.3808 39.2224,"Adams-Onís Treaty, art. 3: the Arkansas to its source"
+arkansas-north,points,arkansas@-106.3808 39.2224;-106.3808 42,"Adams-Onís Treaty, art. 3: due north to 42 degrees"
+parallel-42,points,-106 42;-126 42,"Adams-Onís Treaty, art. 3"
+divide,basin:10,-107.32 41.534;-109.0 42.45;-110.3 44.2;-113.45 45.05;-112.5 46.3;-113.504 48.5788;-113.1 49.05,"Louisiana Purchase and Convention of 1818: the Continental Divide, from USGS watersheds"
+st-mary,basin:09,-113.504 48.5788;-114.05 49.1,Hudson Bay watershed at the St. Mary River
+st-mary-join,points,divide@-113.504 48.5788;st-mary@-113.504 48.5788,Joins two watershed outlines
+red-river-basin,basin:09,-103.8 49.1;-100.5 47.6;-96.9 45.55;-95.29 47.2867,"Rupert's Land until 1818: the Hudson Bay watershed, from USGS watersheds"
+red-river-join,points,red-river-basin@-95.29 47.2867;mississippi@-95.2225 47.2662,Joins the watershed to the source of the Mississippi
+nueces,river:Nueces,-97.52 27.86;-98.2 28.45;-99.4 28.5;-100.05 29.4;-100.1 30.04,"Texas in Spanish and Mexican times; Mexico's claim after 1836"
+nueces-sea,points,nueces@-97.52 27.86;-97.3 27.83;-97.05 27.835;-96.5 27.6,Corpus Christi Bay
+nueces-north,points,nueces@-100.1 30.04;sabine-red@-100 34.56,"No treaty fixed this part. A straight line from the head of the Nueces to the Red River at 100 degrees west"
+rio-grande,river:Rio Grande,-106.6223 31.882;-107.2 33.2;-106.7 34.8;-105.8 36.4;-107.4266 37.7759,"Act of the Congress of Texas, 19 December 1836: the Rio Grande to its source"
+rio-grande-join,points,us-mexico@-106.53 31.784;rio-grande@-106.6223 31.882,Joins the border to the river at El Paso
+rio-grande-north,points,rio-grande@-107.4266 37.7759;-107.4266 42,"Act of the Congress of Texas, 1836: due north to 42 degrees"
+texas-west,state:US-TX,-106.53 31.784;-106.62 32.0;-103.06 32.0;-103.04 36.5;-100 36.5,Texas since the Compromise of 1850
+gila,river:Gila,-108.6 32.9;-109.8082 32.8866;-112.11 33.229;-114.5585 32.7338,"Guadalupe Hidalgo, art. 5: the Gila to the Colorado"
+gila-west,points,gila@-114.5585 32.7338;us-mexico@-114.72 32.718,"Guadalupe Hidalgo, art. 5: from the mouth of the Gila"
+mesilla-north,points,-106.4 32.3667;-109.9 32.3667,"Guadalupe Hidalgo, art. 5, as agreed by the commissioners Bartlett and García Conde in 1850: 32 degrees 22 minutes"
+mesilla-south,points,-106.4 31.8667;-109.8082 31.8667;gila@-109.8082 32.8866,"Guadalupe Hidalgo, art. 5, as the United States read it: just north of El Paso"
+rockies,state:CA-AB,-114.06 49;-116.3 51.3;-117.3 52.2;-120 53.8,"Convention of 1818: the Stony Mountains"
+rockies-north,points,rockies@-120 53.8;-120.7 54.1;-121.4 54.5;-121.7 54.6667,Crest of the Rocky Mountains
+parallel-54-40,points,rockies-north@-121.7 54.6667;dixon@-130.63 54.7167,"Conventions of 1824 and 1825: 54 degrees 40 minutes"
+hudson-arctic,points,rockies@-117.3 52.2;-115.8 52.6;-114.5 53.3;-113.3 54.3;-112 54.7;-110.8 55.2;-109.9 56.6;-107.5 57.2;-105 57.6;-103.5 58.6;-102.5 59.5;-104 61;-107.5 62.6;-109.3 63.6;-108.5 64.8;-105 65.2;-100 65.3;-95 65.5;-90 66.3;-87.2 66.9;-87.4 68;-87.5 70.5,"Rupert's Land: the edge of the Hudson Bay watershed, drawn by hand and approximate"
+highlands,basin:0101,-68.45 48.09;-69.26 47.83;-70.32 46.77;-70.35 46.15;-70.24 46.08;-69.73 46.19;-69.73 46.44;-69.13 46.3;-68.58 46.35,"Highlands around the St. John River: the American claim in the north, the British one in the south, from USGS watersheds"
+maine-north,points,us-canada@-67.79 47.07;-67.8 48.0;-68.1 48.1;highlands@-68.45 48.09,"American reading of the treaty of 1783: due north to the highlands"
+mars-hill,points,us-canada@-67.79 46.52;-68.2 46.45;highlands@-68.58 46.35,"British reading of the treaty of 1783: the highlands at Mars Hill"
+labrador,state:CA-NL,-57.1003 51.419;-64.5314 60.3039,"Labrador border of 1927, used for all years"
+labrador-south,points,labrador@-57.1 51.43;-57.25 51.2;-58 50.9;-59 50.4,Strait of Belle Isle
+labrador-north,points,labrador@-64.5314 60.3039;-64.75 60.45;-64.9 61,Cape Chidley

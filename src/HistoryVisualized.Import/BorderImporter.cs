@@ -1,12 +1,14 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using NetTopologySuite.Geometries;
 
 namespace HistoryVisualized.Import;
 
 public sealed record Border(
     int Id, string Name, int From, int To, bool Umbrella, string Color, double[] Label, double Area,
-    string Wikipedia, string Wikidata, int Chunk, string Source, string SourceVersion, string License, int[]? Rivers = null);
+    string Wikipedia, string Wikidata, int Chunk, string Source, string SourceVersion, string License, int[]? Rivers = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int[]? Treaties = null);
 
 /// <summary>Turns the Cliopatria file into an index of records plus geometry chunks ordered by start year.</summary>
 public static class BorderImporter
@@ -38,7 +40,8 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, CommonsLicenses commons, string wikipediaPages, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines, string output, string ohmOutput)
+    public static void Run(string input, string ohmInput, CommonsLicenses commons, string wikipediaPages, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines,
+        TreatyZones.Files treatyFiles, string treatyList, string treatyOwners, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -91,21 +94,36 @@ public static class BorderImporter
         OhmImporter.WriteBorders(ohm.Shapes, ohm.Refused, ohm.Version, ohmKeys.Select(k => colors[k]).ToArray(),
             JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllBytes(wikipediaPages))!, ohmOutput);
 
-        var pieces = TwinFitter.Fit(
+        var rough = TwinFitter.Fit(
             raw.Select((r, i) => new TwinFitter.State(DisplayName(r.Name), Text(props[i], "Wikidata"), r.From, r.To, fitted[i], !umbrella[i], snapped[i])).ToList(),
             ohm.Shapes.Where(s => s.Kind == "country").Select(s => new TwinFitter.State(s.Name, s.Wikidata, s.From, s.To, s.Geometry)).ToList())
-            .OrderBy(p => p.From).ToArray();
+            .ToList();
+
+        // North America since 1783 follows the treaties instead of settlement and forts.
+        Sources.Require(Sources.Treaties);
+        Sources.Require(Sources.Watersheds);
+        var treaties = TreatyBorders.ReadTreaties(File.ReadLines(treatyList));
+        var holdings = TreatyBorders.ReadOwners(File.ReadLines(treatyOwners), treaties);
+        var members = TreatyBorders.Members(raw);
+        var pieces = TreatyBorders.Apply(rough.Select(p => new TreatyBorders.State(raw[p.Index].Name, p.From, p.To, p.Geometry, umbrella[p.Index] ? members[p.Index] : null)).ToList(),
+                TreatyZones.Build(treatyFiles), holdings, new LandArea([.. ReadOcean(ocean), .. ReadLakes(lakes)]).Km2)
+            .OrderBy(p => p.From).ThenBy(p => p.Index < 0 ? int.MaxValue : p.Index).ToArray();
 
         var borders = pieces.Select((p, id) =>
         {
-            var (i, r) = (p.Index, raw[p.Index]);
-            return new Border(id, DisplayName(r.Name), p.From, p.To, umbrella[i],
-            colors[keys[DisplayName(r.Name)]],
-            [Math.Round(shapes[i].Label.X, 3), Math.Round(shapes[i].Label.Y, 3)],
-            Math.Round(props[i].GetProperty("Area").GetDouble()),
-            Text(props[i], "Wikipedia"), Text(props[i], "Wikidata"), id / ChunkSize,
-            source.Id, source.Version, source.License,
-            riversOf[i].Where(n => rivers[n].From <= p.To && rivers[n].To >= p.From).ToArray() is { Length: > 0 } list ? list : null);
+            // A state that the source does not have in these years is described by its own record of other years, if there is one.
+            int i = p.Index >= 0 ? rough[p.Index].Index : Array.FindIndex(raw, r => r.Name == p.Name);
+            bool made = p.Index < 0, changed = p.Treaties is not null;
+            var label = changed ? GeoJson.LabelPoint(p.Geometry) : shapes[i].Label;
+            var by = made ? Sources.Treaties : source;
+            return new Border(id, DisplayName(p.Name), p.From, p.To, !made && umbrella[i],
+            i < 0 ? TreatyBorders.OpenColor : colors[keys[DisplayName(p.Name)]],
+            [Math.Round(label.X, 3), Math.Round(label.Y, 3)],
+            Math.Round((made ? 0 : props[i].GetProperty("Area").GetDouble()) + p.AddedKm2),
+            i < 0 ? "" : Text(props[i], "Wikipedia"), i < 0 ? "" : Text(props[i], "Wikidata"), id / ChunkSize,
+            by.Id, by.Version, by.License,
+            made ? null : riversOf[i].Where(n => rivers[n].From <= p.To && rivers[n].To >= p.From).ToArray() is { Length: > 0 } list ? list : null,
+            p.Treaties?.Where(t => treaties[t].Url != "").ToArray() is { Length: > 0 } some ? some : null);
         }).ToArray();
 
         Directory.CreateDirectory(output);
@@ -118,8 +136,9 @@ public static class BorderImporter
             for (int i = c * ChunkSize; i < Math.Min(pieces.Length, (c + 1) * ChunkSize); i++)
             {
                 w.WritePropertyName(i.ToString());
-                var (index, geometry) = (pieces[i].Index, pieces[i].Geometry);
-                if (geometry == geometries[index]) GeoJson.WriteRounded(w, features[index].GetProperty("geometry"));
+                var geometry = pieces[i].Geometry;
+                int index = pieces[i].Index < 0 ? -1 : rough[pieces[i].Index].Index;
+                if (index >= 0 && geometry == geometries[index]) GeoJson.WriteRounded(w, features[index].GetProperty("geometry"));
                 else GeoJson.Write(w, Shapes.Areas(geometry), GeoJson.Decimals);
             }
             w.WriteEndObject();
@@ -131,9 +150,10 @@ public static class BorderImporter
             SourceLastYear = sourceLastYear,
             ChangeYears = Timeline.ChangeYears(pieces.Select(p => (p.From, p.To))),
             Rivers = rivers.Select(r => new { r.Name, r.From, r.To, r.Citation, r.Url }),
+            Treaties = treaties.Select(t => new { t.Name, t.Note, t.Url }),
             Borders = borders,
         }, Json));
-        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks, {onRivers.Where((g, i) => g != geometries[i]).Count()} moved onto listed rivers, {snapped.Where((g, i) => g != onRivers[i]).Count()} aligned with modern borders, {fitted.Where((g, i) => g != snapped[i]).Count()} extended to the coast, {borders.Length - raw.Length} split beside detailed borders");
+        Console.WriteLine($"borders: {borders.Length} records, {umbrella.Count(u => u)} umbrellas, {chunks} chunks, {onRivers.Where((g, i) => g != geometries[i]).Count()} moved onto listed rivers, {snapped.Where((g, i) => g != onRivers[i]).Count()} aligned with modern borders, {fitted.Where((g, i) => g != snapped[i]).Count()} extended to the coast, {rough.Count - raw.Length} split beside detailed borders, {pieces.Count(p => p.Treaties is not null)} with borders by treaty");
     }
 
     public static List<Polygon> ReadOcean(string file)

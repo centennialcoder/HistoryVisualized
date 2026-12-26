@@ -70,9 +70,10 @@ for central Europe only. `BorderImporter.Run` does the following:
 6. **Read the OHM borders** (`OhmImporter.cs`).
 7. **Choose colors** (`Palette.cs`).
 8. **Clean up states that both sources have** (`TwinFitter.cs`).
-9. **Write the files.**
+9. **Give North America to the states that held it by treaty** (`TreatyZones.cs`, `TreatyBorders.cs`).
+10. **Write the files.**
 
-Steps 3, 4, 5 and 8 improve the rough outlines. They never change the downloaded files.
+Steps 3, 4, 5, 8 and 9 improve the rough outlines. They never change the downloaded files.
 
 #### Aligning with modern borders: `BorderSnapper`
 
@@ -115,6 +116,19 @@ rough neighbor beside them. Wider areas stay, because they may be land that only
 
 If this applies to only some of a record's years, the record is split. That is why there are more records on the map than
 in Cliopatria.
+
+#### North America by treaty: `TreatyZones` and `TreatyBorders`
+
+`TreatyZones` draws the lines of `data/treaties/lines.csv` over North America. Together they cut the land into about 30 zones, such as
+"louisiana" or "gadsden". No two treaties ever divided a zone, so each zone always belongs to exactly one state. That is why the
+borders of neighbors can have no gap or overlap.
+
+A line is a list of points, or it follows a river, a state line, a watershed or today's border between two points. Zones reach a little way out to
+sea, like the borders of `CoastFitter`. Islands, also those in the Great Lakes, belong to the zone they lie in.
+
+`TreatyBorders` then goes through the years. In each stretch of years in which nothing changes, it takes the zones out of every Cliopatria
+record and adds them to the state that held them. A record is split where this changes during its years. Umbrellas such as "(British Empire)" get
+the land of their members. `LandArea.cs` works out the new size in km², without the sea and large lakes.
 
 #### Reading OpenHistoricalMap: `OhmImporter`
 
@@ -233,8 +247,10 @@ there for a future video export, which does not exist yet.
 ## The tests
 
 `dotnet test tests/HistoryVisualized.Tests` runs in a few seconds. The tests use small made-up shapes, such as a square state with
-a sea to the south, and check one rule each. They do not cover the JavaScript, and they do not check the full import. After changing the
-importer, also look at the map.
+a sea to the south, and check one rule each. They do not cover the JavaScript.
+
+`MapTests.cs` is different: it looks in the finished map files for the owner of about 70 places before and after each treaty, and of the islands in the
+Great Lakes. It is skipped if there is no map data. After changing the importer, run the import first, then the tests, and also look at the map.
 
 ## Where to change things
 
@@ -243,6 +259,7 @@ importer, also look at the map.
 | The last year shown | `Timeline.LastShown` |
 | The population of a city outside Europe | `data/populations/cited.csv` (each line needs a citation) |
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
+| Borders in North America since 1783 | `data/treaties` (see the README) |
 | The Wikipedia page of a detailed state | `data/wikipedia-pages.json` (the `wikipedia` command writes it anew) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
 | The years of a reservoir | `data/reservoirs.csv` (each line needs a source; read by `Reservoirs.cs`) |
@@ -265,4 +282,7 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 - Reservoirs appear at full size in one year. Some small ones that Natural Earth does not mark as reservoirs show in every year.
 - Old lakes change in one step, although they really shrank over years.
 - River names are the modern ones in every year. Canals have a line but no name, although most did not exist yet in older years.
+- Some treaty lines in North America are approximate, because the treaty named no exact place: the north-west corner of the United States from 1783 to 1818,
+  the border of Texas between the Nueces and the Red River, the edge of Rupert's Land in the Arctic, and the crest of the Rocky Mountains north of 53 degrees.
+- Labrador has its border of 1927 and Alaska its border of 1903 in all years from 1783 and 1825 on. The neutral ground at the Sabine River (1806 to 1821) is not shown.
 - After 2024 the borders are assumed, not known.

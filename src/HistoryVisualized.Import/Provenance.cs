@@ -10,13 +10,13 @@ public static class Sources
         "cliopatria", "Cliopatria", "0.2.2", "CC-BY-4.0",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://github.com/Seshat-Global-History-Databank/cliopatria",
-        "Historical borders: Cliopatria, Seshat Global History Databank, CC BY 4.0, modified (coordinates rounded, colors and label points added, borders aligned with Natural Earth's modern borders, coastline and rivers, and with OpenHistoricalMap; states of 2024, its last year, are assumed to continue unchanged)");
+        "Historical borders: Cliopatria, Seshat Global History Databank, CC BY 4.0, modified (coordinates rounded, colors and label points added, borders aligned with Natural Earth's modern borders, coastline and rivers, and with OpenHistoricalMap; in North America since 1783, settled areas and forts replaced by the borders that treaties set; states of 2024, its last year, are assumed to continue unchanged)");
 
     public static readonly DataSource NaturalEarth = new(
         "natural-earth", "Natural Earth", "5.1.2", "Public-Domain",
         "https://www.naturalearthdata.com/about/terms-of-use/",
         "https://www.naturalearthdata.com/",
-        "Coastlines, rivers, relief, modern borders and cities: Natural Earth, public domain");
+        "Coastlines, rivers, relief, modern borders, US state lines and cities: Natural Earth, public domain");
 
     public static readonly DataSource OpenHistoricalMap = new(
         "openhistoricalmap", "OpenHistoricalMap", "daily snapshot", "CC0-1.0",
@@ -49,9 +49,22 @@ public static class Sources
         "data/cities/populations.csv",
         "Sizes of major cities outside Europe: list made for this map, CC0; each figure names the published work it comes from");
 
+    // Who held what, and which line each treaty named. The course of the lines comes from the two public domain sources named here.
+    public static readonly DataSource Treaties = new(
+        "treaties", "Treaty borders of North America", "2026-12-25", "CC0-1.0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://github.com/centennialcoder/HistoryVisualized/tree/master/data/treaties",
+        "Borders of the United States and its neighbors since 1783: list made for this map from the text of the treaties, CC0; lines drawn from Natural Earth and US Geological Survey data");
+
+    public static readonly DataSource Watersheds = new(
+        "usgs", "USGS Watershed Boundary Dataset", "retrieved 2026-12-25", "Public-Domain",
+        "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "https://www.usgs.gov/national-hydrography/watershed-boundary-dataset",
+        "Continental Divide, the edge of the Hudson Bay watershed and the highlands of Maine: US Geological Survey, Watershed Boundary Dataset, public domain");
+
     public static bool IsOwnList(string id) => id == UsCensus.Id || id == CitedCities.Id;
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Buringh, UsCensus, CitedCities, Wikidata, NaturalEarth];
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Buringh, UsCensus, CitedCities, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident.

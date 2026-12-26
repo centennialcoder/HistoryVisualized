@@ -21,7 +21,7 @@ Open http://localhost:5163.
 
 ### Building the data yourself
 
-This downloads about 610 MB from the original sources and needs PowerShell and about 2 GB of disk space. It takes a few minutes on a fast connection.
+This downloads about 680 MB from the original sources and needs PowerShell and about 2 GB of disk space. It takes a few minutes on a fast connection.
 
 ```powershell
 ./tools/fetch-data.ps1
@@ -33,6 +33,7 @@ dotnet run --project src/HistoryVisualized.Web
 ```
 
 - If Windows blocks the script, run `powershell -ExecutionPolicy Bypass -File tools/fetch-data.ps1` instead.
+- .NET 11.0.0 itself sometimes stops the import with `Internal CLR error (0x80131506)`. The old map files are then still in place. Run the command again.
 - `commons` looks up the license of every Wikimedia map that OpenHistoricalMap cites. Maps that have not been looked up are refused.
 - `wikidata` looks up capitals and city populations.
 - `wikipedia` looks up the Wikipedia page of each state in OpenHistoricalMap.
@@ -118,8 +119,32 @@ the years, a few points along the river, and the treaty or article that names it
 are moved onto its exact course from Natural Earth. The popup of a moved border names the source.
 
 To add a river, add a line and run the `borders` step. The import stops if a line has no source, or if its points are not on one connected river.
-Only add rivers where Cliopatria's border really is close by. The Mississippi, for example, is left out: before 1803, Cliopatria
-draws the land each power actually held, far from the river.
+Only add rivers where Cliopatria's border really is close by. Borders in North America since 1783 have their own lists, described next.
+
+## North America by treaty
+
+Cliopatria draws the land that each power settled or controlled, so forts appear as small lozenges and unsettled land stays blank.
+From 1783 on, the importer replaces that in North America by the borders that treaties set (`TreatyZones.cs` and `TreatyBorders.cs`).
+The same goes for Puerto Rico, Guam, the Philippines, Cuba and Hawaii around 1898. The lists are in `data/treaties`:
+
+| File | What it holds |
+|---|---|
+| `treaties.csv` | Each treaty, the day it took effect, and a link to its text or an article |
+| `lines.csv` | Each border line and the article that names it: rivers, parallels, watersheds, and today's borders |
+| `zones.csv` | A point inside each area that the lines enclose |
+| `owners.csv` | Who held each area, from which treaty on |
+
+- **Dates:** the map shows each year as it stood on 1 July, and a treaty counts from the day it took effect, not from its signing. So Louisiana
+  is American from 1804, Florida from 1821, Texas from 1846, Oregon from 1847, Alaska from 1867 and Puerto Rico from 1899.
+- **Disputed or shared land** is grey and has its own name: the Yazoo strip until 1795, West Florida from 1804 to 1820, northern Maine until 1842,
+  the Oregon Country from 1819 to 1846, the land between the Nueces and the Rio Grande from 1836 to 1847, the Mesilla strip until 1853,
+  and the San Juan Islands until 1872.
+- **Native nations:** a treaty line shows what states agreed among themselves. Much of the land was still held by Native nations, which Cliopatria
+  does not draw here after 1782. The popup says so.
+- **The Confederacy** keeps the land it controlled each year as Cliopatria draws it, without areas under 3,000 km², and with all of Texas.
+- **Left as Cliopatria draws them:** all years before 1783, the Arctic islands, Alaska before 1825, and Mexico except for its gaps.
+
+The import stops if the lines do not close, or if they enclose an area that has no name.
 
 ## States that both sources know
 
@@ -149,11 +174,13 @@ The code is MIT licensed. The map data keeps its own license:
 |---|---|---|
 | [Cliopatria 0.2.2](https://github.com/Seshat-Global-History-Databank/cliopatria) | CC BY 4.0 (credit required) | Historical borders |
 | [OpenHistoricalMap](https://www.openhistoricalmap.org/copyright) | CC0, some lines CC BY 4.0 | Finer borders in central Europe, historical cities worldwide |
+| [Treaty borders](data/treaties), our own list | CC0 | Borders of the United States and its neighbors since 1783 |
+| [USGS Watershed Boundary Dataset](https://www.usgs.gov/national-hydrography/watershed-boundary-dataset) | Public domain | The Continental Divide and other watersheds that treaties named |
 | [European urban population](https://doi.org/10.17026/DANS-XZY-U62Q), Eltjo Buringh | CC0 | Populations of 2,261 European cities, 700 to 2000 |
 | [US census](https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html), 100 largest cities | Public domain | Populations of US cities, 1790 to 1990 |
 | [Cited city sizes](data/populations/cited.csv), our own list | CC0 | Populations of major cities outside Europe, and of ancient Rome, each with the work it comes from |
 | [Wikidata](https://www.wikidata.org/) | CC0 | Capitals, other populations and English city names |
-| [Natural Earth 5.1.2](https://www.naturalearthdata.com/) | Public domain | Relief, coasts, rivers, modern borders and cities |
+| [Natural Earth 5.1.2](https://www.naturalearthdata.com/) | Public domain | Relief, coasts, rivers, modern borders, state lines and cities |
 
 Every imported border and city records its source, version and license. The importer refuses sources whose
 license is not on the allowed list in `Provenance.cs`, which keeps GPL, share-alike and noncommercial data out.

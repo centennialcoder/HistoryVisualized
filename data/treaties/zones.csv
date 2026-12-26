@@ -1,0 +1,29 @@
+zone,points inside or country
+east,-80 38
+vermont,-72.7 44
+yazoo,-88 32
+west-florida,-89.3 30.7
+florida,-82 28
+louisiana,-95 40
+red-river,-97.5 47.8;-113.45 48.85
+texas,-97 31
+texas-west,-102 32.5
+santa-fe,-105 34
+cession,-113 38
+gadsden,-111 32
+mesilla,-108 32.1
+oregon-south,-119 46
+oregon-north,-122 52;-132.2 53.6;-131.9 52.85
+san-juan,-123.0 48.55
+aroostook,-69 47
+madawaska,-68.7 47.6
+rupert,-95 52
+newfoundland,-61 53.5;-56 48.6
+northwest,-118 60
+alaska,-150 65
+mexico-north,country:MEX
+puerto-rico,country:PRI
+guam,country:GUM
+philippines,country:PHL
+cuba,country:CUB
+hawaii,country:US-HI

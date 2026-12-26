@@ -14,6 +14,7 @@ string raw = Path.Combine(root, "data", "raw");
 string data = Path.Combine(root, "src", "HistoryVisualized.Web", "wwwroot", "data");
 
 string ohm = Path.Combine(raw, "openhistoricalmap");
+string treaties = Path.Combine(root, "data", "treaties");
 string cliopatria = Path.Combine(raw, "cliopatria", "cliopatria.geojson");
 string wikidataFile = Path.Combine(raw, "wikidata", "facts.json");
 string commonsFile = Path.Combine(root, "data", "commons-licenses.json");
@@ -58,6 +59,11 @@ var steps = new Dictionary<string, Action>
         Path.Combine(raw, "natural-earth", "ne_10m_lakes_historic.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_admin_0_boundary_lines_land.geojson"),
         Path.Combine(root, "data", "river-borders.csv"), Path.Combine(raw, "natural-earth", "ne_10m_rivers_lake_centerlines.geojson"),
+        new TreatyZones.Files(Path.Combine(treaties, "lines.csv"), Path.Combine(treaties, "zones.csv"),
+            Path.Combine(raw, "natural-earth", "ne_10m_admin_0_countries.geojson"), Path.Combine(raw, "natural-earth", "ne_10m_admin_1_states_provinces.geojson"),
+            Path.Combine(raw, "natural-earth", "ne_10m_rivers_lake_centerlines.geojson"), Path.Combine(raw, "natural-earth", "ne_10m_rivers_north_america.geojson"),
+            Path.Combine(raw, "usgs", "wbd-regions.geojson"), Path.Combine(raw, "usgs", "wbd-st-john.geojson")),
+        Path.Combine(treaties, "treaties.csv"), Path.Combine(treaties, "owners.csv"),
         Path.Combine(data, "borders"), Path.Combine(data, "ohm")),
     ["cities"] = () => CityImporter.Run(ohm, cliopatria, Path.Combine(raw, "buringh", "european-urban-population.tab"),
         Path.Combine(root, "data", "buringh-corrections.csv"), Path.Combine(root, "data", "populations"), wikidataFile,

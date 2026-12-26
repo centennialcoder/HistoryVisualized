@@ -1,0 +1,80 @@
+zone,treaty,owner
+east,paris-1783,United States
+vermont,vermont,Vermont
+vermont,vermont-joins,United States
+yazoo,paris-1783,"Disputed: United States and Spain"
+yazoo,san-lorenzo,United States
+west-florida,paris-1783-spain,Spain
+west-florida,louisiana,"Disputed: United States and Spain"
+west-florida,adams-onis,United States
+florida,paris-1783-spain,Spain
+florida,adams-onis,United States
+louisiana,fontainebleau,Spain
+louisiana,san-ildefonso,France
+louisiana,louisiana,United States
+red-river,paris-1763,Britain
+red-river,convention-1818,United States
+texas,tordesillas,Spain
+texas,mexico,Mexico
+texas,texas,Texas
+texas,texas-joins,United States
+texas,confederacy,Confederacy
+texas,confederacy-ends,United States
+texas-west,tordesillas,Spain
+texas-west,mexico,Mexico
+texas-west,texas,"Disputed: Texas and Mexico"
+texas-west,texas-joins,"Disputed: United States and Mexico"
+texas-west,guadalupe-hidalgo,United States
+texas-west,confederacy,Confederacy
+texas-west,confederacy-ends,United States
+santa-fe,tordesillas,Spain
+santa-fe,mexico,Mexico
+santa-fe,texas,"Disputed: Texas and Mexico"
+santa-fe,texas-joins,"Disputed: United States and Mexico"
+santa-fe,guadalupe-hidalgo,United States
+cession,tordesillas,Spain
+cession,mexico,Mexico
+cession,guadalupe-hidalgo,United States
+gadsden,tordesillas,Spain
+gadsden,mexico,Mexico
+gadsden,gadsden,United States
+mesilla,tordesillas,Spain
+mesilla,mexico,Mexico
+mesilla,guadalupe-hidalgo,"Disputed: United States and Mexico"
+mesilla,gadsden,United States
+oregon-south,tordesillas,nobody
+oregon-south,convention-1818,"Oregon Country: open to the United States and Britain"
+oregon-south,oregon,United States
+oregon-north,tordesillas,nobody
+oregon-north,convention-1818,"Oregon Country: open to the United States and Britain"
+oregon-north,oregon,Canada
+san-juan,tordesillas,nobody
+san-juan,convention-1818,"Oregon Country: open to the United States and Britain"
+san-juan,oregon,"Disputed: United States and Britain"
+san-juan,san-juan,United States
+aroostook,paris-1783,"Disputed: United States and Britain"
+aroostook,webster-ashburton,United States
+madawaska,paris-1783,"Disputed: United States and Britain"
+madawaska,webster-ashburton,Canada
+rupert,paris-1763,Canada
+newfoundland,paris-1763,Britain
+newfoundland,newfoundland,Canada
+northwest,tordesillas,nobody
+northwest,russia-britain,Canada
+alaska,russia-britain,Russia
+alaska,alaska,United States
+mexico-north,tordesillas,Spain
+mexico-north,mexico,Mexico
+puerto-rico,before-1898,Spain
+puerto-rico,paris-1898,United States
+guam,before-1898,Spain
+guam,paris-1898,United States
+guam,since-1900,source
+philippines,before-1898,Spain
+philippines,paris-1898,United States
+philippines,since-1900,source
+cuba,paris-1898,"Cuba (US military government)"
+cuba,cuba,Cuba
+cuba,since-1905,source
+hawaii,hawaii-republic,Hawaii
+hawaii,hawaii,United States
