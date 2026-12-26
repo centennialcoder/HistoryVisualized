@@ -8,7 +8,16 @@
   <link rel="canonical" href="https://historyvisualized.com/">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="lib/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="app.css">
+  <!-- tools/deploy.ps1 sets each ?v= from the contents of the file, so a browser cannot combine this page with an older copy of a file. -->
+  <link rel="stylesheet" href="app.css?v=3fb4b089b3">
+  <script type="importmap">
+    { "imports": {
+      "./app.js": "./app.js?v=f50880e4b9",
+      "./cities.js": "./cities.js?v=6e9930cbf1",
+      "./search.js": "./search.js?v=c03de90a74",
+      "./timeline.js": "./timeline.js?v=2093bbd425"
+    } }
+  </script>
 </head>
 <body>
   <main id="map"></main>
@@ -33,10 +42,11 @@
 
   <footer id="controls">
     <div class="buttons">
-      <button type="button" id="prev" title="Previous border change (Left arrow)">|◀</button>
-      <button type="button" id="back" title="Play backward">◀</button>
-      <button type="button" id="play" title="Play forward (Space)">▶</button>
-      <button type="button" id="next" title="Next border change (Right arrow)">▶|</button>
+      <button type="button" id="prev" title="Step back to the previous border change (Left arrow)" aria-label="Previous border change"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2v12L1 8zM11 2h3v12h-3z"/></svg></button>
+      <button type="button" id="back" title="Play backward" aria-label="Play backward"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 2v12L3 8z"/></svg></button>
+      <button type="button" id="stop" title="Stopped" aria-label="Stop" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true" class="stopped"><path d="M3 3h10v10H3z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" class="running"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+      <button type="button" id="play" title="Play forward (Space)" aria-label="Play forward"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l10-6z"/></svg></button>
+      <button type="button" id="next" title="Step to the next border change (Right arrow)" aria-label="Next border change"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3v12H2zM7 2v12l8-6z"/></svg></button>
       <label>Speed
         <select id="speed">
           <option value="1">1 year/s</option>
@@ -78,6 +88,9 @@
   <script>
     // Kept out of app.js, so it can still say what is wrong when a browser cannot run that file.
     (function () {
+      // These work while the map is still loading. Without the second line, Find and Go to would reload the page until then.
+      document.getElementById('aboutButton').onclick = function () { document.getElementById('about').showModal(); };
+      document.getElementById('controls').addEventListener('submit', function (e) { e.preventDefault(); });
       var status = document.getElementById('status');
       function fail(text, error) {
         status.textContent = text + (error ? ' (' + (error.message || error) + ')' : '');

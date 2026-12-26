@@ -61,6 +61,8 @@ Then, after every change or import that should go online:
 ./tools/deploy.ps1
 ```
 
+The script also updates the file versions (`?v=`) in `index.html`, so that browsers do not keep using an old script. Commit that change too.
+
 `./tools/deploy.ps1 -Local` serves the site at http://localhost:8788 the way Cloudflare does, without publishing.
 To use your own domain, add it in the Cloudflare dashboard under the project's Custom domains.
 

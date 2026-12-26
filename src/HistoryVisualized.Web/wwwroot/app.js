@@ -5,7 +5,7 @@ import { everydayNames, makeSearch, simplify, viewOf } from './search.js';
 
 const $ = id => document.getElementById(id);
 const getJson = async url => {
-  const r = await fetch(url);
+  const r = await fetch(url, { cache: 'no-cache' }); // asks the server whether the saved copy is still current
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.json();
 };
@@ -313,6 +313,8 @@ async function play(direction) {
   const token = ++playToken;
   $('play').setAttribute('aria-pressed', direction > 0);
   $('back').setAttribute('aria-pressed', direction < 0);
+  $('stop').setAttribute('aria-disabled', !direction); // app.css shows a square when stopped and two bars while playing
+  $('stop').title = direction ? 'Pause (Space)' : 'Stopped';
   let last = performance.now(), owed = 0;
   while (playing && token === playToken) {
     const now = await new Promise(requestAnimationFrame);
@@ -337,6 +339,7 @@ const previousChange = () => jump(changeYears.findLast(y => y < year) ?? index.f
 
 $('play').onclick = () => toggle(1);
 $('back').onclick = () => toggle(-1);
+$('stop').onclick = () => { stop(); $('stop').blur(); }; // without the focus, Space plays again
 $('next').onclick = nextChange;
 $('prev').onclick = previousChange;
 $('slider').oninput = e => jump(scale.toYear(e.target.value / 10000));
@@ -350,7 +353,7 @@ $('goto').onsubmit = e => {
 $('gotoYear').oninput = e => e.target.setCustomValidity('');
 addEventListener('keydown', e => {
   if (e.target.matches('input, select, button, summary') || e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.key === ' ') toggle(1);
+  if (e.key === ' ') playing ? stop() : play(1);
   else if (e.key === 'ArrowRight') nextChange();
   else if (e.key === 'ArrowLeft') previousChange();
   else return;
@@ -474,7 +477,6 @@ for (const s of sources) {
   }
   $('sources').append(item);
 }
-$('aboutButton').onclick = () => $('about').showModal();
 $('credits').onclick = () => $('licenses').showModal();
 
 // ---- Search ----
@@ -620,8 +622,14 @@ const pickResult = async i => {
   $('search').value = entry.name;
   closeResults();
   $('search').blur(); // hides the keyboard of a phone, and lets Space and the arrow keys control the map again
-  try { await goTo(entry); }
-  catch (error) { console.error(error); showResults(note('The download failed. Try again.')); }
+  // On a slow connection the borders of another year take a while.
+  const slow = setTimeout(() => showResults(note(`Loading ${entry.name}…`)), 400), token = searchToken;
+  try {
+    await goTo(entry);
+    clearTimeout(slow);
+    if (token === searchToken) closeResults();
+  }
+  catch (error) { clearTimeout(slow); console.error(error); if (token === searchToken) showResults(note('The download failed. Try again.')); }
 };
 
 /** Lists what fits the typed text. Resolves to false if the text changed in the meantime. */
@@ -648,7 +656,6 @@ async function updateResults() {
     }
     if (!shown && !entry.modern) facts.push(`goes to ${formatYear(entry.from)}`);
     item.append(element('small', facts.join(' · ')));
-    item.onpointerdown = e => e.preventDefault(); // keeps the list open until the click
     item.onclick = () => pickResult(i);
     return item;
   }));
@@ -658,7 +665,9 @@ async function updateResults() {
 }
 $('search').onfocus = () => { prepareSearch().catch(() => {}); if ($('search').value) { $('search').select(); updateResults(); } };
 $('search').oninput = updateResults;
-$('search').onblur = closeResults;
+// The list does not close when the field loses the focus: on some phones that happens before the tap on a result arrives.
+$('results').onmousedown = e => e.preventDefault(); // keeps the focus in the field
+for (const type of ['pointerdown', 'focusin']) addEventListener(type, e => { if (!$('find').contains(e.target)) closeResults(); }, true);
 $('search').onkeydown = e => {
   if (e.key === 'Escape') { closeResults(); return; }
   const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];

@@ -6,6 +6,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #05080d; col
 #status { position: absolute; z-index: 10; top: 45%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: min(420px, 90vw); padding: 12px 18px; background: #18202c; border: 1px solid var(--line); border-radius: 8px; text-align: center; overflow-wrap: anywhere; }
 #status.failed { border-color: #d9654f; }
 #layers { position: absolute; top: 12px; left: 12px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+#layers { max-height: calc(100% - var(--controls, 130px) - 36px); overflow-y: auto; z-index: 3; }
 #layers summary { cursor: pointer; font-weight: 600; }
 #layers label { display: block; margin-top: 6px; }
 #layers .range input { display: block; width: 100%; }
@@ -16,9 +17,14 @@ button:hover { background: #34455c; }
 button[aria-pressed="true"] { background: #2f6fb5; }
 #controls { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 16px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.buttons svg { display: block; width: 14px; height: 18px; fill: currentColor; }
+#stop[aria-disabled="true"] { opacity: .5; cursor: default; }
+#stop[aria-disabled="true"] .running, #stop[aria-disabled="false"] .stopped { display: none; }
 .buttons form { margin: 0; }
 #find { position: relative; display: flex; gap: 6px; }
 #search { width: 200px; }
+/* iPhones zoom the page in when a field with smaller text gets the focus. */
+@supports (-webkit-touch-callout: none) { #search, #gotoYear, #speed { font-size: 16px; } }
 #results { position: absolute; z-index: 5; bottom: calc(100% + 6px); left: 0; right: 0; max-height: min(380px, 50vh); overflow-y: auto; margin: 0; padding: 4px; list-style: none; background: #18202c; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 18px rgb(0 0 0 / 50%); }
 #results li { padding: 5px 10px; border-radius: 5px; cursor: pointer; overflow-wrap: anywhere; }
 #results li small { display: block; opacity: .7; }

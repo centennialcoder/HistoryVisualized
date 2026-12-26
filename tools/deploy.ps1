@@ -20,6 +20,21 @@ if ($files.Count -gt 20000) { throw "$($files.Count) files; Cloudflare Pages all
 $big = @($files | Where-Object Length -gt 25MB)
 if ($big) { throw "Over Cloudflare's 25 MB per file: $($big.Name -join ', ')" }
 
+# Each script and style gets a version from its contents, so browsers load a changed file under a new address.
+$page = Join-Path $site 'index.html'
+$old = [IO.File]::ReadAllText($page)
+$new = $old
+foreach ($file in Get-ChildItem $site -File | Where-Object Extension -in '.js', '.css') {
+    $version = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.Substring(0, 10).ToLower()
+    $pattern = '(?<=[/"]' + [regex]::Escape($file.Name) + '\?v=)[0-9a-f]+'
+    if ($new -notmatch $pattern) { throw "index.html has no version for $($file.Name). Add it to the import map there." }
+    $new = $new -replace $pattern, $version
+}
+if ($new -cne $old) {
+    [IO.File]::WriteAllText($page, $new) # UTF-8 without a byte order mark
+    Write-Host 'Updated the file versions in index.html. Commit that change too.'
+}
+
 if (-not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) { throw 'Node.js is not installed. Get the LTS version from https://nodejs.org.' }
 
 Push-Location $root
