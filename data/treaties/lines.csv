@@ -43,10 +43,35 @@ mesilla-south,points,-106.4 31.8667;-109.8082 31.8667;gila@-109.8082 32.8866,"Gu
 rockies,state:CA-AB,-114.06 49;-116.3 51.3;-117.3 52.2;-120 53.8,"Convention of 1818: the Stony Mountains"
 rockies-north,points,rockies@-120 53.8;-120.7 54.1;-121.4 54.5;-121.7 54.6667,Crest of the Rocky Mountains
 parallel-54-40,points,rockies-north@-121.7 54.6667;dixon@-130.63 54.7167,"Conventions of 1824 and 1825: 54 degrees 40 minutes"
-hudson-arctic,points,rockies@-117.3 52.2;-115.8 52.6;-114.5 53.3;-113.3 54.3;-112 54.7;-110.8 55.2;-109.9 56.6;-107.5 57.2;-105 57.6;-103.5 58.6;-102.5 59.5;-104 61;-107.5 62.6;-109.3 63.6;-108.5 64.8;-105 65.2;-100 65.3;-95 65.5;-90 66.3;-87.2 66.9;-87.4 68;-87.5 70.5,"Rupert's Land: the edge of the Hudson Bay watershed, drawn by hand and approximate"
+hudson-west,basin:hudson,-117.108 52.825;-113.308 54.325;-109.708 56.358;-102.542 58.258;-107.175 62.492;-99.142 65.358;-93.375 66.225;-88.342 66.592,"Charter of the Hudson's Bay Company, 1670: Rupert's Land was the watershed of Hudson Bay, worked out from NOAA's ETOPO 2022 and Natural Earth's rivers"
+hudson-west-join,points,rockies@-117.3 52.2;hudson-west@-117.108 52.825,Joins the watershed to the Rocky Mountains
+hudson-arctic,points,hudson-west@-88.342 66.592;-87.6 66.65;-86.9 66.75;-86.3 66.75;-85.5 67.2;-84.5 68;-84 69;-83.7 69.7;-83.5 70.5,The watershed across the Melville Peninsula by hand
 highlands,basin:0101,-68.45 48.09;-69.26 47.83;-70.32 46.77;-70.35 46.15;-70.24 46.08;-69.73 46.19;-69.73 46.44;-69.13 46.3;-68.58 46.35,"Highlands around the St. John River: the American claim in the north, the British one in the south, from USGS watersheds"
 maine-north,points,us-canada@-67.79 47.07;-67.8 48.0;-68.1 48.1;highlands@-68.45 48.09,"American reading of the treaty of 1783: due north to the highlands"
 mars-hill,points,us-canada@-67.79 46.52;-68.2 46.45;highlands@-68.58 46.35,"British reading of the treaty of 1783: the highlands at Mars Hill"
-labrador,state:CA-NL,-57.1003 51.419;-64.5314 60.3039,"Labrador border of 1927, used for all years"
+labrador,state:CA-NL,-57.1003 51.419;-64.5314 60.3039,"The Privy Council decided in 1927 that the border of Labrador had always run here, so it is used for all years"
 labrador-south,points,labrador@-57.1 51.43;-57.25 51.2;-58 50.9;-59 50.4,Strait of Belle Isle
 labrador-north,points,labrador@-64.5314 60.3039;-64.75 60.45;-64.9 61,Cape Chidley
+belle-isle,points,labrador-south@-57.25 51.2;-56.8 51.38;-56.1 51.72;-55.6 52.07;-54.5 52.2;-53 52.4,Strait of Belle Isle between Labrador and Newfoundland
+hudson-south,basin:hudson,-90.575 48.125;-90.775 48.925;-87.375 50.125;-85.175 48.825;-81.342 47.525;-78.408 48.692;-74.508 48.092;-71.142 52.125;-67.342 53.125,"Quebec Act, 1774: Quebec, and later the Canadas, reached north to Rupert's Land, the watershed of Hudson Bay"
+hudson-south-west,points,us-canada@-90.75 48.1;hudson-south@-90.575 48.125,Joins the watershed to the border west of Lake Superior
+hudson-south-east,points,hudson-south@-67.342 53.125;labrador@-67.342 53.125,Joins the watershed to the border of Labrador
+upper-lower,state:CA-ON,-74.713 44.999;-74.346 45.221;-74.4 45.57;-76.7 45.7;-79.16 46.827;-79.495 47.577,"Order in Council of 24 August 1791: a line from the St. Lawrence to the Ottawa River, then the river to Lake Timiskaming"
+upper-lower-north,points,upper-lower@-79.495 47.577;-79.521 48.8,"Order in Council of 24 August 1791: due north from Lake Timiskaming to Rupert's Land"
+quebec-new-brunswick,state:CA-NB,-69.064 47.291;-66.843 47.997,"New Brunswick Boundary Act, 1851, used for all years: the line of 1774 along the highlands was never settled"
+chaleur,points,quebec-new-brunswick@-66.843 47.997;-66.35 48.05;-65.8 47.95;-64.8 47.95;-64.2 48.05;-63.4 48.1,Chaleur Bay
+new-brunswick-nova-scotia,state:CA-NB,-64.273 45.836;-64.043 45.992,"Partition of Nova Scotia, 1784: Missaguash River and Baie Verte"
+chignecto,points,new-brunswick-nova-scotia@-64.273 45.836;-64.5 45.7;-64.95 45.4;-65.9 45.05;-66.5 44.4;-67.4 43.8,Bay of Fundy
+baie-verte,points,new-brunswick-nova-scotia@-64.043 45.992;-63.9 46.04;-63.62 46.14,Northumberland Strait
+abegweit,points,baie-verte@-63.62 46.14;-63.75 46.205;-63.9 46.27;-64.25 46.35;-64.5 46.6;-64.55 46.85;-64.3 47.2;-63.9 47.6,Northumberland Strait
+northumberland,points,baie-verte@-63.62 46.14;-63.3 46.02;-62.95 45.92;-62.75 45.87;-62.45 45.88;-62.0 46.1;-61.75 46.28;-61.5 46.7,Northumberland Strait
+canso,points,northumberland@-62.0 46.1;-61.72 45.85;-61.5 45.69;-61.415 45.645;-61.3 45.55;-61.2 45.45;-60.95 45.42;-60.5 45.35,"Strait of Canso: Cape Breton was a colony of its own from 1784 to 1820"
+georgia-strait,points,haro@-123.3217 49.0;-123.6 49.17;-123.9 49.3;-124.3 49.43;-124.72 49.67;-125.03 49.9;-125.2 49.97;-125.3 50.1;-125.4 50.3;-125.8 50.42;-126.4 50.5;-126.9 50.68;-127.5 50.95;-128.5 51.1;-130 51.2,Strait of Georgia and Johnstone Strait: the colony of Vancouver Island
+finlay-rockies,points,rockies-north@-121.7 54.6667;-122.3 55.2;-122.9 55.7;-123.4 56.05;-124 56.1,"British Columbia Act, 1858: the Rocky Mountains"
+finlay,river:Finlay,-124.8356 56.7569;-127.2353 56.8146,"British Columbia Act, 1858: the Finlay branch of the Peace River"
+finlay-join,points,finlay-rockies@-124 56.1;finlay@-124.8356 56.7569,Joins the mountains to the Finlay River
+nass,river:Nass,-128.87 56.895;-129.6256 55.0097,"British Columbia Act, 1858: Simpson's River, today the Nass"
+nass-finlay,points,finlay@-127.2353 56.8146;nass@-128.87 56.895,Between the sources of the two rivers
+nass-sea,points,nass@-129.6256 55.0097;-129.95 54.97;-130.2 54.86;dixon@-130.28 54.95,Portland Inlet
+meridian-120,points,rockies@-120 53.8;-120 60,"British Columbia Act, 1863: 120 degrees west"
+parallel-60,points,meridian-120@-120 60;us-canada@-139.06 60,"British Columbia Act, 1863: 60 degrees north"

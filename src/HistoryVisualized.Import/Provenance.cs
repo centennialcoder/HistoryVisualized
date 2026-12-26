@@ -54,17 +54,23 @@ public static class Sources
         "treaties", "Treaty borders of North America", "2026-12-25", "CC0-1.0",
         "https://creativecommons.org/publicdomain/zero/1.0/",
         "https://github.com/centennialcoder/HistoryVisualized/tree/master/data/treaties",
-        "Borders of the United States and its neighbors since 1783: list made for this map from the text of the treaties, CC0; lines drawn from Natural Earth and US Geological Survey data");
+        "Borders of the United States, Canada and their neighbors since 1783: list made for this map from the text of the treaties and laws, CC0; lines drawn from Natural Earth, US Geological Survey and NOAA data");
 
     public static readonly DataSource Watersheds = new(
         "usgs", "USGS Watershed Boundary Dataset", "retrieved 2026-12-25", "Public-Domain",
         "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
         "https://www.usgs.gov/national-hydrography/watershed-boundary-dataset",
-        "Continental Divide, the edge of the Hudson Bay watershed and the highlands of Maine: US Geological Survey, Watershed Boundary Dataset, public domain");
+        "Continental Divide, the edge of the Hudson Bay watershed in the United States and the highlands of Maine: US Geological Survey, Watershed Boundary Dataset, public domain");
+
+    public static readonly DataSource Etopo = new(
+        "etopo", "ETOPO 2022", "2022", "CC0-1.0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://doi.org/10.25921/fd45-gt74",
+        "Edge of the Hudson Bay watershed in Canada, the limit of Rupert's Land: worked out from ETOPO 2022, NOAA National Centers for Environmental Information, CC0");
 
     public static bool IsOwnList(string id) => id == UsCensus.Id || id == CitedCities.Id;
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Buringh, UsCensus, CitedCities, Wikidata, NaturalEarth];
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Buringh, UsCensus, CitedCities, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident.

@@ -10,34 +10,35 @@ public class MapTests
 {
     private const string US = "United States of America", Britain = "British Colonial Empire", Spain = "Spanish Empire",
         SpainUS = "Disputed: United States and Spain", BritainUS = "Disputed: United States and Britain", TexasMexico = "Disputed: Texas and Mexico", MexicoUS = "Disputed: United States and Mexico",
+        NewCaledonia = "New Caledonia (Hudson's Bay Company)", Union = "Province of Canada", Rupert = "Rupert's Land", Northwest = "North-Western Territory", Columbia = "British Columbia",
         Oregon = "Oregon Country: open to the United States and Britain", Mexico1824 = "Federated Republic of Mexico", Mexico1836 = "Centralist Republic of Mexico", Mexico1846 = "Second Federal Republic of Mexico";
 
-    private sealed record Shape(string Name, int From, int To, Geometry Geometry);
+    private sealed record Shape(string Name, int From, int To, bool Umbrella, Geometry Geometry);
 
     private static readonly Lazy<List<Shape>> Map = new(() =>
     {
         string folder = Repository.File("src", "HistoryVisualized.Web", "wwwroot", "data", "borders");
         using var index = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "index.json")));
         var chunks = new Dictionary<int, JsonDocument>();
-        return index.RootElement.GetProperty("borders").EnumerateArray().Where(b => b.GetProperty("to").GetInt32() >= 1783 && !b.GetProperty("umbrella").GetBoolean()).Select(b =>
+        return index.RootElement.GetProperty("borders").EnumerateArray().Where(b => b.GetProperty("to").GetInt32() >= 1783).Select(b =>
         {
             int chunk = b.GetProperty("chunk").GetInt32();
             if (!chunks.TryGetValue(chunk, out var doc)) chunks[chunk] = doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, $"{chunk}.json")));
-            return new Shape(b.GetProperty("name").GetString()!, b.GetProperty("from").GetInt32(), b.GetProperty("to").GetInt32(), GeoJson.ToGeometry(doc.RootElement.GetProperty(b.GetProperty("id").GetInt32().ToString())));
+            return new Shape(b.GetProperty("name").GetString()!, b.GetProperty("from").GetInt32(), b.GetProperty("to").GetInt32(), b.GetProperty("umbrella").GetBoolean(), GeoJson.ToGeometry(doc.RootElement.GetProperty(b.GetProperty("id").GetInt32().ToString())));
         }).ToList();
     });
 
-    private static string Owner(double lon, double lat, int year)
+    private static string Owner(double lon, double lat, int year, bool umbrella = false)
     {
         var point = new Coordinate(lon, lat);
-        return string.Join(" + ", Map.Value.Where(s => s.From <= year && year <= s.To && s.Geometry.EnvelopeInternal.Contains(point)
+        return string.Join(" + ", Map.Value.Where(s => s.Umbrella == umbrella && s.From <= year && year <= s.To && s.Geometry.EnvelopeInternal.Contains(point)
             && SimplePointInAreaLocator.Locate(point, s.Geometry) != Location.Exterior).Select(s => s.Name).Order());
     }
 
     [MapTheory]
     // Treaty of Paris, 1783
     [InlineData("Detroit", -83.1, 42.4, 1783, US), InlineData("Detroit", -83.1, 42.4, 1795, US)]
-    [InlineData("Chicago", -87.7, 41.8, 1783, US), InlineData("Montreal", -73.6, 45.5, 1783, Britain), InlineData("Toronto", -79.4, 43.7, 1783, Britain)]
+    [InlineData("Chicago", -87.7, 41.8, 1783, US), InlineData("Montreal", -73.6, 45.5, 1783, "Quebec"), InlineData("Toronto", -79.4, 43.7, 1783, "Quebec")]
     [InlineData("Saint Louis", -90.4, 38.6, 1783, Spain), InlineData("Vermont", -72.7, 44, 1790, "Vermont Republic"), InlineData("Vermont", -72.7, 44, 1791, US)]
     // Treaty of San Lorenzo
     [InlineData("Natchez", -91.2, 31.6, 1795, SpainUS), InlineData("Natchez", -91.2, 31.6, 1796, US)]
@@ -45,7 +46,7 @@ public class MapTests
     [InlineData("New Orleans", -90.08, 29.93, 1800, Spain), InlineData("New Orleans", -90.08, 29.93, 1803, "French Louisiana"), InlineData("New Orleans", -90.08, 29.93, 1804, US)]
     [InlineData("Nebraska", -99, 41, 1800, Spain), InlineData("Nebraska", -99, 41, 1803, "French Louisiana"), InlineData("Nebraska", -99, 41, 1804, US)]
     // Convention of 1818
-    [InlineData("Fargo", -97, 46.9, 1818, Britain), InlineData("Fargo", -97, 46.9, 1819, US)]
+    [InlineData("Fargo", -97, 46.9, 1818, Rupert), InlineData("Fargo", -97, 46.9, 1819, US)]
     [InlineData("Portland", -122.7, 45.5, 1818, ""), InlineData("Portland", -122.7, 45.5, 1819, Oregon)]
     // West Florida and Florida
     [InlineData("Mobile", -88.1, 30.7, 1803, Spain), InlineData("Mobile", -88.1, 30.7, 1804, SpainUS), InlineData("Mobile", -88.1, 30.7, 1821, US)]
@@ -55,10 +56,10 @@ public class MapTests
     [InlineData("Austin", -97.7, 30.3, 1845, "Republic of Texas"), InlineData("Austin", -97.7, 30.3, 1846, US), InlineData("Austin", -97.7, 30.3, 1862, "Confederate States of America"), InlineData("Austin", -97.7, 30.3, 1866, US)]
     [InlineData("Laredo", -99.3, 27.7, 1835, Mexico1824), InlineData("Laredo", -99.3, 27.7, 1836, TexasMexico), InlineData("Laredo", -99.3, 27.7, 1847, MexicoUS), InlineData("Laredo", -99.3, 27.7, 1848, US)]
     // Webster-Ashburton
-    [InlineData("Fort Kent", -68.6, 47.2, 1842, BritainUS), InlineData("Fort Kent", -68.6, 47.2, 1843, US), InlineData("Lake Temiscouata", -68.8, 47.65, 1842, BritainUS), InlineData("Lake Temiscouata", -68.8, 47.65, 1843, Britain)]
+    [InlineData("Fort Kent", -68.6, 47.2, 1842, BritainUS), InlineData("Fort Kent", -68.6, 47.2, 1843, US), InlineData("Lake Temiscouata", -68.8, 47.65, 1842, BritainUS), InlineData("Lake Temiscouata", -68.8, 47.65, 1843, Union)]
     // Oregon Treaty
-    [InlineData("Portland", -122.7, 45.5, 1846, Oregon), InlineData("Portland", -122.7, 45.5, 1847, US), InlineData("Kamloops", -120.3, 50.7, 1846, Oregon), InlineData("Kamloops", -120.3, 50.7, 1847, Britain)]
-    [InlineData("Victoria", -123.5, 48.5, 1847, Britain), InlineData("San Juan Islands", -122.9, 48.63, 1860, BritainUS), InlineData("San Juan Islands", -122.9, 48.63, 1873, US)]
+    [InlineData("Portland", -122.7, 45.5, 1846, Oregon), InlineData("Portland", -122.7, 45.5, 1847, US), InlineData("Kamloops", -120.3, 50.7, 1846, Oregon), InlineData("Kamloops", -120.3, 50.7, 1847, NewCaledonia)]
+    [InlineData("Victoria", -123.5, 48.5, 1847, NewCaledonia), InlineData("San Juan Islands", -122.9, 48.63, 1860, BritainUS), InlineData("San Juan Islands", -122.9, 48.63, 1873, US)]
     // Guadalupe Hidalgo
     [InlineData("Los Angeles", -118.2, 34.05, 1847, Mexico1846), InlineData("Los Angeles", -118.2, 34.05, 1848, US), InlineData("Salt Lake City", -111.9, 40.6, 1847, Mexico1846), InlineData("Salt Lake City", -111.9, 40.6, 1848, US)]
     // Gadsden
@@ -66,16 +67,30 @@ public class MapTests
     [InlineData("Nogales, Mexico", -110.9, 31.1, 1853, Mexico1846), InlineData("Nogales, Mexico", -110.9, 31.1, 1854, Mexico1846)]
     // Alaska
     [InlineData("Fairbanks", -147.7, 64.8, 1826, "Russian Empire"), InlineData("Fairbanks", -147.7, 64.8, 1866, "Russian Empire"), InlineData("Fairbanks", -147.7, 64.8, 1867, US), InlineData("Attu", 173, 52.9, 1867, US)]
-    [InlineData("Haida Gwaii", -132.2, 53.6, 1846, Oregon), InlineData("Haida Gwaii", -132.2, 53.6, 1867, Britain), InlineData("Haida Gwaii", -132.2, 53.6, 2026, "Canada"), InlineData("Prince of Wales Island", -132.8, 55.6, 1867, US)]
+    [InlineData("Haida Gwaii", -132.2, 53.6, 1846, Oregon), InlineData("Haida Gwaii", -132.2, 53.6, 1867, Columbia), InlineData("Haida Gwaii", -132.2, 53.6, 2026, "Canada"), InlineData("Prince of Wales Island", -132.8, 55.6, 1867, US)]
     // Treaty of Paris, 1898
     [InlineData("Puerto Rico", -66.4, 18.2, 1898, "Kingdom of Spain"), InlineData("Puerto Rico", -66.4, 18.2, 1899, US), InlineData("Manila", 121.1, 14.7, 1898, "Kingdom of Spain"), InlineData("Manila", 121.1, 14.7, 1899, US)]
     [InlineData("Guam", 144.78, 13.45, 1898, "Kingdom of Spain"), InlineData("Guam", 144.78, 13.45, 1899, US), InlineData("Cuba", -79, 22, 1899, "Cuba (US military government)"), InlineData("Cuba", -79, 22, 1902, "Republic of Cuba")]
+    // Constitutional Act, 1791, Act of Union, 1840, and Confederation, 1867
+    [InlineData("Toronto", -79.4, 43.7, 1791, "Quebec"), InlineData("Toronto", -79.4, 43.7, 1792, "Upper Canada"), InlineData("Toronto", -79.4, 43.7, 1840, "Upper Canada"), InlineData("Toronto", -79.4, 43.7, 1841, Union), InlineData("Toronto", -79.4, 43.7, 1866, Union), InlineData("Toronto", -79.4, 43.7, 1867, "Canada")]
+    [InlineData("Montreal", -73.6, 45.5, 1792, "Lower Canada"), InlineData("Montreal", -73.6, 45.5, 1840, "Lower Canada"), InlineData("Montreal", -73.6, 45.5, 1841, Union), InlineData("Montreal", -73.6, 45.5, 1867, "Canada")]
+    [InlineData("Ottawa", -75.8, 45.3, 1800, "Upper Canada"), InlineData("Gatineau", -75.8, 45.6, 1800, "Lower Canada"), InlineData("Thunder Bay", -89.4, 48.5, 1800, "Upper Canada"), InlineData("Kenora", -94.5, 49.9, 1800, Rupert), InlineData("Anticosti", -63, 49.5, 1800, "Lower Canada")]
+    // The Maritimes and Newfoundland
+    [InlineData("Fredericton", -66.7, 45.95, 1783, "Nova Scotia"), InlineData("Fredericton", -66.7, 45.95, 1784, "New Brunswick"), InlineData("Fredericton", -66.7, 45.95, 1867, "Canada"), InlineData("Halifax", -63.7, 44.7, 1866, "Nova Scotia"), InlineData("Halifax", -63.7, 44.7, 1867, "Canada")]
+    [InlineData("Cape Breton", -60.7, 46.4, 1820, "Cape Breton Island"), InlineData("Cape Breton", -60.7, 46.4, 1821, "Nova Scotia"), InlineData("Edmundston", -68.3, 47.5, 1842, BritainUS), InlineData("Edmundston", -68.3, 47.5, 1843, "New Brunswick")]
+    [InlineData("Charlottetown", -63.2, 46.3, 1798, "St. John's Island"), InlineData("Charlottetown", -63.2, 46.3, 1872, "Prince Edward Island"), InlineData("Charlottetown", -63.2, 46.3, 1873, "Canada")]
+    [InlineData("Labrador", -61, 53.5, 1808, "Lower Canada"), InlineData("Labrador", -61, 53.5, 1809, "Newfoundland"), InlineData("Labrador", -61, 53.5, 1948, "Newfoundland"), InlineData("Labrador", -61, 53.5, 1949, "Canada"), InlineData("Gander", -54.6, 48.9, 1948, "Newfoundland"), InlineData("Gander", -54.6, 48.9, 1949, "Canada"), InlineData("Resolution Island", -65, 61.55, 1860, Rupert)]
+    // The later annexations
+    [InlineData("Winnipeg", -97.2, 49.9, 1870, Rupert), InlineData("Winnipeg", -97.2, 49.9, 1871, "Canada"), InlineData("Moose Factory", -80.8, 51.1, 1870, Rupert), InlineData("Yellowknife", -114, 62.7, 1870, Northwest), InlineData("Yellowknife", -114, 62.7, 1871, "Canada"), InlineData("Whitehorse", -135.2, 60.8, 1871, "Canada")]
+    [InlineData("Victoria", -123.5, 48.5, 1849, "Vancouver Island"), InlineData("Victoria", -123.5, 48.5, 1866, "Vancouver Island"), InlineData("Victoria", -123.5, 48.5, 1867, Columbia), InlineData("Victoria", -123.5, 48.5, 1871, Columbia), InlineData("Victoria", -123.5, 48.5, 1872, "Canada")]
+    [InlineData("Kamloops", -120.3, 50.7, 1858, NewCaledonia), InlineData("Kamloops", -120.3, 50.7, 1859, Columbia), InlineData("Kamloops", -120.3, 50.7, 1872, "Canada"), InlineData("Dease Lake", -130, 58.4, 1863, Northwest), InlineData("Dease Lake", -130, 58.4, 1864, Columbia)]
+    [InlineData("Baffin Island", -70, 68, 1881, "Canada"), InlineData("Ellesmere Island", -78, 80, 1900, "Canada"), InlineData("Victoria Island", -110, 71, 1931, "Canada"), InlineData("Ellesmere Island", -78, 80, 2026, "Canada")]
     // The Civil War
     [InlineData("Atlanta", -84.4, 33.7, 1861, "Confederate States of America"), InlineData("Atlanta", -84.4, 33.7, 1866, US), InlineData("Denver", -105, 39.7, 1862, US)]
     public void EachPlaceHasTheOwnerSetByTreaty(string place, double lon, double lat, int year, string owner) => Assert.Equal((place, year, owner), (place, year, Owner(lon, lat, year)));
 
     [MapTheory]
-    [InlineData(1783, Britain), InlineData(1850, Britain), InlineData(1900, Britain), InlineData(1931, Britain), InlineData(1932, "Canada"), InlineData(2026, "Canada")]
+    [InlineData(1783, "Quebec"), InlineData(1800, "Upper Canada"), InlineData(1850, Union), InlineData(1900, "Canada"), InlineData(1931, "Canada"), InlineData(1932, "Canada"), InlineData(2026, "Canada")]
     public void EveryIslandInTheGreatLakesBelongsToOneSide(int year, string canada)
     {
         (string, double, double)[] american = [("Isle Royale", -88.9, 48.0), ("Beaver", -85.55, 45.66), ("Drummond", -83.6, 46.0), ("Mackinac", -84.62, 45.865), ("Washington", -86.9, 45.38), ("Madeline", -90.7, 46.82), ("Stockton", -90.55, 46.94),
@@ -92,12 +107,30 @@ public class MapTests
     {
         var wrong = from lon in Enumerable.Range(0, 60).Select(i => -124.03 + i)
                     from lat in Enumerable.Range(0, 24).Select(i => 25.53 + i)
-                    where Map.Value.Any(s => s.Name == US && s.To == 2026 && s.Geometry.EnvelopeInternal.Contains(lon, lat) && SimplePointInAreaLocator.Locate(new Coordinate(lon, lat), s.Geometry) != Location.Exterior)
+                    where Map.Value.Any(s => !s.Umbrella && s.Name == US && s.To == 2026 && s.Geometry.EnvelopeInternal.Contains(lon, lat) && SimplePointInAreaLocator.Locate(new Coordinate(lon, lat), s.Geometry) != Location.Exterior)
                     let owner = Owner(lon, lat, year)
                     where owner.Contains(" + ") || owner == "" && !(year < 1819 && lat > 42 && lon < -106)
                     select $"{lon} {lat}: {(owner == "" ? "nobody" : owner)}";
         Assert.Empty(wrong);
     }
+
+    /// <summary>The same for the mainland of Canada south of 60 degrees. The far west and north-west had no owner by treaty before 1819 and 1825.</summary>
+    [MapTheory]
+    [InlineData(1783), InlineData(1790), InlineData(1800), InlineData(1819), InlineData(1826), InlineData(1841), InlineData(1848), InlineData(1859), InlineData(1865), InlineData(1867), InlineData(1871), InlineData(1872), InlineData(1890), InlineData(1931), InlineData(1932), InlineData(1949), InlineData(2026)]
+    public void CanadaHasNoGapsAndNoOverlaps(int year)
+    {
+        var wrong = from lon in Enumerable.Range(0, 87).Select(i => -139.03 + i)
+                    from lat in Enumerable.Range(0, 17).Select(i => 43.53 + i)
+                    where Owner(lon, lat, 2026) == "Canada"
+                    let owner = Owner(lon, lat, year)
+                    where owner.Contains(" + ") || owner == "" && !(year < 1825 && lon < -101)
+                    select $"{lon} {lat}: {(owner == "" ? "nobody" : owner)}";
+        Assert.Empty(wrong);
+    }
+
+    [MapTheory]
+    [InlineData(1800, "British Empire"), InlineData(1866, "British Empire"), InlineData(1931, "British Empire"), InlineData(1932, "")]
+    public void CanadaIsInTheOutlineOfTheBritishEmpireUntil1931(int year, string empire) => Assert.Equal(empire, Owner(-79.4, 43.7, year, umbrella: true).Trim('(', ')'));
 
     [MapFact]
     public void NoFortIsLeftInNorthAmerica()

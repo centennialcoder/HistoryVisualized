@@ -41,7 +41,7 @@ public static class BorderImporter
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
     public static void Run(string input, string ohmInput, CommonsLicenses commons, string wikipediaPages, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines,
-        TreatyZones.Files treatyFiles, string treatyList, string treatyOwners, string output, string ohmOutput)
+        TreatyZones.Files treatyFiles, string treatyList, string treatyOwners, string treatyStates, string output, string ohmOutput)
     {
         var source = Sources.Cliopatria;
         Sources.Require(source);
@@ -102,25 +102,28 @@ public static class BorderImporter
         // North America since 1783 follows the treaties instead of settlement and forts.
         Sources.Require(Sources.Treaties);
         Sources.Require(Sources.Watersheds);
+        Sources.Require(Sources.Etopo);
         var treaties = TreatyBorders.ReadTreaties(File.ReadLines(treatyList));
-        var holdings = TreatyBorders.ReadOwners(File.ReadLines(treatyOwners), treaties);
+        var added = TreatyBorders.ReadStates(File.ReadLines(treatyStates));
+        var holdings = TreatyBorders.ReadOwners(File.ReadLines(treatyOwners), treaties, added);
         var members = TreatyBorders.Members(raw);
         var pieces = TreatyBorders.Apply(rough.Select(p => new TreatyBorders.State(raw[p.Index].Name, p.From, p.To, p.Geometry, umbrella[p.Index] ? members[p.Index] : null)).ToList(),
-                TreatyZones.Build(treatyFiles), holdings, new LandArea([.. ReadOcean(ocean), .. ReadLakes(lakes)]).Km2)
+                TreatyZones.Build(treatyFiles), holdings, new LandArea([.. ReadOcean(ocean), .. ReadLakes(lakes)]).Km2, added)
             .OrderBy(p => p.From).ThenBy(p => p.Index < 0 ? int.MaxValue : p.Index).ToArray();
 
         var borders = pieces.Select((p, id) =>
         {
             // A state that the source does not have in these years is described by its own record of other years, if there is one.
             int i = p.Index >= 0 ? rough[p.Index].Index : Array.FindIndex(raw, r => r.Name == p.Name);
+            var own = i < 0 ? added.FirstOrDefault(a => a.Name == p.Name) : null;
             bool made = p.Index < 0, changed = p.Treaties is not null;
             var label = changed ? GeoJson.LabelPoint(p.Geometry) : shapes[i].Label;
             var by = made ? Sources.Treaties : source;
             return new Border(id, DisplayName(p.Name), p.From, p.To, !made && umbrella[i],
-            i < 0 ? TreatyBorders.OpenColor : colors[keys[DisplayName(p.Name)]],
+            own is not null ? own.Color : i < 0 ? TreatyBorders.OpenColor : colors[keys[DisplayName(p.Name)]],
             [Math.Round(label.X, 3), Math.Round(label.Y, 3)],
             Math.Round((made ? 0 : props[i].GetProperty("Area").GetDouble()) + p.AddedKm2),
-            i < 0 ? "" : Text(props[i], "Wikipedia"), i < 0 ? "" : Text(props[i], "Wikidata"), id / ChunkSize,
+            own?.Wikipedia ?? (i < 0 ? "" : Text(props[i], "Wikipedia")), own?.Wikidata ?? (i < 0 ? "" : Text(props[i], "Wikidata")), id / ChunkSize,
             by.Id, by.Version, by.License,
             made ? null : riversOf[i].Where(n => rivers[n].From <= p.To && rivers[n].To >= p.From).ToArray() is { Length: > 0 } list ? list : null,
             p.Treaties?.Where(t => treaties[t].Url != "").ToArray() is { Length: > 0 } some ? some : null);

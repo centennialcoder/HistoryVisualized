@@ -442,11 +442,11 @@ const describeBorder = b => {
   for (const r of (b.rivers ?? []).map(i => index.rivers[i]).filter(r => r.from <= year && year <= r.to))
     parts.push(element('p', `River border, ${r.name}: `, { className: 'upstream' })), parts.at(-1).append(link(r.citation, r.url));
   if (b.treaties) {
-    // Newest first. Only the borders of North America come from treaties, also for an empire that reaches further.
-    const line = element('p', 'North American borders by treaty: ', { className: 'upstream' });
+    // Newest first. Only the borders of North America come from treaties and laws, also for an empire that reaches further.
+    const line = element('p', 'North American borders by treaty or law: ', { className: 'upstream' });
     [...b.treaties].reverse().forEach((i, n) => line.append(n ? ', ' : '', index.treaties[i].url ? link(index.treaties[i].name, index.treaties[i].url) : index.treaties[i].name));
     parts.push(line);
-    if (year < 1890) parts.push(element('p', 'Treaties between states set these lines. Much of this land was still held by Native nations.', { className: 'upstream' }));
+    if (year < 1890) parts.push(element('p', 'Treaties and laws set these lines. Much of this land was still held by Native nations.', { className: 'upstream' }));
   }
   if (b.upstream?.length) {
     const more = b.upstream.length > 3 ? ` and ${b.upstream.length - 3} more` : '';

@@ -22,7 +22,7 @@ public static class TreatyZones
     private const double MexicoSouth = 25.8;
     public static readonly PrecisionModel Grid = new(Math.Pow(10, GeoJson.Decimals));
 
-    public sealed record Files(string Lines, string Zones, string Countries, string States, string Rivers, string MoreRivers, string Basins, string StJohn);
+    public sealed record Files(string Lines, string Zones, string Countries, string States, string Rivers, string MoreRivers, string Basins, string StJohn, string HudsonBay);
 
     public sealed record Line(string Name, string Kind, string Points, string From);
 
@@ -38,8 +38,9 @@ public static class TreatyZones
         Geometry State(string code) => Find(states, "iso_3166_2", code);
         Geometry Basin(string code)
         {
-            using var doc = JsonDocument.Parse(File.ReadAllBytes(code.Length == 2 ? files.Basins : files.StJohn));
-            return Find(doc, code.Length == 2 ? "huc2" : "huc4", code).Copy();
+            var (file, key) = code == "hudson" ? (files.HudsonBay, "name") : code.Length == 2 ? (files.Basins, "huc2") : (files.StJohn, "huc4");
+            using var doc = JsonDocument.Parse(File.ReadAllBytes(file));
+            return Find(doc, key, code).Copy();
         }
 
         var usa = Country("USA");
@@ -65,6 +66,7 @@ public static class TreatyZones
         {
             string code = s[1]["country:".Length..];
             var area = code.Contains('-') ? State(code) : Country(code);
+            if (code == "CAN") area = Minus(Union(canada[false]), Country("GRL")); // its other islands are in the zones above
             if (code == "MEX") area = OverlayNGRobust.Overlay(area, GeometryFactory.Default.ToGeometry(new Envelope(-120, -90, MexicoSouth, 40)), NetTopologySuite.Operation.Overlay.SpatialFunction.Intersection);
             zones[s[0]] = Minus(Offshore(area), theatre);
         }

@@ -19,7 +19,7 @@ public static class TreatyBorders
     {
         ["United States"] = ["United States of America"],
         ["Britain"] = ["British Colonial Empire"],
-        ["Canada"] = ["Canada", "British Colonial Empire"],
+        ["Canada"] = ["Canada"],
         ["Spain"] = ["Spanish Empire", "First Spanish Republic", "Kingdom of Spain"],
         ["France"] = ["French Louisiana"],
         ["Mexico"] = ["First Mexican Empire", "Federated Republic of Mexico", "Centralist Republic of Mexico", "Second Federal Republic of Mexico", "Second Mexican Empire", "Mexico"],
@@ -30,6 +30,7 @@ public static class TreatyBorders
         ["Cuba"] = ["Republic of Cuba"],
         ["Hawaii"] = ["Republic of Hawai'i"],
     };
+    private const string Empire = "British Colonial Empire";
     private const string Nobody = "nobody", AsSource = "source";
 
     /// <summary>States without a treaty that did govern land here keep it as Cliopatria draws it, without its forts.</summary>
@@ -39,6 +40,9 @@ public static class TreatyBorders
     /// <summary>These zones only fill what the source leaves empty, so that states such as the Republic of the Rio Grande stay.</summary>
     private static readonly HashSet<string> OnlyGaps = ["mexico-north"];
 
+    /// <summary>A state that the source does not have, or not in all its years, from data/treaties/states.csv.</summary>
+    /// <param name="LastInEmpire">Until this year it is part of the British Empire.</param>
+    public sealed record Added(string Name, string Color, string Wikipedia, string Wikidata, int LastInEmpire);
     public sealed record Treaty(string Id, string Name, string InForce, int FirstYear, string Note, string Url);
     public sealed record Holding(string Zone, int From, int To, string Owner, int Treaty);
     /// <param name="Members">For an umbrella such as "(British Empire)": the names of all states in it.</param>
@@ -53,14 +57,18 @@ public static class TreatyBorders
         CityTables.SplitCsv(l) is [var id, var name, var date, var note, var url] && OhmDate.IsValid(date) && (url == "" || url.StartsWith("https://"))
             ? new Treaty(id, name, date, OhmDate.FirstYear(date), note, url) : throw new InvalidDataException($"Bad line in treaties/treaties.csv: {l}")).ToList();
 
+    public static List<Added> ReadStates(IEnumerable<string> lines) => lines.Skip(1).Where(l => l != "").Select(l =>
+        CityTables.SplitCsv(l) is [var name, var color, var wikipedia, var wikidata, var last] && (color == "" || Palette.Colors.Contains(color))
+            ? new Added(name, color, wikipedia, wikidata, last == "" ? Timeline.LastShown : int.Parse(last)) : throw new InvalidDataException($"Bad line in treaties/states.csv: {l}")).ToList();
+
     /// <summary>Who held each zone, from its first line until the next one, and the last one until today.</summary>
-    public static List<Holding> ReadOwners(IEnumerable<string> lines, IReadOnlyList<Treaty> treaties)
+    public static List<Holding> ReadOwners(IEnumerable<string> lines, IReadOnlyList<Treaty> treaties, IReadOnlyList<Added> added)
     {
         var rows = lines.Skip(1).Where(l => l != "").Select(l =>
         {
             var c = CityTables.SplitCsv(l);
             int treaty = c.Length == 3 ? treaties.ToList().FindIndex(t => t.Id == c[1]) : -1;
-            if (treaty < 0 || !(Powers.ContainsKey(c[2]) || c[2] is Nobody or AsSource || IsOpen(c[2]))) throw new InvalidDataException($"Bad line in treaties/owners.csv: {l}");
+            if (treaty < 0 || !(Powers.ContainsKey(c[2]) || c[2] is Nobody or AsSource || IsOpen(c[2]) || added.Any(a => a.Name == c[2]))) throw new InvalidDataException($"Bad line in treaties/owners.csv: {l}");
             return (Zone: c[0], Treaty: treaty, Owner: c[2], From: Math.Max(FirstYear, treaties[treaty].FirstYear));
         }).ToList();
         return rows.GroupBy(r => r.Zone).SelectMany(zone => zone.Select((r, i) =>
@@ -98,7 +106,7 @@ public static class TreatyBorders
         return names.FirstOrDefault(n => states.Any(s => s.Members is null && s.Name == n && s.From <= year && year <= s.To)) ?? names[^1];
     }
 
-    public static List<Piece> Apply(IReadOnlyList<State> states, IReadOnlyDictionary<string, Geometry> zones, IReadOnlyList<Holding> holdings, Func<Geometry, double> landKm2)
+    public static List<Piece> Apply(IReadOnlyList<State> states, IReadOnlyDictionary<string, Geometry> zones, IReadOnlyList<Holding> holdings, Func<Geometry, double> landKm2, IReadOnlyList<Added>? added = null)
     {
         if (holdings.FirstOrDefault(h => !zones.ContainsKey(h.Zone)) is { } lost) throw new InvalidDataException($"No zone named {lost.Zone} in treaties/zones.csv.");
         var active = holdings.Where(h => h.Owner != AsSource).ToList();
@@ -110,6 +118,7 @@ public static class TreatyBorders
         // Within one stretch of years nothing changes: neither who holds what, nor which states are on the map.
         var near = Enumerable.Range(0, states.Count).Where(i => !early.Contains(i)).ToList();
         var starts = holdings.SelectMany(h => new[] { h.From, h.To + 1 }).Concat(near.SelectMany(i => new[] { states[i].From, states[i].To + 1 }))
+            .Concat((added ?? []).Select(a => a.LastInEmpire + 1)).Where(y => y <= Timeline.LastShown)
             .Concat(Unrecognized.SelectMany(u => new[] { u.From, u.To + 1 })).Append(FirstYear).Where(y => y >= FirstYear).Distinct().Order().ToList();
         // The same outlines return in many stretches, so each area is worked out once. Its name says what it is made of.
         var areas = new ConcurrentDictionary<string, Lazy<Area>>();
@@ -156,6 +165,7 @@ public static class TreatyBorders
             {
                 var s = states[i];
                 var names = s.Members ?? new HashSet<string> { s.Name };
+                if (s.Members?.Contains(Empire) == true) names = names.Concat((added ?? []).Where(a => from <= a.LastInEmpire).Select(a => a.Name)).ToHashSet();
                 var mine = gained.Where(g => names.Contains(g.Key)).Select(g => g.Value).ToList();
                 var clear = powers.Overlaps(names) ? Zones(now) : cleared; // a power has no other land in the zones where only gaps are filled
                 var taken = !TreatyZones.Parts(s.Geometry).Any(p => boxes.Any(p.EnvelopeInternal.Intersects)) ? null : Get($"{i} and {clear.Key}", () => TreatyZones.And(s.Geometry, clear.Geometry));

@@ -12,7 +12,8 @@ public class TreatyTests
     private static TreatyBorders.Piece? At(IEnumerable<TreatyBorders.Piece> pieces, string name, int year) => pieces.SingleOrDefault(p => p.Name == name && p.From <= year && year <= p.To);
 
     private static readonly List<TreatyBorders.Treaty> Treaties = TreatyBorders.ReadTreaties(File.ReadLines(Repository.File("data", "treaties", "treaties.csv")));
-    private static readonly List<TreatyBorders.Holding> Owners = TreatyBorders.ReadOwners(File.ReadLines(Repository.File("data", "treaties", "owners.csv")), Treaties);
+    private static readonly List<TreatyBorders.Added> Added = TreatyBorders.ReadStates(File.ReadLines(Repository.File("data", "treaties", "states.csv")));
+    private static readonly List<TreatyBorders.Holding> Owners = TreatyBorders.ReadOwners(File.ReadLines(Repository.File("data", "treaties", "owners.csv")), Treaties, Added);
 
     private static readonly Dictionary<string, Geometry> TwoZones = new() { ["a"] = Box(0, 0, 10, 10), ["b"] = Box(10, 0, 20, 10) };
     private static List<TreatyBorders.Piece> Apply(params TreatyBorders.State[] states) => TreatyBorders.Apply(states, TwoZones,
@@ -32,6 +33,14 @@ public class TreatyTests
     [InlineData("gadsden", 1854)]
     [InlineData("alaska", 1867)]
     [InlineData("paris-1898", 1899)]
+    [InlineData("constitutional-act", 1792)] // 26 December 1791
+    [InlineData("union-1840", 1841)]
+    [InlineData("confederation", 1867)]      // on 1 July itself
+    [InlineData("rupert-joins", 1871)]       // 15 July 1870
+    [InlineData("british-columbia-joins", 1872)] // 20 July 1871
+    [InlineData("prince-edward-joins", 1873)]
+    [InlineData("arctic-joins", 1881)]       // 1 September 1880
+    [InlineData("newfoundland", 1949)]
     public void ATreatyCountsFromTheFirstYearItWasInForceOnTheFirstOfJuly(string id, int year) => Assert.Equal(year, Treaties.Single(t => t.Id == id).FirstYear);
 
     [Fact]
@@ -70,6 +79,20 @@ public class TreatyTests
             State("(Spanish Empire)", 1783, 1900, Box(11, 1, 12, 2), "Spanish Empire"));
         Assert.Equal(100, At(pieces, "(Spanish Empire)", 1800)!.Geometry.Area, 3);
         Assert.Null(At(pieces, "(Spanish Empire)", 1821)); // nothing is left, so nothing is shown
+    }
+
+    [Fact]
+    public void AStateThatTheSourceLacksIsInTheEmpireUntilItsLastYearThere()
+    {
+        var pieces = TreatyBorders.Apply([State("British Colonial Empire", 1783, 1950, Box(0, 0, 10, 10)), State("(British Empire)", 1783, 1950, Box(0, 0, 10, 10), "British Colonial Empire")],
+            new Dictionary<string, Geometry> { ["a"] = Box(0, 0, 4, 10) }, [new("a", 1783, 1866, "Lower Canada", 0), new("a", 1867, 2026, "Canada", 0)], g => g.Area,
+            [new("Lower Canada", "", "", "", 2026), new("Canada", "", "", "", 1931)]);
+        Assert.Equal(40, At(pieces, "Lower Canada", 1800)!.Geometry.Area, 3);
+        Assert.Null(At(pieces, "Lower Canada", 1867));
+        Assert.Equal(60, At(pieces, "British Colonial Empire", 1900)!.Geometry.Area, 3);
+        Assert.Equal(100, At(pieces, "(British Empire)", 1931)!.Geometry.Area, 3);
+        Assert.Equal(60, At(pieces, "(British Empire)", 1932)!.Geometry.Area, 3);
+        Assert.Equal(40, At(pieces, "Canada", 1932)!.Geometry.Area, 3);
     }
 
     [Fact]

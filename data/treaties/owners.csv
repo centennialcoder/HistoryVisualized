@@ -12,8 +12,6 @@ florida,adams-onis,United States
 louisiana,fontainebleau,Spain
 louisiana,san-ildefonso,France
 louisiana,louisiana,United States
-red-river,paris-1763,Britain
-red-river,convention-1818,United States
 texas,tordesillas,Spain
 texas,mexico,Mexico
 texas,texas,Texas
@@ -45,22 +43,12 @@ mesilla,gadsden,United States
 oregon-south,tordesillas,nobody
 oregon-south,convention-1818,"Oregon Country: open to the United States and Britain"
 oregon-south,oregon,United States
-oregon-north,tordesillas,nobody
-oregon-north,convention-1818,"Oregon Country: open to the United States and Britain"
-oregon-north,oregon,Canada
 san-juan,tordesillas,nobody
 san-juan,convention-1818,"Oregon Country: open to the United States and Britain"
 san-juan,oregon,"Disputed: United States and Britain"
 san-juan,san-juan,United States
 aroostook,paris-1783,"Disputed: United States and Britain"
 aroostook,webster-ashburton,United States
-madawaska,paris-1783,"Disputed: United States and Britain"
-madawaska,webster-ashburton,Canada
-rupert,paris-1763,Canada
-newfoundland,paris-1763,Britain
-newfoundland,newfoundland,Canada
-northwest,tordesillas,nobody
-northwest,russia-britain,Canada
 alaska,russia-britain,Russia
 alaska,alaska,United States
 mexico-north,tordesillas,Spain
@@ -78,3 +66,69 @@ cuba,cuba,Cuba
 cuba,since-1905,source
 hawaii,hawaii-republic,Hawaii
 hawaii,hawaii,United States
+red-river,charter-1670,Rupert's Land
+red-river,convention-1818,United States
+rupert,charter-1670,Rupert's Land
+rupert,rupert-joins,Canada
+upper-canada,quebec-act,Quebec
+upper-canada,constitutional-act,Upper Canada
+upper-canada,union-1840,Province of Canada
+upper-canada,confederation,Canada
+lower-canada,quebec-act,Quebec
+lower-canada,constitutional-act,Lower Canada
+lower-canada,union-1840,Province of Canada
+lower-canada,confederation,Canada
+madawaska,paris-1783,Disputed: United States and Britain
+madawaska,webster-ashburton,Province of Canada
+madawaska,confederation,Canada
+madawaska-south,paris-1783,Disputed: United States and Britain
+madawaska-south,webster-ashburton,New Brunswick
+madawaska-south,confederation,Canada
+new-brunswick,nova-scotia,Nova Scotia
+new-brunswick,partition-1784,New Brunswick
+new-brunswick,confederation,Canada
+nova-scotia,nova-scotia,Nova Scotia
+nova-scotia,confederation,Canada
+cape-breton,nova-scotia,Nova Scotia
+cape-breton,partition-1784,Cape Breton Island
+cape-breton,cape-breton-joins,Nova Scotia
+cape-breton,confederation,Canada
+prince-edward-island,st-johns-island,St. John's Island
+prince-edward-island,island-renamed,Prince Edward Island
+prince-edward-island,prince-edward-joins,Canada
+labrador,quebec-act,Quebec
+labrador,constitutional-act,Lower Canada
+labrador,newfoundland-act,Newfoundland
+labrador,newfoundland,Canada
+newfoundland,newfoundland-colony,Newfoundland
+newfoundland,newfoundland,Canada
+northwest,tordesillas,nobody
+northwest,russia-britain,North-Western Territory
+northwest,rupert-joins,Canada
+stikine,tordesillas,nobody
+stikine,russia-britain,North-Western Territory
+stikine,british-columbia-1863,British Columbia
+stikine,british-columbia-joins,Canada
+nass,tordesillas,nobody
+nass,russia-britain,New Caledonia (Hudson's Bay Company)
+nass,british-columbia,British Columbia
+nass,british-columbia-joins,Canada
+oregon-north,tordesillas,nobody
+oregon-north,convention-1818,Oregon Country: open to the United States and Britain
+oregon-north,oregon,New Caledonia (Hudson's Bay Company)
+oregon-north,british-columbia,British Columbia
+oregon-north,british-columbia-joins,Canada
+vancouver-island,tordesillas,nobody
+vancouver-island,convention-1818,Oregon Country: open to the United States and Britain
+vancouver-island,oregon,New Caledonia (Hudson's Bay Company)
+vancouver-island,vancouver-island,Vancouver Island
+vancouver-island,british-columbia-union,British Columbia
+vancouver-island,british-columbia-joins,Canada
+queen-charlotte,tordesillas,nobody
+queen-charlotte,convention-1818,Oregon Country: open to the United States and Britain
+queen-charlotte,oregon,New Caledonia (Hudson's Bay Company)
+queen-charlotte,queen-charlotte,Queen Charlotte Islands
+queen-charlotte,british-columbia,British Columbia
+queen-charlotte,british-columbia-joins,Canada
+arctic,arctic-before,source
+arctic,arctic-joins,Canada
