@@ -1,0 +1,48 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUT-1867,1869,20217531,,,count,foreign1897:8-9,,
+hist:AUT-1867,1880,22144244,,,count,foreign1897:8-9,,
+hist:AUT-1867,1890,23895413,,,count,foreign1897:8-9,,
+hist:AUT-1867,1913,29000000,,,estimate,whitaker1915:country table,,Rounded in the source
+hist:DEU-1871,1871,41058139,,,count,syb1874:xxxvi,,
+hist:DEU-1871,1875,42727372,,,count,foreign1897:8-9,,
+hist:DEU-1871,1885,46855704,,,count,foreign1897:8-9,,
+hist:DEU-1871,1895,52246589,,,count,foreign1897:8-9,,
+hist:DEU-1871,1910,64925993,,,count,syb1917:germany,,
+hist:DEU-1871,1914,67812000,,,estimate,syb1917:germany,,
+hist:DEU-1919,1925,62348782,,,count,almanac1930:germany,,Without the Saar
+hist:FRA,1866,38067064,,,count,foreign1897:8-9,,
+hist:FRA,1876,36905788,,,count,foreign1897:8-9,,
+hist:FRA,1896,38517975,,,count,foreign1897:8-9,,
+hist:FRA,1911,39601509,39601509,39602258,count,syb1917:france,,Two totals on nearby pages
+hist:FRA,1928,41020000,,,estimate,syb1930:france,,
+hist:GBR-1801,1871,31629299,,,count,foreign1897:8-9,,
+hist:GBR-1801,1891,37880764,,,count,foreign1897:8-9,,
+hist:GBR-1801,1914,46089000,,,estimate,syb1917:great-britain,,"Printed as 46,080,000 or 46,089,000; the scan is unclear"
+hist:GBR-1922,1928,44375000,,,estimate,syb1930:12,,Great Britain without Northern Ireland (about 1.25 million)
+hist:HUN-1867,1869,15509455,,,count,foreign1897:8-9,,
+hist:HUN-1867,1880,15739259,,,count,foreign1897:8-9,,
+hist:HUN-1867,1890,17463791,,,count,foreign1897:8-9,,
+hist:HUN-1867,1910,20886487,,,count,syb1917:hungary,,
+hist:ITA,1871,26801154,,,count,foreign1897:8-9,,
+hist:ITA,1881,28459628,,,count,foreign1897:8-9,,
+hist:ITA,1896,31290490,,,count,foreign1897:8-9,,
+hist:ITA,1911,34671377,,,count,syb1930:italy,,
+hist:ITA,1928,40783000,,,estimate,syb1930:italy,,
+hist:JPN,1872,33110825,,,count,foreign1897:8-9,,
+hist:JPN,1895,42270620,,,count,foreign1897:8-9,,
+hist:JPN,1912,52290679,,,count,syb1913:japan,,
+hist:JPN,1925,59736822,,,count,syb1930:japan,,
+hist:JPN,1929,62938200,,,estimate,syb1930:japan,,The page prints the year as 1829
+hist:OTT,1870,35350000,,,estimate,syb1874:xxxvi,,"Probably includes Egypt and other tributary lands, so too high for the lands that the Sultan ruled himself"
+hist:OTT,1890,27688000,,,estimate,syb1892:turkey,,"Immediate possessions, with 1.3 million in Africa"
+hist:OTT,1914,21273900,,,estimate,syb1917:turkey,,
+hist:RUS,1870,85029744,,,count,foreign1897:8-9,,
+hist:RUS,1885,108787235,,,count,foreign1897:8-9,,
+hist:RUS,1897,129211113,,,count,foreign1897:8-9,,
+hist:RUS,1911,167003400,,,estimate,syb1913:russia,,
+hist:SUN,1929,154800000,,,estimate,syb1930:soviet-russia,,
+hist:TUR,1927,13648270,,,count,syb1930:turkey,,
+hist:USA,1870,38558371,,,count,foreign1897:8-9,,
+hist:USA,1890,62622250,,,count,foreign1897:8-9,,
+hist:USA,1913,97163330,,,estimate,syb1917:united-states,,
+hist:USA,1928,120013000,,,estimate,syb1930:united-states,,

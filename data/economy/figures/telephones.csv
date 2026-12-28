@@ -1,0 +1,16 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUT-1867,1914,172344,,,count,almanac1916:189,,1 January
+hist:CHN-1912,1914,27009,,,estimate,almanac1916:189,,1 January
+hist:DEU-1871,1914,1420100,,,count,almanac1916:189,,1 January
+hist:FRA,1914,330000,,,estimate,almanac1916:189,,1 January
+hist:FRA,1927,848522,,,count,syb1930:france,,Subscribers
+hist:GBR-1801,1914,780512,,,count,almanac1916:189,,1 January
+hist:GBR-1922,1928,1754641,,,count,syb1930:great-britain,,
+hist:HUN-1867,1914,84040,,,count,almanac1916:189,,1 January
+hist:ITA,1914,91720,,,count,almanac1916:189,,1 January
+hist:ITA,1928,198584,,,count,syb1930:italy,,Subscribers
+hist:JPN,1914,219551,,,count,almanac1916:189,,1 January
+hist:JPN,1928,609146,,,count,syb1930:japan,,Subscribers
+hist:RUS,1914,336462,,,count,almanac1916:189,,1 January; Finland is counted apart
+hist:USA,1914,9542017,,,count,almanac1916:189,,1 January
+hist:USA,1928,19197000,,,count,syb1930:united-states,,

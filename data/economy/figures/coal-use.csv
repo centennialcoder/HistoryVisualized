@@ -1,0 +1,32 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUT-1867,1870,6450000,,,estimate,"foreign1897:315;foreign1875:81, 83",,"Mined, plus imports, less exports. Hungary's own mines are missing, but the trade is of both halves"
+hist:AUT-1867,1890,20540000,,,estimate,foreign1897:315;foreign1897:121;foreign1897:123,,"Mined, plus imports, less exports. Mostly lignite, which overstates the energy; Hungary's own mines are missing"
+hist:AUT-1867,1911,25400000,,,estimate,whitaker1915:638,,Both halves of the monarchy; lignite seems to be left out
+hist:CHN-1912,1928,16000000,,,estimate,syb1930:china,,Mined
+hist:DEU-1871,1872,40770000,,,estimate,"foreign1897:315;foreign1875:54, 55",,"Mined, plus imports, less exports. Lignite is counted at full weight, so it overstates the energy"
+hist:DEU-1871,1890,83240000,,,estimate,foreign1897:315;foreign1897:88;foreign1897:90,,"Mined, plus imports, less exports. Lignite is counted at full weight, so it overstates the energy"
+hist:DEU-1871,1911,135580000,,,estimate,whitaker1915:638,,Lignite seems to be left out
+hist:DEU-1919,1928,150876000,,,estimate,syb1930:xviii,,"Mined; trade not found, and lignite left out"
+hist:FRA,1870,18660000,,,estimate,foreign1897:315;foreign1875:67,,"Mined, plus imports, less exports. War year; exports not subtracted"
+hist:FRA,1890,36460000,,,estimate,foreign1897:315;foreign1897:100,,"Mined, plus imports, less exports. Exports not subtracted"
+hist:FRA,1911,58050000,,,estimate,whitaker1915:638,,
+hist:FRA,1928,52429000,,,estimate,syb1930:xviii,,"Mined only. The imports were not found, so this is too low"
+hist:GBR-1801,1870,100310000,,,estimate,foreign1897:315;syb1874:267,,Mined less exports
+hist:GBR-1801,1890,153900000,,,estimate,foreign1897:315;syb1892:71,,Mined less exports
+hist:GBR-1801,1911,187830000,,,estimate,whitaker1915:638,,
+hist:GBR-1922,1928,166490000,,,estimate,syb1930:p52–53,,Used at home
+hist:ITA,1870,940000,,,count,foreign1875:77,,Imports; the lignite mined at home is missing
+hist:ITA,1890,4360000,,,count,foreign1897:117,,Imports; the lignite mined at home is missing
+hist:ITA,1911,10510000,7810000,14150000,estimate,syb1913:italy;whitaker1915:638,,"Not reported in tons. Worked out from the value of British coal sent to Italy, at a price between that at the pit in 1911 and the export price of 1928"
+hist:ITA,1928,7970000,,,estimate,syb1930:italy;syb1930:p52–53,,"British coal only, worked out from its value and the average export price. German coal is missing, so this is too low"
+hist:JPN,1888,2030000,,,count,syb1892:japan,,Mined; exports not subtracted
+hist:JPN,1911,10930000,,,estimate,whitaker1915:638,,
+hist:JPN,1928,33860181,,,count,syb1930:japan,,Mined; trade not found
+hist:RUS,1870,1830000,1140000,4120000,estimate,syb1913:russia;foreign1875:45,,The mined part is interpolated between 1860 and 1880
+hist:RUS,1889,7860000,,,estimate,syb1892:russia;foreign1897:73,,"Mined in 1889, plus the imports of 1890"
+hist:RUS,1911,28750000,,,estimate,whitaker1915:638,,
+hist:SUN,1928,34840000,,,count,syb1930:soviet-russia,,Mined; trade not found. Oil is left out
+hist:USA,1873,48970000,,,estimate,us1929:390,,"All fuels and water power as coal: average per person of 1871 to 1875 times the people of 1870, so on the low side"
+hist:USA,1890,153390000,,,estimate,us1929:390,,All fuels and water power as coal: average per person of 1886 to 1890
+hist:USA,1913,625830000,,,estimate,us1929:390,,All fuels and water power as coal
+hist:USA,1928,870990000,,,estimate,us1929:390,,All fuels and water power as coal; per person in 1927

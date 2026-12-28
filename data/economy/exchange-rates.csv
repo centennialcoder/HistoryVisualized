@@ -1,0 +1,34 @@
+unit,year,per pound sterling,kind,note
+florins,1870,10,approximate,Silver florin; ten to the pound was the usual reckoning
+thalers,1870,6.8,approximate,Three marks to the thaler at the gold parity of the mark
+francs,1869,25.22,parity,
+francs,1890,25.22,parity,
+francs,1913,25.22,parity,
+francs,1928,124.21,parity,Parity of June 1928
+lire,1870,25.22,approximate,Parity; paper lire were worth a little less
+lire,1891,25.22,parity,
+lire,1913,25.22,parity,
+lire,1928,92.46,parity,Parity of 1927
+silver roubles,1869,7.5,approximate,Between the silver parity and the market
+paper roubles,1890,8.3,approximate,Market
+roubles,1913,9.46,parity,
+roubles,1928,9.46,parity,Official only; the rouble bought less
+US dollars,1870,5.6,approximate,Paper dollars before the return to gold in 1879
+US dollars,1890,4.8665,parity,
+US dollars,1913,4.8665,parity,
+US dollars,1928,4.8665,parity,
+gulden,1890,11.8,approximate,Paper
+marks,1890,20.43,parity,
+crowns,1913,24.02,parity,
+Reichsmarks,1928,20.43,parity,
+yen,1889,6.4,approximate,Silver yen
+yen,1890,6.2,approximate,Silver yen
+yen,1913,9.76,parity,
+yen,1928,10.5,approximate,Off gold; near parity
+haikwan taels,1890,3.9,approximate,Silver
+taels,1912,6.6,approximate,Silver
+Chinese dollars,1928,10.4,approximate,Silver
+Turkish pounds,1888,1.11,parity,
+Turkish pounds,1912,1.11,parity,
+Turkish pounds,1928,9.5,approximate,Paper
+Chinese dollars,1929,10.4,approximate,Silver; as in 1928

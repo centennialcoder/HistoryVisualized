@@ -1,0 +1,45 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUT-1867,1870,323258000,,,count,foreign1874:10-13,florins,
+hist:AUT-1867,1890,559598000,,,count,foreign1897:289-292,gulden,Ordinary and extraordinary
+hist:AUT-1867,1913,3137202000,,,estimate,syb1919:668,crowns,"The two sums nearly match, so probably a budget; the source does not say"
+hist:AUT-1919,1928,1831003000,,,estimate,syb1930:667,schillings,Budget
+hist:CHN-1912,1912,268311000,,,estimate,syb1913:721,taels,Budget
+hist:CHN-1912,1928,148256001,,,count,syb1931:733,Chinese dollars,"Nationalist government only; year to 30 June 1928, when it did not yet hold the north"
+hist:CHN-1912,1929,434440712,,,count,syb1931:733,Chinese dollars,Nationalist government only; year to 30 June 1929
+hist:DEU-1871,1890,1259918000,,,estimate,syb1892:543,marks,Budget; year to 31 March 1891; ordinary and extraordinary
+hist:DEU-1871,1912,176045085,,,count,syb1917:912,pounds sterling,Year to 31 March 1913; the year-book counts 20 marks to the pound; ordinary and extraordinary
+hist:DEU-1919,1928,11845700000,,,count,syb1930:935,Reichsmarks,Year to 31 March 1929; includes the payments under the Dawes plan
+hist:FRA,1869,2018768815,2018768815,2090309000,count,syb1874:62;foreign1874:10-13,francs,"Final accounts; the high value is that of the Board of Trade, which disagrees"
+hist:FRA,1890,3744671837,,,count,foreign1897:284,francs,"Ordinary and extraordinary, with 215.6 million passed on to communes and the like"
+hist:FRA,1913,5066931220,,,count,syb1919:825,francs,Without the budget of special resources
+hist:FRA,1928,42444948760,,,estimate,syb1931:850,francs,Budget
+hist:GBR-1801,1870,69548539,,,count,syb1874:214-215,pounds sterling,Year to 31 March 1871
+hist:GBR-1801,1890,87732855,,,count,syb1892:42,pounds sterling,Year to 31 March 1891
+hist:GBR-1801,1913,197492969,,,count,syb1917:42,pounds sterling,Year to 31 March 1914
+hist:GBR-1922,1928,818040525,,,count,syb1930:31-32,pounds sterling,Year to 31 March 1929
+hist:HUN-1867,1870,357731000,,,count,foreign1874:10-13,florins,
+hist:HUN-1867,1890,386902000,,,count,foreign1897:289-292,gulden,Ordinary and extraordinary
+hist:HUN-1867,1913,2072754000,,,estimate,syb1917:694,crowns,Budget
+hist:HUN-1920,1928,1192255320,,,estimate,syb1930:999,pengo,Budget for 1927-28
+hist:ITA,1870,1111653000,,,count,foreign1874:10-13,lire,
+hist:ITA,1891,1865976403,,,count,foreign1897:287,lire,Year to 30 June 1891; ordinary and extraordinary
+hist:ITA,1913,3248789972,,,count,syb1917:1034,lire,Year to 30 June 1913
+hist:ITA,1928,19574000000,,,count,syb1930:1021,lire,Year to 30 June 1928
+hist:JPN,1872,9707327,9707327,9707527,estimate,syb1874:678,pounds sterling,"Estimate in official returns; the printed surplus means 200 more, which is the high value"
+hist:JPN,1889,79713672,,,count,syb1892:724,yen,Year to 31 March 1890
+hist:JPN,1890,84903651,,,estimate,syb1892:724,yen,Budget; year to 31 March 1891
+hist:JPN,1913,573633925,,,count,syb1917:1063,yen,Year to 31 March 1914; without Formosa
+hist:JPN,1928,1814855000,,,count,syb1931:1051,yen,Year to 31 March 1929
+hist:OTT,1871,20696000,,,estimate,foreign1874:10-13;syb1874:449,pounds sterling,The year-book calls Ottoman budgets of this time incomplete and far from trustworthy
+hist:OTT,1888,21400000,,,estimate,syb1892:1017,Turkish pounds,Figures of the Budget Committee; year from March 1888
+hist:OTT,1912,33246941,,,estimate,syb1913:1307,Turkish pounds,"Budget of November 1911 for the year 1328 (from March 1912), before the Balkan Wars"
+hist:PRU,1870,168101000,,,estimate,foreign1874:10-13,thalers,Budget
+hist:RUS,1869,468798000,,,count,foreign1874:10-13,silver roubles,Includes railways
+hist:RUS,1890,1038691000,,,count,foreign1897:275-276,paper roubles,Ordinary and extraordinary
+hist:RUS,1913,3382913408,,,count,syb1917:1238,roubles,Ordinary 3094248094 and extraordinary 288665314
+hist:SUN,1928,6747600000,,,count,syb1930:1236,roubles,Budget year 1927-28; the printed surplus is 10 million smaller than the two sums give
+hist:TUR,1928,206281668,,,estimate,syb1930:1327,Turkish pounds,Budget for 1928-29
+hist:USA,1870,309653000,,,count,foreign1874:10-13,US dollars,Year to 30 June 1870
+hist:USA,1890,297737000,,,count,foreign1897:294-295,US dollars,Year to 30 June 1890; without the postal service
+hist:USA,1913,682770705,,,count,syb1917:450,US dollars,Year to 30 June 1913; without the postal service and loans
+hist:USA,1928,3643520000,,,count,syb1930:452,US dollars,Year to 30 June 1928; without the postal service and loans

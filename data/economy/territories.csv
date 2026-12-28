@@ -1,0 +1,190 @@
+territory,name,region,source,gdp per capita from,gdp per capita to,gdp figures before 1820,population from,population to,population figures before 1820
+mpd:AFG,Afghanistan,South and South East Asia,maddison-2023,1950,2022,0,1820,2022,0
+mpd:AGO,Angola,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:ALB,Albania,Eastern Europe,maddison-2023,1870,2022,0,1,2022,5
+mpd:ARE,United Arab Emirates,Middle East and North Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:ARG,Argentina,Latin America,maddison-2023,1800,2022,1,1820,2022,0
+mpd:ARM,Armenia,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:AUS,Australia,Western Offshoots,maddison-2023,1820,2022,0,1,2022,5
+mpd:AUT,Austria,Western Europe,maddison-2023,1820,2022,0,1,2022,5
+mpd:AZE,Azerbaijan,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:BDI,Burundi,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:BEL,Belgium,Western Europe,maddison-2023,1,2022,8,1,2022,5
+mpd:BEN,Benin,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:BFA,Burkina Faso,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:BGD,Bangladesh,South and South East Asia,maddison-2023,1950,2022,0,1950,2022,0
+mpd:BGR,Bulgaria,Eastern Europe,maddison-2023,1870,2022,0,1,2022,5
+mpd:BHR,Bahrain,Middle East and North Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:BIH,Bosnia and Herzegovina,Eastern Europe,maddison-2023,1952,2022,0,1950,2022,0
+mpd:BLR,Belarus,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:BOL,Bolivia (Plurinational State of),Latin America,maddison-2023,1846,2022,0,1820,2022,0
+mpd:BRA,Brazil,Latin America,maddison-2023,1800,2022,1,1000,2022,4
+mpd:BRB,Barbados,Latin America,maddison-2023,1950,2022,0,1950,2022,0
+mpd:BWA,Botswana,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:CAF,Central African Republic,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:CAN,Canada,Western Offshoots,maddison-2023,1820,2022,0,1,2022,5
+mpd:CHE,Switzerland,Western Europe,maddison-2023,1,2022,1,1,2022,5
+mpd:CHL,Chile,Latin America,maddison-2023,1800,2022,11,1820,2022,0
+mpd:CHN,China,East Asia,maddison-2023,1000,2022,43,1,2022,5
+mpd:CIV,Côte d'Ivoire,Sub Saharan Africa,maddison-2023,1887,2022,0,1950,2022,0
+mpd:CMR,Cameroon,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:COD,D.R. of the Congo,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:COG,Congo,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:COL,Colombia,Latin America,maddison-2023,1800,2022,1,1820,2022,0
+mpd:COM,Comoros,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:CPV,Cabo Verde,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:CRI,Costa Rica,Latin America,maddison-2023,1920,2022,0,1820,2022,0
+mpd:CSK,Czechoslovakia,Eastern Europe,maddison-2023,1820,2022,0,1,2022,5
+mpd:CUB,Cuba,Latin America,maddison-2023,1690,2022,4,1820,2022,0
+mpd:CYP,Cyprus,Eastern Europe,maddison-2023,1950,2022,0,1950,2022,0
+mpd:CZE,Czech Republic,Eastern Europe,maddison-2023,1970,2022,0,1950,2022,0
+mpd:DEU,Germany,Western Europe,maddison-2023,1500,2022,320,1,2022,5
+mpd:DJI,Djibouti,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:DMA,Dominica,Latin America,maddison-2023,1950,2022,0,1820,2022,0
+mpd:DNK,Denmark,Western Europe,maddison-2023,1820,2022,0,1,2022,5
+mpd:DOM,Dominican Republic,Latin America,maddison-2023,1950,2022,0,1950,2022,0
+mpd:DZA,Algeria,Middle East and North Africa,maddison-2023,1820,2022,0,1,2022,5
+mpd:ECU,Ecuador,Latin America,maddison-2023,1870,2022,0,1820,2022,0
+mpd:EGY,Egypt,Middle East and North Africa,maddison-2023,1,2022,8,1,2022,5
+mpd:ESP,Spain,Western Europe,maddison-2023,1,2022,544,1,2022,5
+mpd:EST,Estonia,Eastern Europe,maddison-2023,1855,2022,0,1950,2022,0
+mpd:ETH,Ethiopia,Sub Saharan Africa,maddison-2023,1950,2022,0,1,2022,5
+mpd:FIN,Finland,Western Europe,maddison-2023,1600,2022,5,1,2022,5
+mpd:FRA,France,Western Europe,maddison-2023,1,2022,545,1,2022,5
+mpd:GAB,Gabon,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:GBR,United Kingdom,Western Europe,maddison-2023,1000,2022,569,1,2022,5
+mpd:GEO,Georgia,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:GHA,Ghana,Sub Saharan Africa,maddison-2023,1885,2022,0,1870,2022,0
+mpd:GIN,Guinea,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:GMB,Gambia,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:GNB,Guinea-Bissau,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:GNQ,Equatorial Guinea,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:GRC,Greece,Western Europe,maddison-2023,1,2022,1,1,2022,5
+mpd:GTM,Guatemala,Latin America,maddison-2023,1920,2022,0,1820,2022,0
+mpd:HKG,"China, Hong Kong SAR",East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:HND,Honduras,Latin America,maddison-2023,1920,2022,0,1820,2022,0
+mpd:HRV,Croatia,Eastern Europe,maddison-2023,1952,2022,0,1950,2022,0
+mpd:HTI,Haiti,Latin America,maddison-2023,1945,2022,0,1820,2022,0
+mpd:HUN,Hungary,Eastern Europe,maddison-2023,1870,2022,0,1,2022,5
+mpd:IDN,Indonesia,South and South East Asia,maddison-2023,1815,2022,5,1,2022,5
+mpd:IND,India,South and South East Asia,maddison-2023,1600,2022,6,1,2022,5
+mpd:IRL,Ireland,Western Europe,maddison-2023,1820,2022,0,1500,2022,3
+mpd:IRN,Iran (Islamic Republic of),Middle East and North Africa,maddison-2023,1,2022,1,1,2022,5
+mpd:IRQ,Iraq,Middle East and North Africa,maddison-2023,1,2022,4,1,2022,5
+mpd:ISL,Iceland,Western Europe,maddison-2023,1870,2022,0,1950,2022,0
+mpd:ISR,Israel,Middle East and North Africa,maddison-2023,1,2022,1,1950,2022,0
+mpd:ITA,Italy,Western Europe,maddison-2023,1,2022,27,1,2022,5
+mpd:JAM,Jamaica,Latin America,maddison-2023,1820,2022,0,1820,2022,0
+mpd:JOR,Jordan,Middle East and North Africa,maddison-2023,1,2022,1,1820,2022,0
+mpd:JPN,Japan,East Asia,maddison-2023,730,2022,11,1,2022,5
+mpd:KAZ,Kazakhstan,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:KEN,Kenya,Sub Saharan Africa,maddison-2023,1904,2022,0,1950,2022,0
+mpd:KGZ,Kyrgyzstan,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:KHM,Cambodia,South and South East Asia,maddison-2023,1950,2022,0,1820,2022,0
+mpd:KOR,Republic of Korea,East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:KWT,Kuwait,Middle East and North Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:LAO,Lao People's DR,South and South East Asia,maddison-2023,1950,2022,0,1820,2022,0
+mpd:LBN,Lebanon,Middle East and North Africa,maddison-2023,1820,2022,0,1820,2022,0
+mpd:LBR,Liberia,Sub Saharan Africa,maddison-2023,1845,2022,0,1950,2022,0
+mpd:LBY,Libya,Middle East and North Africa,maddison-2023,1950,2022,0,1,2022,5
+mpd:LCA,Saint Lucia,Latin America,maddison-2023,1950,2022,0,1950,2022,0
+mpd:LKA,Sri Lanka,South and South East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:LSO,Lesotho,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:LTU,Lithuania,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:LUX,Luxembourg,Western Europe,maddison-2023,1950,2022,0,1950,2022,0
+mpd:LVA,Latvia,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:MAR,Morocco,Middle East and North Africa,maddison-2023,1820,2022,0,1,2022,5
+mpd:MDA,Republic of Moldova,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:MDG,Madagascar,Sub Saharan Africa,maddison-2023,1950,2022,0,1000,2022,4
+mpd:MEX,Mexico,Latin America,maddison-2023,1550,2022,219,1,2022,5
+mpd:MKD,TFYR of Macedonia,Eastern Europe,maddison-2023,1952,2022,0,1950,2022,0
+mpd:MLI,Mali,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:MLT,Malta,Western Europe,maddison-2023,1950,2022,0,1950,2022,0
+mpd:MMR,Myanmar,South and South East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:MNE,Montenegro,Eastern Europe,maddison-2023,1952,2022,0,1950,2022,0
+mpd:MNG,Mongolia,South and South East Asia,maddison-2023,1950,2022,0,1820,2022,0
+mpd:MOZ,Mozambique,Sub Saharan Africa,maddison-2023,1950,2022,0,1,2022,5
+mpd:MRT,Mauritania,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:MUS,Mauritius,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:MWI,Malawi,Sub Saharan Africa,maddison-2023,1904,2022,0,1950,2022,0
+mpd:MYS,Malaysia,South and South East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:NAM,Namibia,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:NER,Niger,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:NGA,Nigeria,Sub Saharan Africa,maddison-2023,1885,2022,0,1950,2022,0
+mpd:NIC,Nicaragua,Latin America,maddison-2023,1920,2022,0,1820,2022,0
+mpd:NLD,Netherlands,Western Europe,maddison-2023,1348,2022,466,1,2022,5
+mpd:NOR,Norway,Western Europe,maddison-2023,1820,2022,0,1,2022,5
+mpd:NPL,Nepal,South and South East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:NZL,New Zealand,Western Offshoots,maddison-2023,1820,2022,0,1000,2022,4
+mpd:OMN,Oman,Middle East and North Africa,maddison-2023,1950,2022,0,1820,2022,0
+mpd:PAK,Pakistan,South and South East Asia,maddison-2023,1950,2022,0,1950,2022,0
+mpd:PAN,Panama,Latin America,maddison-2023,1906,2022,0,1850,2022,0
+mpd:PER,Peru,Latin America,maddison-2023,1595,2022,225,1000,2022,4
+mpd:PHL,Philippines,South and South East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:POL,Poland,Eastern Europe,maddison-2023,1400,2022,402,1,2022,5
+mpd:PRI,Puerto Rico,Latin America,maddison-2023,1950,2022,0,1820,2022,0
+mpd:PRK,D.P.R. of Korea,East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:PRT,Portugal,Western Europe,maddison-2023,1,2022,291,1,2022,5
+mpd:PRY,Paraguay,Latin America,maddison-2023,1939,2022,0,1820,2022,0
+mpd:PSE,State of Palestine,Middle East and North Africa,maddison-2023,1870,2022,0,1820,2022,0
+mpd:QAT,Qatar,Middle East and North Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:ROU,Romania,Eastern Europe,maddison-2023,1862,2022,0,1,2022,5
+mpd:RUS,Russian Federation,Eastern Europe,maddison-2023,1860,2022,0,1950,2022,0
+mpd:RWA,Rwanda,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:SAU,Saudi Arabia,Middle East and North Africa,maddison-2023,1820,2022,0,1820,2022,0
+mpd:SDN,Sudan (Former),Sub Saharan Africa,maddison-2023,1950,2022,0,1,2022,5
+mpd:SEN,Senegal,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:SGP,Singapore,South and South East Asia,maddison-2023,1870,2022,0,1820,2022,0
+mpd:SLE,Sierra Leone,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:SLV,El Salvador,Latin America,maddison-2023,1920,2022,0,1820,2022,0
+mpd:SRB,Serbia,Eastern Europe,maddison-2023,1952,2022,0,1950,2022,0
+mpd:STP,Sao Tome and Principe,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:SUN,Former USSR,Eastern Europe,maddison-2023,1860,2022,0,1,2022,5
+mpd:SVK,Slovakia,Eastern Europe,maddison-2023,1985,2022,0,1950,2022,0
+mpd:SVN,Slovenia,Eastern Europe,maddison-2023,1952,2022,0,1950,2022,0
+mpd:SWE,Sweden,Western Europe,maddison-2023,1300,2022,520,1,2022,5
+mpd:SWZ,Swaziland,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:SYC,Seychelles,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:SYR,Syrian Arab Republic,Middle East and North Africa,maddison-2023,1820,2022,0,1820,2022,0
+mpd:TCD,Chad,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:TGO,Togo,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:THA,Thailand,South and South East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:TJK,Tajikistan,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:TKM,Turkmenistan,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:TTO,Trinidad and Tobago,Latin America,maddison-2023,1950,2022,0,1820,2022,0
+mpd:TUN,Tunisia,Middle East and North Africa,maddison-2023,1,2022,1,1,2022,5
+mpd:TUR,Turkey,Middle East and North Africa,maddison-2023,1,2022,9,1,2022,5
+mpd:TWN,"Taiwan, Province of China",East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:TZA,U.R. of Tanzania: Mainland,Sub Saharan Africa,maddison-2023,1950,2022,0,1950,2022,0
+mpd:UGA,Uganda,Sub Saharan Africa,maddison-2023,1906,2022,0,1950,2022,0
+mpd:UKR,Ukraine,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:URY,Uruguay,Latin America,maddison-2023,1800,2022,1,1820,2022,0
+mpd:USA,United States,Western Offshoots,maddison-2023,1650,2022,23,1,2022,5
+mpd:UZB,Uzbekistan,Eastern Europe,maddison-2023,1973,2022,0,1950,2022,0
+mpd:VEN,Venezuela (Bolivarian Republic of),Latin America,maddison-2023,1800,2022,1,1820,2022,0
+mpd:VNM,Viet Nam,South and South East Asia,maddison-2023,1820,2022,0,1820,2022,0
+mpd:YEM,Yemen,Middle East and North Africa,maddison-2023,1950,2022,0,1820,2022,0
+mpd:YUG,Former Yugoslavia,Eastern Europe,maddison-2023,1870,2022,0,1,2022,5
+mpd:ZAF,South Africa,Sub Saharan Africa,maddison-2023,1700,2022,111,1,2022,5
+mpd:ZMB,Zambia,Sub Saharan Africa,maddison-2023,1906,2022,0,1950,2022,0
+mpd:ZWE,Zimbabwe,Sub Saharan Africa,maddison-2023,1914,2022,0,1950,2022,0
+hist:GBR-1801,United Kingdom of Great Britain and Ireland,,year-books,,,,,,
+hist:GBR-1922,United Kingdom of Great Britain and Northern Ireland,,year-books,,,,,,
+hist:FRA,"France, within its borders of each year, without the colonies",,year-books,,,,,,
+hist:PRU,"Kingdom of Prussia, 1870",,year-books,,,,,,
+hist:DEU-1871,German Empire: the imperial government only for budgets; the member states had their own,,year-books,,,,,,
+hist:DEU-1919,German Republic: the national government only for budgets; the member states had their own,,year-books,,,,,,
+hist:RUS,Russian Empire,,year-books,,,,,,
+hist:SUN,Soviet Union,,year-books,,,,,,
+hist:AUT-1867,Austrian half of Austria-Hungary,,year-books,,,,,,
+hist:HUN-1867,Hungarian half of Austria-Hungary,,year-books,,,,,,
+hist:AUH,"Austria-Hungary, both halves",,year-books,,,,,,
+hist:AUT-1919,Republic of Austria,,year-books,,,,,,
+hist:HUN-1920,Kingdom of Hungary after 1920,,year-books,,,,,,
+hist:ITA,Kingdom of Italy,,year-books,,,,,,
+hist:OTT,Ottoman Empire,,year-books,,,,,,
+hist:TUR,Republic of Turkey,,year-books,,,,,,
+hist:USA,United States: the federal government only for budgets,,year-books,,,,,,
+hist:JPN,Empire of Japan,,year-books,,,,,,
+hist:CHN-1644,China under the Qing,,year-books,,,,,,
+hist:CHN-1912,Republic of China,,year-books,,,,,,

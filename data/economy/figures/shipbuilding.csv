@@ -1,0 +1,22 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUH,1913,61757,,,count,almanac1930:775,gross tons,Launched; ships of 100 tons and over
+hist:DEU-1871,1892,64888,,,count,navigation1921:108-109,gross tons,Launched; ships of 100 tons and over; the first year of Lloyd's returns
+hist:DEU-1871,1913,465226,,,count,almanac1930:775,gross tons,Launched; ships of 100 tons and over
+hist:DEU-1919,1928,376416,,,count,almanac1930:775,gross tons,"Launched; ships of 100 tons and over; the countries in this table add up to 28095 tons less than its world total, so one of them may be misprinted"
+hist:FRA,1892,17228,,,count,navigation1921:108-109,gross tons,Launched; ships of 100 tons and over; the first year of Lloyd's returns
+hist:FRA,1913,176095,,,count,almanac1930:775,gross tons,Launched; ships of 100 tons and over
+hist:FRA,1928,81416,,,count,almanac1930:775,gross tons,"Launched; ships of 100 tons and over; the countries in this table add up to 28095 tons less than its world total, so one of them may be misprinted"
+hist:GBR-1801,1870,362877,,,count,syb1874:263,tons; gross or net not stated,"Built and first registered in the United Kingdom, so without ships for foreign owners; sail 136286 and steam 226591"
+hist:GBR-1801,1890,652013,,,count,syb1892:85,net tons,"Built and first registered in the United Kingdom, so without ships for foreign owners; sail 123224 and steam 528789"
+hist:GBR-1801,1892,1109950,,,count,navigation1921:105,gross tons,Launched; includes some ships under 100 tons; the first year of Lloyd's returns
+hist:GBR-1801,1913,1932153,,,count,almanac1930:775,gross tons,Launched; ships of 100 tons and over
+hist:GBR-1922,1928,1445920,,,count,almanac1930:775,gross tons,"Launched; ships of 100 tons and over; the countries in this table add up to 28095 tons less than its world total, so one of them may be misprinted"
+hist:ITA,1892,13888,,,count,navigation1921:108-109,gross tons,Launched; ships of 100 tons and over; the first year of Lloyd's returns
+hist:ITA,1913,50356,,,count,almanac1930:775,gross tons,Launched; ships of 100 tons and over
+hist:ITA,1928,58640,,,count,almanac1930:775,gross tons,"Launched; ships of 100 tons and over; the countries in this table add up to 28095 tons less than its world total, so one of them may be misprinted"
+hist:JPN,1913,64664,,,count,almanac1930:775,gross tons,Launched; ships of 100 tons and over
+hist:JPN,1928,103663,,,count,almanac1930:775,gross tons,"Launched; ships of 100 tons and over; the countries in this table add up to 28095 tons less than its world total, so one of them may be misprinted"
+hist:USA,1871,273226,,,count,foreign1882:238,tons; gross or net not stated,Built in the year to 30 June 1871; includes canal boats and barges; the source gives 1861 to 1870 only as a sum
+hist:USA,1890,294123,,,count,foreign1897:326,tons; gross or net not stated,Built in the year to 30 June 1890; includes canal boats and barges
+hist:USA,1913,276448,,,count,almanac1930:775,gross tons,Launched; ships of 100 tons and over
+hist:USA,1928,91357,,,count,almanac1930:775;us1929:438,gross tons,Launched; ships of 100 tons and over

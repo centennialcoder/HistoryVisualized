@@ -1,0 +1,31 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUT-1867,1870,3388249,,,count,foreign1897:264,,
+hist:AUT-1867,1890,9081631,,,count,foreign1897:264,,
+hist:AUT-1867,1911,22908226,,,count,syb1913:austria-hungary,,
+hist:DEU-1871,1870,8207800,,,count,foreign1897:264,,
+hist:DEU-1871,1890,27020974,,,count,foreign1897:264,,
+hist:DEU-1871,1913,57530900,,,count,syb1917:germany,,
+hist:DEU-1919,1927,47889982,,,count,syb1930:germany,,
+hist:FRA,1870,5663800,,,count,foreign1897:264,,
+hist:FRA,1890,31076000,,,count,foreign1897:264,,
+hist:FRA,1913,67771000,,,count,syb1917:france,,With 2.1 million in transit
+hist:FRA,1927,43895732,,,count,syb1930:france,,
+hist:GBR-1801,1870,9350000,,,count,foreign1897:264,,
+hist:GBR-1801,1890,66409000,,,count,foreign1897:264,,
+hist:GBR-1922,1928,60700000,,,count,syb1930:great-britain,,
+hist:HUN-1867,1870,1489136,,,count,foreign1897:264,,
+hist:HUN-1867,1890,4464277,,,count,foreign1897:264,,
+hist:ITA,1870,2189000,,,count,foreign1897:264,,
+hist:ITA,1890,8175870,,,count,foreign1897:264,,
+hist:ITA,1914,21040421,,,count,syb1917:italy,,
+hist:ITA,1928,29508000,,,count,syb1930:italy,,Private telegrams
+hist:JPN,1890,4298582,,,count,foreign1897:264,,
+hist:JPN,1913,25717509,,,count,syb1917:japan,,Delivered
+hist:JPN,1928,69899000,,,count,syb1930:japan,,Delivered
+hist:OTT,1912,9987120,,,count,syb1917:turkey,,
+hist:RUS,1870,2716300,,,count,foreign1897:264,,
+hist:RUS,1880,7262600,,,count,foreign1897:264,,
+hist:USA,1870,9157646,,,count,foreign1897:264,,
+hist:USA,1890,55878762,,,count,foreign1897:264,,
+hist:USA,1912,106533000,,,count,us1929:388,,Land lines only
+hist:USA,1927,222062000,,,count,us1929:388,,Land lines only

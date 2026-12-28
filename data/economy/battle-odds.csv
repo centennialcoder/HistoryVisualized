@@ -1,0 +1,18 @@
+battle,year,side,era,men,losses,opponent,opponent era,opponent men,opponent losses,winner,eras apart,opponents per man,opponent losses per own loss,break-even odds by square law,factor per era from losses,factor per era from square law,note,source
+Marathon,-490,Athens,2,10500,192,Persia,2,17500,6400,Athens,0,1.7,33.3,7.5,,,Both iron age. The loss figures are from Herodotus,https://en.wikipedia.org/wiki/Battle_of_Marathon
+Gaugamela,-331,Macedon,2,47000,1300,Persia,2,100000,40000,Macedon,0,2.1,30.8,8.1,,,Both iron age. Persian numbers are guesses and most losses fell in the rout,https://en.wikipedia.org/wiki/Battle_of_Gaugamela
+Cajamarca,1532,Spain,4,168,1,Inca Empire,1,5500,2500,Spain,3,32.7,2500.0,286.1,13.6,6.6,An ambush of a mostly unarmed escort; no measure of weapons,https://en.wikipedia.org/wiki/Battle_of_Cajamarca
+Pyramids,1798,France,5,25000,300,Ottoman Egypt,3,21000,5000,France,2,0.8,16.7,3.7,4.1,1.9,Infantry squares against cavalry,https://github.com/jrnold/CDB90
+Mount Tabor,1799,France,5,4500,60,Ottoman Empire,3,35000,6500,France,2,7.8,108.3,29.0,10.4,5.4,Infantry squares against cavalry,https://github.com/jrnold/CDB90
+Blood River,1838,Voortrekkers,5,664,3,Zulu Kingdom,2,27500,3000,Voortrekkers,3,41.4,1000.0,203.5,10.0,5.9,Inside a ring of wagons,https://en.wikipedia.org/wiki/Battle_of_Blood_River
+Palikao,1860,Britain and France,6,10000,52,China,4,50000,1200,Britain and France,2,5.0,23.1,10.7,4.8,3.3,,https://en.wikipedia.org/wiki/Battle_of_Palikao
+Isandlwana,1879,Britain,6,1800,1445,Zulu Kingdom,2,20000,3000,Zulu Kingdom,4,11.1,2.1,4.8,1.2,1.5,The better armed side lost: spread out in the open,https://github.com/jrnold/CDB90
+Rorke's Drift,1879,Britain,6,155,32,Zulu Kingdom,2,3500,851,Britain,4,22.6,26.6,24.5,2.3,2.2,Behind walls,https://en.wikipedia.org/wiki/Battle_of_Rorke%27s_Drift
+Kambula,1879,Britain,6,2266,83,Zulu Kingdom,2,20000,1400,Britain,4,8.8,16.9,12.2,2.0,1.9,Prepared position,https://en.wikipedia.org/wiki/Battle_of_Kambula
+Ulundi,1879,Britain,6,5317,100,Zulu Kingdom,2,20000,1500,Britain,4,3.8,15.0,7.5,2.0,1.7,Square in the open,https://github.com/jrnold/CDB90
+Omdurman,1898,Britain and Egypt,7,25800,482,Mahdists,2,55000,30700,Britain and Egypt,5,2.1,63.7,11.7,2.3,1.6,Some Mahdists had rifles,https://github.com/jrnold/CDB90
+Adwa,1896,Italy,6,20251,9678,Ethiopia,6,120000,17000,Ethiopia,0,5.9,1.8,3.2,,,Both had rifles,https://github.com/jrnold/CDB90
+Koniggratz,1866,Prussia,6,220000,9200,Austria,6,215000,44300,Prussia,0,1.0,4.8,2.2,,,Breechloader against muzzle-loading rifle: inside one era,https://github.com/jrnold/CDB90
+Tannenberg,1914,Germany,7,187000,13212,Russia,7,160000,120000,Germany,0,0.9,9.1,2.8,,,Mostly prisoners of an encirclement,https://github.com/jrnold/CDB90
+Warsaw,1920,Poland,7,160000,50000,Soviet Russia,7,200000,150000,Poland,0,1.2,3.0,1.9,,,Same technology,https://github.com/jrnold/CDB90
+73 Easting,1991,United States,9,4000,25,Iraq,8,3000,800,United States,1,0.8,32.0,4.9,32.0,4.9,Strengths are unsourced on the page; prisoners left out,https://en.wikipedia.org/wiki/Battle_of_73_Easting

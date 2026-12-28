@@ -54,6 +54,11 @@ $buringh = Join-Path $raw 'buringh'
 New-Item -ItemType Directory -Force $buringh | Out-Null
 Get-DataFile 'https://ssh.datastations.nl/api/access/datafile/20415' (Join-Path $buringh 'european-urban-population.tab')
 
+# Population and GDP per person since the year 1, Maddison Project Database 2023 (CC BY 4.0). tools/import-economy.cs reads it.
+$maddison = Join-Path $raw 'maddison'
+New-Item -ItemType Directory -Force $maddison | Out-Null
+Get-DataFile 'https://dataverse.nl/api/access/datafile/421302' (Join-Path $maddison 'mpd2023.xlsx')
+
 # Every border that touches Switzerland or its neighbors (south, west, north, east).
 Get-OhmQuery '[out:json][timeout:170][maxsize:1000000000];relation["boundary"="administrative"]["admin_level"~"^[234]$"](43.5,2.0,51.5,17.5)->.r;.r out body;way(r.r);out tags geom;' (Join-Path $ohm 'central-europe.json')
 # Dated cities and towns, worldwide.

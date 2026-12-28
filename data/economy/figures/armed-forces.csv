@@ -1,0 +1,39 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUH,1873,278470,,,count,syb1874:austria-hungary,,Peace strength of the army; navy left out
+hist:AUH,1891,337419,,,count,syb1892:356,,Peace strength of the army; navy left out
+hist:AUH,1913,425881,,,count,whitaker1915:105,,Peace strength of the army; navy left out
+hist:CHN-1644,1873,850000,,,estimate,syb1874:china,,On paper; navy left out
+hist:CHN-1644,1891,980259,100000,980259,estimate,syb1892:424,,"On paper, Banners and Green Standard together; navy left out. The low value is the men reviewed once a year"
+hist:CHN-1912,1913,150000,,,estimate,whitaker1915:105,,Peace strength of the army; navy left out. Marked as doubtful in the source
+hist:CHN-1912,1928,1400000,1300000,1500000,estimate,syb1930:china,,"All armies in the country, of several rulers"
+hist:DEU-1871,1873,430845,,,count,syb1874:100,,Peace strength of the army; navy left out
+hist:DEU-1871,1891,511657,,,count,syb1892:547,,Peace strength of the army; navy left out
+hist:DEU-1871,1913,672000,,,count,whitaker1915:105,,Peace strength of the army; navy left out
+hist:DEU-1919,1928,99191,,,count,syb1930:germany,,Peace strength of the army; navy left out
+hist:FRA,1873,404192,404192,545000,count,syb1874:france,,Peace strength of the army; navy left out. The high value is the estimate for 1874
+hist:FRA,1892,570603,499483,570603,estimate,syb1892:france,,Peace strength of the army; navy left out. The low value is the men really present
+hist:FRA,1913,620863,,,count,whitaker1915:105,,Peace strength of the army; navy left out. With Algeria and Tunisia
+hist:FRA,1928,467986,,,count,syb1930:france,,Peace strength of the army; navy left out
+hist:GBR-1801,1871,170538,,,estimate,syb1892:55;syb1874:p224–226,,"British army at home 1870, in the colonies 1872 and in India 1870–71; navy left out"
+hist:GBR-1801,1891,210499,,,count,syb1892:55,,"With 72,196 in India; navy left out"
+hist:GBR-1801,1913,239751,,,count,whitaker1915:105,,"Regular army at home, in the colonies and in India; navy left out"
+hist:GBR-1922,1929,206655,,,estimate,syb1930:41,,"Establishment, with India; navy left out"
+hist:ITA,1871,199557,,,count,syb1874:italy,,"Under arms, adding up the branches; navy left out"
+hist:ITA,1891,276013,,,count,syb1892:702,,Under arms; navy left out
+hist:ITA,1913,306300,,,count,whitaker1915:105,,Peace strength of the army; navy left out. Too high because of the war in Libya
+hist:ITA,1928,251270,,,count,syb1930:italy,,Peace strength of the army; navy left out
+hist:JPN,1891,78017,,,count,syb1892:japan,,Peace strength of the army; navy left out
+hist:JPN,1913,230000,,,count,whitaker1915:105,,Peace strength of the army; navy left out
+hist:JPN,1928,214340,,,count,syb1930:japan,,Peace strength of the army; navy left out
+hist:OTT,1873,148680,,,estimate,syb1874:turkey,,Peace strength of the army; navy left out
+hist:OTT,1891,158810,,,estimate,syb1892:turkey,,Peace strength of the army; navy left out
+hist:OTT,1913,220000,,,estimate,whitaker1915:105,,Peace strength of the army; navy left out
+hist:RUS,1872,765872,,,count,syb1874:russia,,Peace strength of the army; navy left out
+hist:RUS,1890,814000,,,estimate,syb1892:russia,,Peace strength of the army; navy left out
+hist:RUS,1913,1500000,,,estimate,whitaker1915:105,,Peace strength of the army; navy left out
+hist:SUN,1928,562000,,,count,syb1930:soviet-russia,,Peace strength of the army; navy left out
+hist:TUR,1928,120000,,,estimate,syb1930:turkey,,Peace strength of the army; navy left out
+hist:USA,1870,30000,,,estimate,syb1874:united-states,,Legal limit of enlisted men; navy left out
+hist:USA,1890,27089,,,count,us1929:156,,Regular army; navy left out
+hist:USA,1913,95000,,,count,whitaker1915:105,,Peace strength of the army; navy left out
+hist:USA,1929,137529,,,count,syb1930:united-states,,Regular army; navy left out

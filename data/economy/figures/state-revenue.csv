@@ -1,0 +1,46 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUT-1867,1870,357549000,,,count,foreign1874:10-13,florins,
+hist:AUT-1867,1890,558858000,558858000,581814000,count,foreign1897:289-292,gulden,"Ordinary, with 0.74 million of new loans; the high value adds extraordinary revenue, which may include loans"
+hist:AUT-1867,1913,3137481000,,,estimate,syb1919:668,crowns,"The two sums nearly match, so probably a budget; the source does not say"
+hist:AUT-1919,1928,1658905000,,,estimate,syb1930:667,schillings,Budget
+hist:CHN-1644,1890,74600000,,,estimate,syb1892:423,haikwan taels,Undated estimate of ordinary revenue printed in 1892; the year-book says that the amount is not known
+hist:CHN-1912,1912,268000000,,,estimate,syb1913:721,taels,Budget
+hist:CHN-1912,1928,148256001,,,count,syb1931:733,Chinese dollars,"Nationalist government only; year to 30 June 1928, when it did not yet hold the north; equal to spending, so it probably includes loans"
+hist:CHN-1912,1929,434440712,,,count,syb1931:733,Chinese dollars,"Nationalist government only; year to 30 June 1929; equal to spending, so it probably includes loans"
+hist:DEU-1871,1890,963030000,,,estimate,syb1892:543,marks,"Budget; year to 31 March 1891; ordinary only, because the extraordinary revenue is mostly loans"
+hist:DEU-1871,1912,159719970,,,count,syb1917:912,pounds sterling,"Year to 31 March 1913; the year-book counts 20 marks to the pound; ordinary only, because the extraordinary revenue is loans and the like"
+hist:DEU-1919,1928,10987100000,10987100000,11235600000,count,syb1930:935,Reichsmarks,"Year to 31 March 1929; includes the payments under the Dawes plan; the high value is the ordinary revenue, from which the source takes 248.5 million off as extraordinary"
+hist:FRA,1869,1762947606,1762947606,2170349000,count,syb1874:62;foreign1874:10-13,francs,"Final accounts; the high value is that of the Board of Trade, which disagrees"
+hist:FRA,1890,3678499229,3678499229,3832524292,count,foreign1897:284,francs,"Ordinary, with 371.6 million of local taxes that partly went to the communes; the high value adds extraordinary receipts, which may include loans"
+hist:FRA,1913,5091744959,,,count,syb1919:825,francs,Without the budget of special resources; includes loans
+hist:FRA,1928,42496616176,,,estimate,syb1931:850,francs,Budget
+hist:GBR-1801,1870,69945220,,,count,syb1874:214-215,pounds sterling,Year to 31 March 1871
+hist:GBR-1801,1890,89489112,,,count,syb1892:42,pounds sterling,Year to 31 March 1891
+hist:GBR-1801,1913,198242897,,,count,syb1917:42,pounds sterling,Year to 31 March 1914
+hist:GBR-1922,1928,836434988,,,count,syb1930:31-32,pounds sterling,Year to 31 March 1929
+hist:HUN-1867,1870,353275000,,,count,foreign1874:10-13,florins,
+hist:HUN-1867,1890,373223000,373223000,420173000,count,foreign1897:289-292,gulden,"Ordinary; the high value adds extraordinary revenue, which may include loans"
+hist:HUN-1867,1913,2072809000,,,estimate,syb1917:694,crowns,Budget
+hist:HUN-1920,1928,1192421960,,,estimate,syb1930:999,pengo,Budget for 1927-28
+hist:ITA,1870,950506000,,,count,foreign1874:10-13,lire,
+hist:ITA,1891,1598140522,1598140522,1910216114,count,foreign1897:287,lire,"Year to 30 June 1891; ordinary; the high value adds extraordinary revenue, which is sales of property and money for railways"
+hist:ITA,1913,3252073913,,,count,syb1917:1034,lire,Year to 30 June 1913; may include loans
+hist:ITA,1928,20071000000,,,count,syb1930:1021,lire,Year to 30 June 1928
+hist:JPN,1872,10375110,,,estimate,syb1874:678,pounds sterling,Estimate in official returns
+hist:JPN,1889,96687979,,,count,syb1892:724,yen,Year to 31 March 1890
+hist:JPN,1890,85070889,,,estimate,syb1892:724,yen,Budget; year to 31 March 1891
+hist:JPN,1913,721975486,,,count,syb1917:1063,yen,Year to 31 March 1914; without Formosa
+hist:JPN,1928,2005691000,,,count,syb1931:1051,yen,Year to 31 March 1929
+hist:OTT,1871,17455000,,,estimate,foreign1874:10-13;syb1874:449,pounds sterling,The year-book calls Ottoman budgets of this time incomplete and far from trustworthy
+hist:OTT,1888,18500000,,,estimate,syb1892:1017,Turkish pounds,Figures of the Budget Committee; year from March 1888
+hist:OTT,1912,29680901,,,estimate,syb1913:1307,Turkish pounds,"Budget of November 1911 for the year 1328 (from March 1912), before the Balkan Wars"
+hist:PRU,1870,168251000,,,estimate,foreign1874:10-13,thalers,Budget
+hist:RUS,1869,457496000,,,count,foreign1874:10-13,silver roubles,Includes railways
+hist:RUS,1890,933379000,933379000,1028237000,count,foreign1897:275-276,paper roubles,"Ordinary; the high value adds extraordinary revenue, which may include loans"
+hist:RUS,1913,3417359530,3417359530,3431204786,count,syb1917:1238,roubles,"Ordinary; the high value adds extraordinary revenue, which may include loans"
+hist:SUN,1928,6940900000,,,count,syb1930:1236,roubles,Budget year 1927-28
+hist:TUR,1928,206298045,,,estimate,syb1930:1327,Turkish pounds,Budget for 1928-29
+hist:USA,1870,411255000,,,count,foreign1874:10-13,US dollars,Year to 30 June 1870
+hist:USA,1890,403081000,,,count,foreign1897:294-295,US dollars,Year to 30 June 1890; without the postal service
+hist:USA,1913,724111229,,,count,syb1917:450,US dollars,Year to 30 June 1913; without the postal service and loans
+hist:USA,1928,4042348000,,,count,syb1930:452,US dollars,Year to 30 June 1928; without the postal service and loans

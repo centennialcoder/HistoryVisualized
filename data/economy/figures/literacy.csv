@@ -1,0 +1,32 @@
+territory,year,value,low,high,kind,citations,unit,note
+hist:AUT-1867,1880,49.4,,,count,syb1892:austria-hungary,,"Of everyone, with small children, so lower than among adults"
+hist:AUT-1867,1890,55.5,,,count,syb1892:austria-hungary,,"Of everyone, with small children, so lower than among adults"
+hist:AUT-1867,1900,61.4,,,count,syb1913:austria-hungary,,"Of everyone, with small children, so lower than among adults"
+hist:CHN-1912,1925,20,,,estimate,almanac1930:illiteracy,,Claimed by the Mass Education Movement
+hist:DEU-1871,1870,100,,,estimate,syb1874:germany,,The source says that all recruits could read and write. Older people surely less
+hist:DEU-1871,1890,99.49,,,estimate,syb1892:germany,,"Recruits, so young men only"
+hist:DEU-1871,1913,99.96,,,estimate,syb1917:germany,,"Recruits, so young men only"
+hist:DEU-1919,1927,99.97,,,estimate,almanac1930:illiteracy,,"An official estimate, over 6 years old"
+hist:FRA,1866,70,,,estimate,syb1874:france,,"Recruits, so young men only; able to read"
+hist:FRA,1890,90.5,,,estimate,syb1892:france,,"Recruits, so young men only"
+hist:FRA,1913,97.5,,,estimate,syb1917:france,,"Recruits, so young men only"
+hist:FRA,1921,91.8,,,count,almanac1930:illiteracy,,Over 10 years old
+hist:GBR-1801,1870,76.5,,,estimate,syb1874:great-britain,,"Signed the marriage register in England and Wales: men 80 percent, women 73. Signing is less than writing"
+hist:GBR-1801,1890,92.25,,,estimate,syb1892:great-britain,,"Signed the marriage register in England and Wales: men 92.8 percent, women 91.7"
+hist:GBR-1801,1903,99,,,estimate,almanac1916:illiteracy,,"Recruits, so young men only"
+hist:HUN-1867,1890,42.2,,,count,syb1892:austria-hungary,,"Of everyone, with small children, so lower than among adults"
+hist:HUN-1867,1910,56.4,,,count,syb1917:hungary,,"Of everyone, with small children, so lower than among adults. With those who only read"
+hist:ITA,1871,31.3,,,count,syb1892:italy,,"Over 20 years old, mean of men 39.8 and women 22.8"
+hist:ITA,1881,36.6,,,count,syb1892:italy,,"Over 20 years old, mean of men 46.1 and women 27.1"
+hist:ITA,1911,62,,,estimate,syb1930:italy,,
+hist:ITA,1921,73,,,estimate,syb1930:italy,,
+hist:JPN,1889,42.8,,,estimate,syb1892:japan,,Stand-in: share of children of school age who were at school. Among adults it was surely lower
+hist:JPN,1914,83.6,,,estimate,syb1917:japan,,Stand-in: share of children of school age who were at school. Among adults it was surely lower
+hist:RUS,1870,11,,,estimate,syb1874:russia,,"Recruits, so young men only"
+hist:RUS,1913,27,,,estimate,syb1917:russia,,
+hist:SUN,1920,33,,,estimate,almanac1930:illiteracy,,"European Russia, over 5 years old"
+hist:TUR,1927,8.1,,,count,syb1930:turkey,,"Of everyone, with small children, so lower than among adults. The page calls them illiterate, which must be a slip"
+hist:USA,1870,80,,,count,syb1892:united-states,,"Over 10 years old, able to write"
+hist:USA,1880,83,,,count,syb1892:united-states,,"Over 10 years old, able to write"
+hist:USA,1910,92.3,,,count,almanac1916:illiteracy,,Over 10 years old
+hist:USA,1920,94,,,count,us1929:25,,Over 10 years old

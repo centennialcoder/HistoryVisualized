@@ -1,0 +1,19 @@
+measure,name,unit,definition,not included,sources
+population,Population,people,People living in the territory at mid-year,,maddison-2023; hyde-3.3
+gdp-per-capita,GDP per person,2011 US dollars,Output per person at the prices of 2011,,maddison-2023
+gdp,GDP,2011 US dollars,GDP per person times population; only where both exist for the same year,Years in which the income is known only for a part of the territory,computed
+energy-per-capita,Energy per person,kilocalories per person per day,All energy captured: food; fuel; animals; wind; water; electricity,State which parts a source leaves out; modern statistics leave out food,eia-international; cited figures
+steel,Steel output,tonnes per year,Crude steel made in the territory,Pig iron,to be decided
+shipping,Shipping capacity,gross register tons or deadweight tonnes,Merchant ships registered there; the unit is given with each figure and the two are never mixed,Warships; ships owned there but registered elsewhere,to be decided
+shipbuilding,Shipbuilding,gross tons per year,Merchant ships launched there in the year,Warships,cited figures
+state-revenue,Government revenue,percent of GDP or national currency per year,Income of the central government,Loans; local governments,world-bank-wdi from 1972; cited figures
+state-spending,Government spending,percent of GDP or national currency per year,Spending of the central government,Local governments,world-bank-wdi from 1972; cited figures
+investment,Investment,percent of GDP,Gross fixed capital formation: the closest measured thing to available investment capital,Foreign lending and idle savings,world-bank-wdi from 1960
+urban-share,Share in towns,percent,People in towns of 5000 or more,Say so when a source draws the line elsewhere,to be decided
+literacy,Literacy,percent of adults,Adults who can read and write,,world-bank-wdi from 1970; cited figures
+armed-forces,Armed forces,people,Soldiers and sailors under arms,Reserves,world-bank-wdi from 1985; cited figures
+state-population,Population of the states of the time,people,People living in the state within its borders of that year,Colonies,cited figures
+coal-use,Coal used,tonnes per year,Coal mined plus imports less exports,Wood; oil; water power (except where a note says otherwise),cited figures
+telegrams,Telegrams,telegrams per year,Telegrams sent in the year,,cited figures
+telephones,Telephones,telephones,Telephones in use; a note says where only subscribers are known,,cited figures
+city-share,Share in big cities,percent,People in cities of 100000 or more,Cities whose size is not known in or around the year,computed from the city table of the map
