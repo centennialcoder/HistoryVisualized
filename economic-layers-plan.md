@@ -101,6 +101,40 @@ differences before 1800.
 | Information | Literacy x era of technology (script, print, telegraph) | Years of schooling, and telephones, then internet users, per person |
 | War-making | See below | See below |
 
+### Measures to add
+
+Ideas by Mark, 2026-12-28. No one measure works from 1000 to today, so each period has its own, and they overlap where they meet.
+Sources and coverage marked with (?) are from memory and must be checked first.
+
+**Organization**
+
+| Measure | Period | Use | Data |
+|---|---|---|---|
+| Largest city | Before about 1800 | Score. Feeding a huge city took real organization | City table of the map |
+| Taxes as % of GDP | Wherever GDP in the money of the day exists | Score. The best single measure of what a state can mobilize | World Bank from 1972 |
+| Investment as % of GDP, public and private together | From about 1960 | Score. Together, so that neither system is favored | World Bank from 1960 |
+| Government money: investment (research, infrastructure) or consumption (pensions, transfers) | Recent | Shown beside the score, not in it. Pensions also take organization, so ranking the two would be a value judgment | OECD, IMF (?) |
+
+Taxes also count as staying power in war-making. That counts them twice, which must be said wherever the index is shown.
+
+**Information**
+
+| Measure | Period | Data |
+|---|---|---|
+| Literacy, and books printed per person | Before 1800 | Buringh and van Zanden for Europe (?) |
+| Universities, academies and examination schools | Before 1800, beside the score | Universities alone would leave out China |
+| Literacy, telegraph and telephone | 1800 to 1950 | In the pilot |
+| Years of schooling; share with primary and with university education | From 1870 | Barro-Lee, license still open |
+| Research spending: % of GDP for the level, the sum for the weight | From about 1960 in rich countries, 1996 for most (?) | OECD, UNESCO (?) |
+| Computing power, all machines | From about 1950 | See below, and "What the computing test found" |
+
+**Computing power** = machines in use x typical speed x share of the time they work, added up over mainframes, minicomputers, PCs, phones, servers
+and graphics chips. Capacity (the first two) and use are stored apart. Machines count where they stand, with the owner noted where it is known.
+It needs the logarithmic scale: it has grown by many powers of ten, and on the linear one everything before 2010 would round to zero.
+
+**China, India and the West.** Show totals beside figures per person: before 1800 China and India look far stronger in totals. Which of them leads
+is for the figures to say, not for the choice of measures.
+
 ### War-making
 
 Score = **technology x size x staying power**. Each part is stored and shown separately, so anyone can disagree with one of them.
@@ -268,6 +302,84 @@ multipliers for information are his too. Coal, big cities and literacy are our o
 - The British population of 1914, and some year-book figures, were read from machine-read text and not checked on the page image.
 
 The city table belongs to the map work. When it or the borders change, run the tool again, or a test may say that the saved scores no longer follow.
+
+## What the computing test found
+
+Test of 2026-12-28: the USA, Britain, Japan and the Soviet Union in 1965, 1975 and 1985. Nothing from it is in `data/economy` or the index yet.
+
+**It works for 1965, 1974 (the last early year with counts by country, used for 1975) and the end of 1987 (used for 1985).** Best estimate, with range:
+
+| | Computers in use | Million operations per second | Operations per second per person |
+|---|---|---|---|
+| **1965** USA | 24,700 | 213 (107 to 426) | 1.1 |
+| Britain | 1,582 | 14 (4 to 33) | 0.25 |
+| Japan | 1,870 | 16 (4 to 32) | 0.16 |
+| Soviet Union | about 2,000 (1,000 to 3,000) | 8 (2 to 26) | 0.03 |
+| **1974** USA | 165,040 | 7,324 (3,660 to 14,650) | 34 |
+| Britain | 14,400 | 640 (210 to 1,280) | 11 |
+| Japan | 26,100 | 1,160 (390 to 2,320) | 11 |
+| Soviet Union | about 12,000 (8,000 to 16,000) | 120 (40 to 400) | 0.5 |
+
+| End of 1987, all computers | In use | Million instructions per second | Instructions per second per person |
+|---|---|---|---|
+| USA | 40.7 million | 22.8 million | 94,000 |
+| Britain | 5.4 million | 2.6 million | 46,000 |
+| Japan | 8.6 million | 4.1 million | 33,000 |
+| Soviet Union | 0.2 million | about 84,000 (54,000 to 140,000), corrected | about 300 |
+
+These are the *Computer Industry Almanac*'s estimates, as quoted by the World Bank. They measure what was installed, not what was used.
+
+**Another series disagrees on Japan.** The [World Bank's personal computers per 100 people](https://api.worldbank.org/v2/country/USA;GBR;JPN;RUS/indicator/IT.CMP.PCMP.P2?format=json&date=1980:1995)
+gives for 1987 about 37 million in the USA and 3.4 million in Britain, but only 3.8 million in Japan, less than half of the almanac's figure. Probably the two draw the
+line at cheap home computers differently. For Russia it has 0.17 per 100 people in 1988, about 250,000, which supports the almanac's 0.2 million for the Soviet Union.
+
+**The Soviet figure is corrected.** The World Bank's table prints 8,000 million instructions per second. That looks like a misprint: its own ratio to GDP (0.1) does not
+fit it, while the ratios of the USA, Britain, Japan and China all fit theirs, and it would make a Soviet computer a tenth as fast as a Chinese one. Our figure is
+0.2 million computers at the speed per computer of the other countries (0.36 to 0.56). The almanac itself should settle it. If 8,000 is right after all,
+the Soviet Union was ten times further behind.
+
+Counts found for single countries around 1985:
+
+| | Figure | Source |
+|---|---|---|
+| Japan, general-purpose computers | 244,000 in March 1986, of which about 22,000 large or medium | MITI survey, a count, yearly from 1965 |
+| USA, mainframes at company data centers | about 95,000 million instructions per second in 1985, read off a chart | Bresnahan and Greenstein |
+| USA, minicomputers and multi-user microcomputers | 375,000 in 1986 | *Statistical Abstract* 1988, through Berkeley Lab |
+| USA, personal computers | 25.3 million in 1985 | *Statistical Abstract* 1990 |
+| Britain, mainframes | gap | |
+| Soviet Union, general-purpose computers | 19,500 in 1983 and 13,613 in 1989, seen only in search summaries; not yet checked | Marchuk 1984; State Committee for Science |
+
+**How it was worked out**
+- American speed is Phister's own total for general-purpose computers. Minicomputers are in the counts, but their speed is not in his total.
+- Britain and Japan get the American average speed per computer, for want of their own. The range allows a third of it to twice it.
+- The Soviet counts for both years are my estimates, between a census figure of 2,000 for early 1968, Phister's 4,500 for 1969 and 8,000 for 1972 (a Soviet plan), and
+  16,000 for 1976. The speeds (4,000 operations per second in 1965, 10,000 in 1974) are my guesses: a CIA report gives the common Minsk-32 about 25,000, and most
+  Soviet machines of 1976 were still of the first two generations. Soviet population is taken as 231 and 252 million, from memory.
+- The Japanese survey checks Phister: it has about 2,000 computers in March 1966 and 30,000 in March 1975, against his 1,870 and 26,100 three months earlier.
+
+**What it shows**
+- **Sure, whatever the guesses:** the USA was far ahead of the Soviet Union per person in all three years; the ranges do not touch. By 1987 it was about 300 times.
+- **Not sure:** the order of Britain and Japan in 1965 and 1974, where their ranges overlap almost completely. In 1987 Britain leads per person, Japan in total.
+- **Mainframes had stopped mattering for capacity by 1987.** American company data centers had roughly 1% of the country's installed speed.
+- **An error of three times is half a tenfold step.** That is small beside the rise from 1965 to 1985, but as large as the gap between the USA and Britain in one year.
+  So computing can show growth over time, but not fine differences between similar countries, until speeds by country are found.
+- **Capacity is not use.** Hilbert and Lopez give servers and mainframes about a sixth of the world's capacity in 1986, but 89% once hours of use are counted (their estimate). By 2007 that share was 11%.
+  The table for 1987 therefore shows who owned machines, not who computed most. For that, mainframes need a weight of their own.
+
+**Still missing**
+- British mainframes around 1985, and a checked Soviet count. Leads: the Pedder census for Britain, McHenry's work on the Soviet Union.
+- A firm link between the two units of speed. Phister uses Knight's commercial index; 1987 is in plain instructions per second. On the IBM 370/168 the index is
+  2.6 times the measured speed (6.0 against 2.35), on the IBM 3033 nearly 10 times (19.0 against an average of 1.96 on test programs). **So countries can be compared
+  within each year, but growth from 1974 to 1987 is known only to within about four times.**
+- Licenses: MITI's figures come from a JIPDEC white paper whose terms are not checked, and the almanac is in copyright. Single figures only.
+
+**Sources:** [Phister, *Data Processing Technology and Economics*, 1979](https://archive.org/details/bitsavers_decBooksDitaProcessingTechnologyandEconomics2ed197_57301487), tables II.1.28 (pp. 287, 289) and II.2.10 (p. 335);
+[Computer Census 1962-74](https://archive.org/details/bitsavers_computersArCensus196274_16451676), February 1968;
+[*The Strategic Dimension of the U.S. Computer Exports to the U.S.S.R.*, June 1977](https://www.policyarchive.org/download/8418) (16,000 in 1976; it argues against the exports, so it is not neutral); [CIA report on Soviet computers](https://nsarchive.gwu.edu/media/22604/ocr) (Minsk-32);
+[World Bank, *China Electronics Sector Report*, 1990](https://documents1.worldbank.org/curated/en/463851468220176048/pdf/multi0page.pdf), table 5.4 (p. 109);
+[JIPDEC white paper](https://www.jipdec.or.jp/archives/publications/J0005022.pdf), pp. 68, 69; [Bresnahan and Greenstein, 1996](https://www.brookings.edu/wp-content/uploads/1996/01/1996_bpeamicro_bresnahan.pdf), figure 2;
+[Berkeley Lab, *Electronic Office Equipment*](https://www.osti.gov/servlets/purl/6112117), table 1; [Hilbert's thesis, 2012](https://onemansblog.com/wp-content/uploads/2025/11/Hilbert-and-Lopez-Thesis-USC2012.pdf), figure 22.
+Speeds of the 370/168 and 3033: Phister, pp. 540 and 628.
 
 ## Decided by Mark, 2026-12-28
 
