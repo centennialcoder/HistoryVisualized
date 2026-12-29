@@ -219,14 +219,43 @@ function sameImport(chunk, of = index) {
   setTimeout(() => location.reload(), 3000);
   return new Promise(() => {}); // never shows the mixed-up shapes
 }
-const chunks = new Map();
+
+// A phone closes a page that uses too much memory. As ordinary lists, the points of a few centuries take hundreds of megabytes,
+// so a shape is kept as whole thousandths of a degree (the files have three decimals) and turned back only to draw it.
+const pack = ({ type, coordinates }) => {
+  const numbers = [];
+  const measure = part => typeof part[0][0] === 'number' ? (part.forEach(([x, y]) => numbers.push(Math.round(x * 1000), Math.round(y * 1000))), part.length) : part.map(measure);
+  const lengths = measure(coordinates);
+  return { type, lengths, numbers: Int32Array.from(numbers) };
+};
+const unpack = ({ type, lengths, numbers }) => {
+  let at = 0;
+  const build = part => typeof part === 'number' ? Array.from({ length: part }, () => [numbers[at++] / 1000, numbers[at++] / 1000]) : part.map(build);
+  return { type, coordinates: build(lengths) };
+};
+
+/** Lets only a few files be read at once, because each takes much memory for a moment. */
+let reading = 0;
+const readers = [];
+async function inTurn(work) {
+  if (reading < 4) reading++;
+  else await new Promise(resolve => readers.push(resolve)); // takes over the place of the one that ends
+  try { return await work(); }
+  finally { if (readers.length) readers.shift()(); else reading--; }
+}
+
+const chunks = new Map(); // the one used longest ago comes first
+const maxChunks = 69; // one year and the years that playing loads ahead, forward and backward, need at most 64
 const loadChunk = id => {
-  if (!chunks.has(id)) {
-    const request = getJson(`data/borders/${id}.json`).then(sameImport);
-    request.catch(() => chunks.delete(id)); // allow a retry after a failed download
-    chunks.set(id, request);
-  }
-  return chunks.get(id);
+  const request = chunks.get(id) ?? inTurn(async () => {
+    const { import: made, ...shapes } = await sameImport(await getJson(`data/borders/${id}.json`));
+    return new Map(Object.entries(shapes).map(([key, shape]) => [key, pack(shape)]));
+  });
+  if (!chunks.has(id)) request.catch(() => chunks.delete(id)); // allow a retry after a failed download
+  chunks.delete(id);
+  chunks.set(id, request);
+  if (chunks.size > maxChunks) chunks.delete(chunks.keys().next().value);
+  return request;
 };
 const isOn = group => document.querySelector(`[data-group="${group}"]`).checked;
 const activeIn = year => index.borders.filter(b => b.from <= year && year <= b.to);
@@ -243,7 +272,10 @@ async function shapesOf(active) {
   const ids = [...new Set(active.map(b => b.chunk))];
   const loaded = new Map(await Promise.all(ids.map(async id => [id, await loadChunk(id)])));
   // A land under an overlord has more than one shape: see Dependencies.cs.
-  return (b, part) => loaded.get(b.chunk)[part === undefined ? b.id : `${b.id}-${part}`];
+  return (b, part) => {
+    const shape = loaded.get(b.chunk).get(part === undefined ? `${b.id}` : `${b.id}-${part}`);
+    return shape && unpack(shape);
+  };
 }
 
 let year = null;
