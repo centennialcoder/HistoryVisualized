@@ -146,6 +146,10 @@ const map = new maplibregl.Map({
     ],
   },
 });
+// MapLibre opens its box of credits at the start, which covers part of the map. The info button still opens it.
+const creditsBox = document.querySelector('.maplibregl-ctrl-attrib');
+creditsBox.classList.remove('maplibregl-compact-show');
+creditsBox.open = false;
 map.addControl(new maplibregl.NavigationControl(), 'top-right');
 map.addControl(new maplibregl.ScaleControl(), 'bottom-right');
 
@@ -262,7 +266,7 @@ async function showYear(newYear) {
   showLakes();
   const provincesShown = showProvinces().catch(error => console.error(error)); // the borders do not wait for it
   const key = active.map(b => b.id).join() + (isOn('dependents') ? ' told apart' : '');
-  if (key === shown) { await provincesShown; return mine === request; }
+  if (key === shown) { if (shownProvinces) await provincesShown; return mine === request; }
   const shapeOf = await shapesOf(active);
   if (mine !== request) return false;
   shown = key;
@@ -286,7 +290,7 @@ async function showYear(newYear) {
     type: 'Feature', geometry: { type: 'Point', coordinates: b.label },
     properties: { name: b.name, area: b.area },
   }))));
-  await provincesShown;
+  if (shownProvinces) await provincesShown; // so they keep up while playing, but their first download holds up nothing
   return mine === request;
 }
 
@@ -312,8 +316,9 @@ const provinceChunk = (id, of) => {
   return provinceChunks.get(id);
 };
 let shownProvinces = '';
+let provincesMayLoad = false; // the start turns this on once the map is drawn
 async function showProvinces() {
-  if (!isOn('provinces')) return;
+  if (!isOn('provinces') || !provincesMayLoad) return;
   const list = await loadProvinces(), wanted = year;
   const active = list.provinces.filter(p => p.from <= wanted && wanted <= p.to);
   const key = active.map(p => p.id).join();
@@ -752,6 +757,11 @@ map.addImage('capital', drawIcon(5), { pixelRatio: 2 });
 for (const box of document.querySelectorAll('[data-group]')) setGroup(box.dataset.group, box.checked);
 setOpacity($('opacity').value / 100);
 await showYear(parseYear(hash.get('year') ?? '') ?? 1500);
+// The provinces are a large download, so they come after the map. The time limit is for slow connections and for a map that is already playing.
+Promise.race([new Promise(resolve => map.once('idle', resolve)), new Promise(resolve => setTimeout(resolve, 5000))]).then(() => {
+  provincesMayLoad = true;
+  return showProvinces();
+}).catch(error => console.error(error));
 
 /** For the later video export: draws one exact year and camera, and resolves when the frame is complete. */
 window.atlas = {
@@ -760,7 +770,9 @@ window.atlas = {
     stop();
     if (camera) map.jumpTo(camera);
     const idle = new Promise(resolve => map.once('idle', resolve));
+    provincesMayLoad = true;
     await showYear(frameYear);
+    await showProvinces();
     map.triggerRepaint();
     await idle;
   },
