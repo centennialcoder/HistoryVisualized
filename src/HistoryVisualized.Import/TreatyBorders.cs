@@ -49,7 +49,15 @@ public static class TreatyBorders
     public sealed record State(string Name, int From, int To, Geometry Geometry, IReadOnlySet<string>? Members = null);
     /// <param name="Index">The state it comes from, or -1 for one that is not in the source at this time.</param>
     /// <param name="Treaties">Null where nothing changed.</param>
-    public sealed record Piece(int Index, string Name, int From, int To, Geometry Geometry, int[]? Treaties, double AddedKm2);
+    public sealed record Piece(int Index, string Name, int From, int To, Geometry Geometry, int[]? Treaties, double AddedKm2)
+    {
+        /// <summary>The OpenHistoricalMap relations that its shape was made from, if any.</summary>
+        public long[] Detailed { get; init; } = [];
+        /// <summary>The address of the old atlas from which a part of its shape was drawn by hand, if any.</summary>
+        public string? Drawn { get; init; }
+        /// <summary>Whether a part of its shape is a province of today.</summary>
+        public bool Provinces { get; init; }
+    }
 
     private sealed record Area(string Key, Geometry Geometry, Lazy<double> LandKm2);
 

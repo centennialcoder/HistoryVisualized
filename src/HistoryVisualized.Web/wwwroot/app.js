@@ -11,15 +11,28 @@ const getJson = async url => {
 };
 const collection = features => ({ type: 'FeatureCollection', features });
 
-const [index, detail, sources, cityCredits, cityData, lakeYears] = await Promise.all(
-  ['data/borders/index.json', 'data/ohm/index.json', 'data/sources.json', 'data/ohm/city-credits.json', 'data/cities/places.json', 'data/base/lake-years.json'].map(getJson));
+const [index, sources, cityCredits, cityData, lakeYears] = await Promise.all(
+  ['data/borders/index.json', 'data/sources.json', 'data/cities/credits.json', 'data/cities/places.json', 'data/base/lake-years.json'].map(getJson));
 const sourceById = new Map(sources.map(s => [s.id, s]));
-const changeYears = [...new Set([...index.changeYears, ...detail.changeYears])].sort((a, b) => a - b);
+const { changeYears } = index;
 
-// Both sources use the same fields from here on. 'kind' is country, territory (a member state) or umbrella.
-for (const b of index.borders) Object.assign(b, { key: `c${b.id}`, folder: 'borders', kind: b.umbrella ? 'umbrella' : 'country' });
-for (const b of detail.borders) Object.assign(b, { key: `o${b.id}`, folder: 'ohm' });
-const borderByKey = new Map([...index.borders, ...detail.borders].map(b => [b.key, b]));
+// The color of Austria and its lands already shows how far it reached. The source's outline of it still has the borders that data/added-shapes.csv corrects.
+// The empire of the Carolingians ended in 888. The source keeps its name for France and its neighbors until 989.
+index.borders = index.borders.filter(b => !(b.umbrella && b.from >= 888 && b.to <= 989 && b.name.endsWith('Carolingian Empire')));
+index.borders = index.borders.filter(b => !(b.umbrella && (b.name === 'Austria' && b.from >= 1459
+  || / subject to Holy Roman Empire$/.test(b.name)
+  || /^(French (First Republic|Directory|Consulate)|First French Empire)$/.test(b.name) && b.to <= 1814 || /^(Spanish|Portuguese) Empire$/.test(b.name) && b.from >= 1809 && b.to <= 1813)));
+for (const b of index.borders) Object.assign(b, { kind: b.umbrella ? 'umbrella' : 'country', outline: b.umbrella && hasOutline(b) });
+const borderById = new Map(index.borders.map(b => [b.id, b]));
+
+/** Some outlines of empires are not drawn, because the colors and bands of the lands show the same more exactly. */
+function hasOutline(b) {
+  if (/^(Holy Roman Empire|East Francia)$/.test(b.name)) return b.to > 1648; // until then the color shows its extent
+  // France's lands show their king by a band, and the source's line is about 25 km off.
+  if (/^(Carolingian Empire|(.* nominally subject to )?Kingdom of France)$/.test(b.name) && b.from >= 922 && b.to <= 1313) return false;
+  // The same rough line, between kingdoms of their own.
+  return !(/^((.* nominally subject to )?Carolingian Empire)$/.test(b.name) && b.from >= 850 && b.to <= 921);
+}
 
 const scale = makeScale(index.firstYear, index.lastYear);
 
@@ -66,24 +79,34 @@ const map = new maplibregl.Map({
       'river-names': geo('river-names'),
       'modern-cities': geo('modern-cities'),
       borders: { type: 'geojson', data: collection([]) },
-      detail: { type: 'geojson', data: collection([]) },
+      bands: { type: 'geojson', data: collection([]) }, // lands under an overlord, with shapes that end at the shore
+      merged: { type: 'geojson', data: collection([]) }, // borders to paint over when those lands are not told apart
       cities: { type: 'geojson', data: 'data/cities/others.json' },
       'major-cities': { type: 'geojson', data: collection([]) },
       names: { type: 'geojson', data: collection([]) },
+      provinces: { type: 'geojson', data: collection([]) },
+      'province-names': { type: 'geojson', data: collection([]) },
     },
     layers: [
       { id: 'background', type: 'background', paint: { 'background-color': '#9db8cc' } },
       { id: 'relief', type: 'raster', source: 'relief' },
-      // Fills are solid and the relief is laid over them. That way detailed borders fully cover the rough ones below.
+      // Fills are solid and the relief is laid over them.
       { id: 'umbrella-fill', type: 'fill', source: 'borders', filter: ['==', ['get', 'kind'], 'umbrella'], paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.33, 'fill-antialias': false } },
       { id: 'polity-fill', type: 'fill', source: 'borders', filter: ['==', ['get', 'kind'], 'country'], layout: { 'fill-sort-key': ['-', 0, ['get', 'area']] }, paint: { 'fill-color': ['get', 'color'], 'fill-antialias': false } },
+      // The band lies just inside the border. Zoomed far out, and for a land too small for it on the screen, a thin dashed border replaces it.
+      { id: 'dependent-band', type: 'line', source: 'bands',
+        filter: ['all', ['>=', ['get', 'area'], ['step', ['zoom'], 1e9, 3, 15000, 4, 5200, 5, 1900, 6, 700, 7, 200, 8, 70]]],
+        layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'band'], 'line-dasharray': [2.5, 1.2],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2.1, 4, 4.2, 8, 7.8], 'line-offset': ['interpolate', ['linear'], ['zoom'], 1, 1.4, 4, 2.8, 8, 5.2] } },
+      // Below the borders of the countries, which are thicker and black.
+      { id: 'province-line', type: 'line', source: 'provinces', minzoom: 2.5, layout: { 'line-join': 'round', visibility: 'none' },
+        paint: { 'line-color': '#2b2320', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 2.5, 0.45, 5, 0.75], 'line-width': ['interpolate', ['linear'], ['zoom'], 2.5, 0.5, 5, 1, 8, 1.7] } },
       { id: 'polity-line', type: 'line', source: 'borders', filter: ['==', ['get', 'kind'], 'country'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#000000', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.7, 4, 1.4, 8, 2.6] } },
+      { id: 'merged-line', type: 'line', source: 'merged', layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.6, 4, 3, 8, 5] } },
+      { id: 'dependent-line', type: 'line', source: 'bands',
+        filter: ['all', ['<', ['get', 'area'], ['step', ['zoom'], 1e9, 3, 15000, 4, 5200, 5, 1900, 6, 700, 7, 200, 8, 70]]],
+        layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'band'], 'line-dasharray': [2.5, 1.2], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 4, 1.8, 8, 2.8] } },
       { id: 'umbrella-line', type: 'line', source: 'borders', filter: ['all', ['==', ['get', 'kind'], 'umbrella'], ['get', 'outline']], layout: { 'line-join': 'round' }, paint: { 'line-color': '#6b0014', 'line-dasharray': [3, 2], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 4, 2, 8, 3.2] } },
-      { id: 'detail-fill', type: 'fill', source: 'detail', filter: ['==', ['get', 'kind'], 'country'], layout: { 'fill-sort-key': ['-', 0, ['get', 'area']] }, paint: { 'fill-color': ['get', 'color'], 'fill-antialias': false } },
-      { id: 'detail-line', type: 'line', source: 'detail', filter: ['==', ['get', 'kind'], 'country'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#000000', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.7, 4, 1.4, 8, 2.6] } },
-      { id: 'territory-fill', type: 'fill', source: 'detail', filter: ['==', ['get', 'kind'], 'territory'], layout: { 'fill-sort-key': ['-', 0, ['get', 'area']] }, paint: { 'fill-color': ['get', 'color'], 'fill-antialias': false } },
-      { id: 'territory-line', type: 'line', source: 'detail', filter: ['==', ['get', 'kind'], 'territory'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#000000', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.3, 5, 0.9, 8, 1.8] } },
-      { id: 'detail-umbrella-line', type: 'line', source: 'detail', filter: ['==', ['get', 'kind'], 'umbrella'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#6b0014', 'line-dasharray': [3, 2], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 4, 2, 8, 3.2] } },
       // The border shapes have rough coasts, so the sea is drawn over them to give a true coastline.
       ...byDetail('ocean', 'ocean', { type: 'fill', paint: { 'fill-color': '#9db8cc' } }),
       // Laid over land and sea alike, so the slider shows the mountains and the sea floor. The picture has no lakes, so they go on top.
@@ -106,6 +129,12 @@ const map = new maplibregl.Map({
           'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 8, ['case', ['<=', ['get', 'rank'], 5], 14.5, 12]] },
         paint: { 'text-color': '#1d4f74', 'text-halo-color': 'rgba(255,255,255,0.75)', 'text-halo-width': 1.3 } },
       cityLayer('major-cities', ['all', ['<=', ['get', 'minZoom'], ['zoom']], ['!', ['get', 'top']]]),
+      // A name shows once its province is large enough on the screen. The names of countries come first.
+      { id: 'province-names', type: 'symbol', source: 'province-names', minzoom: 3,
+        filter: ['>=', ['get', 'area'], ['step', ['zoom'], 90000, 4, 25000, 5, 7000, 6, 2000, 7, 500, 8, 0]],
+        layout: { visibility: 'none', 'text-field': ['get', 'name'], 'text-font': ['Segoe UI Italic'], 'text-max-width': 7, 'text-padding': 3, 'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.8,
+          'symbol-sort-key': ['-', 0, ['get', 'area']], 'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10.5, 8, 14] },
+        paint: { 'text-color': '#3b2f28', 'text-halo-color': 'rgba(255,250,240,0.8)', 'text-halo-width': 1.4 } },
       { id: 'names', type: 'symbol', source: 'names',
         layout: { 'text-field': ['get', 'name'], 'text-font': localFont, 'text-max-width': 7, 'text-padding': 3, 'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.8, 'symbol-sort-key': ['-', 0, ['get', 'area']],
           'text-size': ['interpolate', ['linear'], ['zoom'],
@@ -170,90 +199,47 @@ function showLakes() {
 
 // ---- Borders for a year ----
 
+/**
+ * The numbers of states change with every import. If the files were replaced after this page loaded the index, a shape would get
+ * the name and color of another state, so the page reloads. It waits, because the import may still be writing, and gives up after 5 times in a row.
+ */
+let reloading = false; // one reload per page, however many chunks are from another import
+function sameImport(chunk, of = index) {
+  if (chunk.import === of.import) return chunk;
+  if (reloading) return new Promise(() => {});
+  const last = JSON.parse(sessionStorage.getItem('reloads') ?? '{"at":0,"count":0}');
+  const count = Date.now() - last.at < 60_000 ? last.count + 1 : 1;
+  if (count > 5) throw new Error('The map data was replaced');
+  reloading = true;
+  sessionStorage.setItem('reloads', JSON.stringify({ at: Date.now(), count }));
+  setTimeout(() => location.reload(), 3000);
+  return new Promise(() => {}); // never shows the mixed-up shapes
+}
 const chunks = new Map();
-const loadChunk = id => { // id such as "ohm/3"
+const loadChunk = id => {
   if (!chunks.has(id)) {
-    const request = getJson(`data/${id}.json`);
+    const request = getJson(`data/borders/${id}.json`).then(sameImport);
     request.catch(() => chunks.delete(id)); // allow a retry after a failed download
     chunks.set(id, request);
   }
   return chunks.get(id);
 };
-const chunkOf = b => `${b.folder}/${b.chunk}`;
 const isOn = group => document.querySelector(`[data-group="${group}"]`).checked;
-const activeIn = year => [...index.borders, ...(isOn('detail') ? detail.borders : [])].filter(b => b.from <= year && year <= b.to);
+const activeIn = year => index.borders.filter(b => b.from <= year && year <= b.to);
+const statusOf = b => index.dependencies[b.dependency]; // undefined for an independent state
+const looksLikeOverlord = b => !!statusOf(b) && !['tributary', 'fief', 'imperial state'].includes(statusOf(b).class);
+/** After 1648 a member of the Holy Roman Empire has its own color and no band. The outline shows that it belongs to the Empire. */
+const hasBand = b => !!statusOf(b) && statusOf(b).class !== 'imperial state';
+/** A tributary or a fief keeps its own color. Any other land under an overlord has the overlord's, and its own color goes into the band. */
+const colorOf = b => looksLikeOverlord(b) ? statusOf(b).color : b.color;
+const bandOf = b => looksLikeOverlord(b) ? b.color : statusOf(b).color;
 
-function insideRing([x, y], ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [ax, ay] = ring[i], [bx, by] = ring[j];
-    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
-  }
-  return inside;
-}
-const boxOf = geometry => {
-  const box = [180, 90, -180, -90];
-  for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
-    for (const [x, y] of polygon[0]) {
-      box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y);
-      box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y);
-    }
-  return box;
-};
-const covers = (b, geometry, [x, y]) => (b.box ??= boxOf(geometry))[0] <= x && x <= b.box[2] && b.box[1] <= y && y <= b.box[3]
-  && (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).some(polygon => insideRing([x, y], polygon[0]) && !polygon.slice(1).some(hole => insideRing([x, y], hole)));
-
-
-/**
- * OpenHistoricalMap gives member states of the Holy Roman Empire and provinces of a kingdom the same level.
- * Outside the empire, a territory inside a much larger state is taken to be a province and is left out.
- */
-function withoutProvinces(active, shapeOf) {
-  const isEmpire = b => b.kind === 'umbrella' && b.name === 'Holy Roman Empire';
-  const empires = active.filter(isEmpire), countries = active.filter(b => b.kind === 'country');
-  const isProvince = t => countries.some(c => c.area > 3 * t.area && covers(c, shapeOf(c), t.label)
-    && (c.folder === 'ohm' || !empires.some(e => covers(e, shapeOf(e), t.label))));
-  return active.filter(b => b.kind !== 'territory' || !isProvince(b));
-}
-
-/**
- * Where both sources outline the same empire, only one outline is drawn. Cliopatria's is kept while Cliopatria also colors the
- * empire as one state, so the line follows the color. Otherwise the detailed one is kept: Cliopatria's then covers only minor states.
- */
-function oneOutline(active) {
-  const names = (folder, kind) => new Set(active.filter(b => b.folder === folder && b.kind === kind).map(b => b.name));
-  const colored = names('borders', 'country'), rough = names('borders', 'umbrella');
-  const kept = active.filter(b => !(b.folder === 'ohm' && b.kind === 'umbrella' && colored.has(b.name) && rough.has(b.name)));
-  const detailed = new Set(kept.filter(b => b.folder === 'ohm' && b.kind === 'umbrella').map(b => b.name));
-  for (const b of kept) b.outline = b.folder === 'ohm' || !detailed.has(b.name);
-  return kept;
-}
-
-const empireNames = new Set(detail.borders.filter(b => b.kind === 'umbrella').map(b => b.name));
-
-/** The point of an empire that is farthest from its edges and from the detailed states drawn over it. */
-function clearSpot(empire, shape, isCovered) {
-  if (!isCovered(empire.label)) return empire.label;
-  const [west, south, east, north] = boxOf(shape), size = 24, narrow = Math.cos((south + north) / 2 * Math.PI / 180);
-  const clear = [], blocked = [];
-  for (let i = -1; i <= size; i++) for (let j = -1; j <= size; j++) {
-    const point = [west + (i + 0.5) / size * (east - west), south + (j + 0.5) / size * (north - south)];
-    (covers(empire, shape, point) && !isCovered(point) ? clear : blocked).push(point);
-  }
-  let best = empire.label, most = 0;
-  for (const p of clear) {
-    const room = Math.min(...blocked.map(q => Math.hypot((p[0] - q[0]) * narrow, p[1] - q[1])));
-    if (room > most) [best, most] = [p, room];
-  }
-  return best;
-}
-
-/** The borders drawn in a year, out of the active ones, and a function that gives their shapes. */
-async function drawn(active) {
-  const ids = [...new Set(active.map(chunkOf))];
+/** Loads the shapes of the borders, and returns a function that gives them. */
+async function shapesOf(active) {
+  const ids = [...new Set(active.map(b => b.chunk))];
   const loaded = new Map(await Promise.all(ids.map(async id => [id, await loadChunk(id)])));
-  const shapeOf = b => loaded.get(chunkOf(b))[b.id];
-  return { shapeOf, pick: () => oneOutline(withoutProvinces(active, shapeOf)) };
+  // A land under an overlord has more than one shape: see Dependencies.cs.
+  return (b, part) => loaded.get(b.chunk)[part === undefined ? b.id : `${b.id}-${part}`];
 }
 
 let year = null;
@@ -271,37 +257,75 @@ async function showYear(newYear) {
   saveView();
 
   if (popup?.year !== year && popup?.hasCity) popup.remove(); // it gave the population of another year
-  let active = activeIn(year);
+  const active = activeIn(year);
   showCities();
   showLakes();
-  const key = active.map(b => b.key).join();
-  if (key === shown) return true;
-  const { shapeOf, pick } = await drawn(active);
+  const provincesShown = showProvinces().catch(error => console.error(error)); // the borders do not wait for it
+  const key = active.map(b => b.id).join() + (isOn('dependents') ? ' told apart' : '');
+  if (key === shown) { await provincesShown; return mine === request; }
+  const shapeOf = await shapesOf(active);
   if (mine !== request) return false;
   shown = key;
   popup?.remove(); // it described borders that are no longer shown
-  active = pick();
-  const features = folder => collection(active.filter(b => b.folder === folder).map(b => ({
-    type: 'Feature', geometry: shapeOf(b), properties: { key: b.key, color: b.color, kind: b.kind, area: b.area, outline: b.outline },
-  })));
-  map.getSource('borders').setData(features('borders'));
-  map.getSource('detail').setData(features('ohm'));
+  map.getSource('borders').setData(collection(active.map(b => ({
+    type: 'Feature', geometry: shapeOf(b), properties: { id: b.id, color: colorOf(b), kind: b.kind, area: b.area, outline: b.outline },
+  }))));
+  const under = active.filter(hasBand), apart = isOn('dependents');
+  map.getSource('bands').setData(collection(!apart ? [] : under.map(b => ({
+    type: 'Feature', geometry: shapeOf(b, 'shore'), properties: { band: bandOf(b), area: b.area },
+  }))));
+  map.getSource('merged').setData(collection(apart ? [] : under.filter(looksLikeOverlord).flatMap(b => active.map(other => shapeOf(b, other.id)).filter(Boolean)
+    .map(geometry => ({ type: 'Feature', geometry, properties: { color: colorOf(b) } })))));
 
-  // One label per state: skip rough borders hidden under detailed ones, and umbrellas named like a member.
-  // An empire keeps its name, because the detailed states over it are its members.
-  const detailed = active.filter(b => b.folder === 'ohm');
-  const cover = detailed.filter(b => b.kind !== 'umbrella');
+  // One label per state: skip umbrellas named like a member.
   const members = new Set(active.filter(b => b.kind !== 'umbrella').map(b => b.name));
-  const detailedNames = new Set(detailed.map(b => b.name));
-  const isCovered = point => cover.some(d => covers(d, shapeOf(d), point));
-  const labeled = active.filter(b => b.folder === 'ohm'
-    ? b.kind !== 'umbrella' || !members.has(b.name)
-    : !detailedNames.has(b.name) && !(b.kind === 'umbrella' && members.has(b.name)) && (empireNames.has(b.name) || !isCovered(b.label)));
+  // "Personal union of A with B" is a note for the popup. On the map A and B have their own names.
+  const isNote = b => b.kind === 'umbrella' && /^(Personal union of|Alliance between) | subject to /.test(b.name);
+  const labeled = active.filter(b => !isNote(b) && (apart || !looksLikeOverlord(b))).filter(b => b.kind !== 'umbrella' || !members.has(b.name));
   map.getSource('names').setData(collection(labeled.map(b => ({
-    type: 'Feature', geometry: { type: 'Point', coordinates: b.folder === 'borders' && empireNames.has(b.name) ? clearSpot(b, shapeOf(b), isCovered) : b.label },
+    type: 'Feature', geometry: { type: 'Point', coordinates: b.label },
     properties: { name: b.name, area: b.area },
   }))));
-  return true;
+  await provincesShown;
+  return mine === request;
+}
+
+// ---- Provinces for a year ----
+
+let provinces = null, provinceById = new Map(); // a promise, made when the layer is turned on for the first time
+const provinceChunks = new Map();
+const loadProvinces = () => {
+  provinces ??= getJson('data/provinces/index.json').then(p => {
+    provinceById = new Map(p.provinces.map(x => [x.id, x]));
+    addCredits(p.credits);
+    return p;
+  });
+  provinces.catch(() => provinces = null); // allow a retry after a failed download
+  return provinces;
+};
+const provinceChunk = (id, of) => {
+  if (!provinceChunks.has(id)) {
+    const chunk = getJson(`data/provinces/${id}.json`).then(c => sameImport(c, of));
+    provinceChunks.set(id, chunk);
+    chunk.catch(() => provinceChunks.delete(id));
+  }
+  return provinceChunks.get(id);
+};
+let shownProvinces = '';
+async function showProvinces() {
+  if (!isOn('provinces')) return;
+  const list = await loadProvinces(), wanted = year;
+  const active = list.provinces.filter(p => p.from <= wanted && wanted <= p.to);
+  const key = active.map(p => p.id).join();
+  if (key === shownProvinces) return;
+  const ids = [...new Set(active.map(p => p.chunk))];
+  const loaded = new Map(await Promise.all(ids.map(async id => [id, await provinceChunk(id, list)])));
+  if (wanted !== year) return; // a newer year is on its way
+  shownProvinces = key;
+  map.getSource('provinces').setData(collection(active.map(p => ({ type: 'Feature', geometry: loaded.get(p.chunk)[p.id], properties: {} }))));
+  map.getSource('province-names').setData(collection(active.map(p => ({
+    type: 'Feature', geometry: { type: 'Point', coordinates: p.label }, properties: { id: p.id, name: p.name, area: p.area },
+  }))));
 }
 
 // ---- Playback ----
@@ -327,7 +351,7 @@ async function play(direction) {
     if (!step) continue;
     owed -= step;
     const target = addYears(year, step * direction);
-    for (const b of activeIn(addYears(target, 50 * direction))) loadChunk(chunkOf(b)).catch(() => {});
+    for (const b of activeIn(addYears(target, 50 * direction))) loadChunk(b.chunk).catch(() => {});
     await showYear(target);
     if (year === index.firstYear && direction < 0 || year === index.lastYear && direction > 0) stop();
   }
@@ -372,14 +396,15 @@ for (const y of [-3400, -2000, -1000, -500, 1, 500, 1000, 1500, 1700, 1800, 1900
 
 const pair = id => [`${id}-50m`, `${id}-10m`];
 const groups = {
-  polities: ['polity-fill', 'polity-line', 'detail-fill', 'detail-line', 'territory-fill', 'territory-line'],
-  detail: [], // handled when the year is drawn, because labels and rough borders depend on it
-  names: ['names'], cities: ['cities', 'major-cities', 'top-cities'], umbrellas: ['umbrella-fill', 'umbrella-line', 'detail-umbrella-line'],
+  polities: ['polity-fill', 'dependent-band', 'polity-line', 'merged-line', 'dependent-line'],
+  provinces: ['province-line', 'province-names'],
+  dependents: [], // handled when the year is drawn, because colors and labels depend on it
+  names: ['names'], cities: ['cities', 'major-cities', 'top-cities'], umbrellas: ['umbrella-fill', 'umbrella-line'],
   rivers: [...pair('rivers'), 'river-names'], modernBorders: pair('modern-borders'), modernCities: ['modern-cities'],
 };
 const setGroup = (name, on) => {
   for (const id of groups[name]) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
-  if (name === 'detail' && year !== null) showYear(year);
+  if ((name === 'dependents' || name === 'provinces' && on) && year !== null) showYear(year);
 };
 const setOpacity = value => {
   map.setPaintProperty('relief-over', 'raster-opacity', 1 - value);
@@ -428,18 +453,17 @@ const describePlace = place => {
 };
 const describeBorder = b => {
   const parts = [element('h3', b.name)];
-  if (b.localName && b.localName !== b.name) parts.push(element('p', b.localName));
   parts.push(element('p', `These borders: ${formatYear(b.from)} to ${b.to === index.lastYear ? 'today' : formatYear(b.to)}`));
-  if (b.folder === 'borders' && b.to > index.sourceLastYear && year > index.sourceLastYear)
-    parts.push(element('p', `The source ends in ${index.sourceLastYear}. Later years assume no change.`, { className: 'upstream' }));
-  // Detailed borders of coastal states include territorial waters, so their area is not the land area.
-  if (b.folder === 'borders') parts.push(element('p', `${b.area.toLocaleString('en-US')} km²`));
-  if (b.wikipedia) {
-    // The detailed borders name the language first, as in "de:Hochstift Fulda", because some states have no English page.
-    const [, language, title] = b.folder === 'ohm' ? b.wikipedia.match(/^(\w+):(.+)$/) : [, 'en', b.wikipedia];
-    const text = language === 'en' ? 'Wikipedia' : `Wikipedia (in ${new Intl.DisplayNames(['en'], { type: 'language' }).of(language)})`;
-    parts.push(link(text, `https://${language}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`), element('p', ''));
+  const status = statusOf(b);
+  if (status) {
+    const kind = status.class[0].toUpperCase() + status.class.slice(1), start = status.overlord.replace(/^(?=(Holy Roman|Ottoman|British|Russian|Austrian|Roman|German) Empire|Roman Republic|Kingdom of|Angevin Empire|Muhammad|Khedivate|French (Third|Fourth|Fifth|First|Directory|Consulate)|First French|Second Spanish|Empire of|Commonwealth of|Second French|First Spanish|(Dutch|Batavian|Portuguese) Republic|Republic of|Netherlands|United States|Iberian Union|Estado Novo|Bourbon)/, 'the ');
+    parts.push(element('p', `${status.class === 'occupied' ? 'Occupied by' : `${kind} of`} ${start}, ${formatYear(status.from)} to ${formatYear(status.to)}`), element('p', `${status.note}. `, { className: 'upstream' }));
+    parts.at(-1).append(link(status.citation, status.url));
   }
+  if (b.to > index.sourceLastYear && year > index.sourceLastYear)
+    parts.push(element('p', `The source ends in ${index.sourceLastYear}. Later years assume no change.`, { className: 'upstream' }));
+  parts.push(element('p', `${b.area.toLocaleString('en-US')} km²`));
+  if (b.wikipedia) parts.push(link('Wikipedia', `https://en.wikipedia.org/wiki/${encodeURIComponent(b.wikipedia.replaceAll(' ', '_'))}`), element('p', ''));
   else if (/^Q\d+$/.test(b.wikidata)) parts.push(link('Wikidata', `https://www.wikidata.org/wiki/${b.wikidata}`), element('p', ''));
   for (const r of (b.rivers ?? []).map(i => index.rivers[i]).filter(r => r.from <= year && year <= r.to))
     parts.push(element('p', `River border, ${r.name}: `, { className: 'upstream' })), parts.at(-1).append(link(r.citation, r.url));
@@ -450,11 +474,22 @@ const describeBorder = b => {
     parts.push(line);
     if (year < 1890) parts.push(element('p', 'Treaties and laws set these lines. Much of this land was still held by Native nations.', { className: 'upstream' }));
   }
-  if (b.upstream?.length) {
-    const more = b.upstream.length > 3 ? ` and ${b.upstream.length - 3} more` : '';
-    parts.push(element('p', `Based on: ${b.upstream.slice(0, 3).map(i => detail.upstream[i]).join('; ')}${more}`, { className: 'upstream' }));
+  for (const s of (b.detailed ?? []).map(i => index.detailed[i]))
+    parts.push(element('p', 'Shape partly from OpenHistoricalMap: ', { className: 'upstream' })), parts.at(-1).append(link(s.name, `https://www.openhistoricalmap.org/${s.record}`), ` (${s.license})`);
+  if (b.drawn) {
+    parts.push(element('p', 'Shape partly drawn after ', { className: 'upstream' }));
+    parts.at(-1).append(link(sourceById.get(b.drawn).title, sourceById.get(b.drawn).url));
   }
+  if (b.provinces) parts.push(element('p', 'Shape partly from the provinces of today, after Natural Earth.', { className: 'upstream' }));
   return [...parts, sourceLine(b)];
+};
+
+const describeProvince = p => {
+  const parts = [element('h3', p.name), element('p', `Province or state: ${p.country}`), element('p', `${formatYear(p.from)} to ${p.to === index.lastYear ? 'today' : formatYear(p.to)}`)];
+  if (p.note) parts.push(element('p', `${p.note}.`, { className: 'upstream' }));
+  if (p.wikipedia) parts.push(link('Wikipedia', `https://en.wikipedia.org/wiki/${encodeURIComponent(p.wikipedia.replaceAll(' ', '_'))}`), element('p', ''));
+  if (p.url) parts.push(link(p.citation, p.url), element('p', ''));
+  return [...parts, sourceLine({ ...p, sourceVersion: sourceById.get(p.source).version })];
 };
 
 map.on('click', e => {
@@ -462,30 +497,38 @@ map.on('click', e => {
     const layers = ids.filter(id => map.getLayoutProperty(id, 'visibility') !== 'none');
     return layers.length ? map.queryRenderedFeatures(e.point, { layers }).map(f => f.properties) : [];
   };
-  const borders = ids => [...new Set(hits(ids).map(p => p.key))].map(key => borderByKey.get(key));
+  const borders = ids => [...new Set(hits(ids).map(p => p.id))].map(id => borderById.get(id));
   const major = hits(['top-cities', 'major-cities'])[0], city = major ?? hits(['cities'])[0];
-  // The first match is the one on top. Rough borders count only where no detailed one covers them.
-  const found = [borders(['territory-fill', 'detail-fill']), borders(['polity-fill', 'umbrella-fill'])].find(list => list.length) ?? [];
-  if (!city && !found.length) return;
+  let found = borders(['polity-fill', 'umbrella-fill']);
+  const states = new Set(found.filter(b => b.kind !== 'umbrella').map(b => b.name));
+  found = found.filter(b => b.kind !== 'umbrella' || !states.has(b.name)); // Netherlands, and the empire Netherlands
+  const province = city ? undefined : provinceById.get(hits(['province-names'])[0]?.id);
+  if (!city && !found.length && !province) return;
   const content = document.createElement('div');
-  content.append(...(major ? describePlace(placeById.get(major.id)) : city ? describeCity(city) : []), ...found.flatMap(describeBorder));
+  content.append(...(major ? describePlace(placeById.get(major.id)) : city ? describeCity(city) : province ? describeProvince(province) : []), ...found.flatMap(describeBorder));
   popup?.remove();
   popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
   Object.assign(popup, { year, hasCity: !!city });
 });
 
+let ohmCredits;
+const credited = new Set();
+/** Names more mappers in the window of sources, each of them once. */
+function addCredits(names) {
+  for (const name of names) if (!credited.has(name)) { credited.add(name); ohmCredits.append(element('li', name)); }
+}
 for (const s of sources) {
   const item = element('li', `${s.attribution}. `);
   item.append(link('Source', s.url), ' · ', link(`License (${s.license})`, s.licenseUrl));
-  const credits = [...new Set([...detail.credits, ...cityCredits])];
-  if (s.id === 'openhistoricalmap' && credits.length) {
+  if (s.id === 'openhistoricalmap') {
     item.append(element('p', 'Some of its border lines and cities are CC BY 4.0 (border lines simplified here), credited to:'));
     const list = document.createElement('ul');
-    list.append(...credits.map(c => element('li', c)));
     item.append(list);
+    ohmCredits = list;
   }
   $('sources').append(item);
 }
+addCredits([...index.detailedCredits, ...cityCredits]);
 $('credits').onclick = () => $('licenses').showModal();
 
 // ---- Legend of city sizes ----
@@ -507,20 +550,19 @@ $('sizeRows').append(...dotSizes.map((size, i) => {
 
 // ---- Search ----
 
-const kinds = { country: 'State', territory: 'Member state', umbrella: 'Empire or league', city: 'City', modern: 'Modern city' };
+const kinds = { country: 'State', umbrella: 'Empire or league', city: 'City', modern: 'Modern city' };
 
 /** All states by name, and all cities by place. The smaller cities are downloaded here, on the first search. */
 async function searchEntries() {
   const states = new Map();
-  for (const b of borderByKey.values()) {
+  for (const b of index.borders) {
     if (!states.has(b.name)) states.set(b.name, { kind: b.kind, name: b.name, names: [b.name, ...everydayNames(b.name)], borders: [], area: 0 });
     const state = states.get(b.name);
     if (b.kind !== 'umbrella') state.kind = b.kind;
     state.borders.push(b);
     state.area = Math.max(state.area, b.area);
-    // "de:Hochstift Fulda" and "Georgia (country)" are searched without the language and the note.
-    if (b.kind !== 'umbrella' && b.wikipedia) state.names.push(b.wikipedia.replace(/^\w{2,3}:/, '').replace(/ \(.*\)$/, ''));
-    if (b.localName) state.names.push(b.localName);
+    // "Georgia (country)" is searched without the note.
+    if (b.kind !== 'umbrella' && b.wikipedia) state.names.push(b.wikipedia.replace(/ \(.*\)$/, ''));
   }
   for (const s of states.values()) {
     s.borders.sort((a, b) => a.from - b.from);
@@ -574,21 +616,11 @@ async function goTo(entry) {
   const start = year;
   if (innerWidth <= 700) $('layers').open = false; // it covers most of a narrow map
   if (entry.borders) {
-    if (entry.borders.every(b => b.folder === 'ohm')) turnOn('detail');
-    const usable = entry.borders.filter(b => b.folder !== 'ohm' || isOn('detail'));
-    const now = usable.some(b => b.from <= start && start <= b.to);
-    // Provinces of a larger state are left out of the map. A few years are tried, because each may need a download.
-    let target, found = [], province = null;
-    for (const y of [...new Set([...now ? [start] : [], ...usable.map(b => b.from)])].slice(0, 4)) {
-      const { shapeOf, pick } = await drawn(activeIn(y));
-      if (mine !== findToken || year !== start) return; // the visitor has moved on
-      const named = list => list.filter(b => b.name === entry.name).map(b => ({ b, shape: shapeOf(b) }));
-      found = named(pick());
-      if (found.length) { target = y; break; }
-      province ??= { y, found: named(activeIn(y)) };
-    }
-    const hidden = !found.length;
-    if (hidden) ({ y: target, found } = province);
+    const target = entry.borders.some(b => b.from <= start && start <= b.to) ? start : entry.borders[0].from;
+    const now = entry.borders.filter(b => b.from <= target && target <= b.to);
+    const shapeOf = await shapesOf(now);
+    if (mine !== findToken || year !== start) return; // the visitor has moved on
+    const found = now.map(b => ({ b, shape: shapeOf(b) }));
     turnOn(found.some(f => f.b.kind !== 'umbrella') ? 'polities' : 'umbrellas');
     const points = found.flatMap(({ shape }) => (shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates).flatMap(polygon => polygon[0]));
     const { clientWidth: width, clientHeight: height } = map.getContainer();
@@ -596,13 +628,7 @@ async function goTo(entry) {
     const largest = found.reduce((a, f) => f.b.area > a.b.area ? f : a);
     const view = viewOf(points, { width: Math.max(width / 2, width - 2 * side), height: Math.max(height / 3, height - 2 * ($('controls').offsetHeight + 50)), screenHeight: height, fallback: largest.b.label, maxZoom: 9 });
     map.flyTo({ ...view, bearing: 0, pitch: 0 });
-    if (!await showYear(target) || !hidden || mine !== findToken) return;
-    const about = document.createElement('div');
-    about.append(...describeBorder(largest.b));
-    about.children[0].after(element('p', 'Not outlined on this map, because it was part of a larger state.'));
-    popup?.remove();
-    popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(largest.b.label).setDOMContent(about).addTo(map);
-    popup.year = year;
+    await showYear(target);
     return;
   }
   turnOn(entry.modern ? 'modernCities' : 'cities');
@@ -729,7 +755,7 @@ await showYear(parseYear(hash.get('year') ?? '') ?? 1500);
 
 /** For the later video export: draws one exact year and camera, and resolves when the frame is complete. */
 window.atlas = {
-  map, index, detail, showYear: jump, play, stop,
+  map, index, showYear: jump, play, stop,
   async renderFrame(frameYear, camera) {
     stop();
     if (camera) map.jumpTo(camera);

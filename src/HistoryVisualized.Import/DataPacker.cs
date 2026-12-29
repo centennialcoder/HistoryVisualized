@@ -10,7 +10,7 @@ public static class DataPacker
     // The map does not start, or shows gaps, without any one of these.
     private static readonly string[] Needed =
     [
-        "sources.json", "borders/index.json", "ohm/index.json", "ohm/city-credits.json", "cities/places.json",
+        "sources.json", "borders/index.json", "cities/credits.json", "cities/places.json", "provinces/index.json",
         "cities/others.json", "base/ocean-10m.json", "base/lake-years.json", "base/river-names.json", "relief/0/0/0.webp",
     ];
 
@@ -42,9 +42,10 @@ public static class DataPacker
             string Text(string name) => s.GetProperty(name).GetString()!;
             text.Append($"\n{Text("attribution")}.\n  Source: {Text("url")} (version: {Text("version")})\n  License: {Text("license")}, {Text("licenseUrl")}\n");
             if (Text("id") != Sources.OpenHistoricalMap.Id) continue;
-            using var borders = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(data, "ohm", "index.json")));
-            using var cities = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(data, "ohm", "city-credits.json")));
-            var credits = borders.RootElement.GetProperty("credits").EnumerateArray().Concat(cities.RootElement.EnumerateArray())
+            using var borders = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(data, "borders", "index.json")));
+            using var cities = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(data, "cities", "credits.json")));
+            using var provinces = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(data, "provinces", "index.json")));
+            var credits = borders.RootElement.GetProperty("detailedCredits").EnumerateArray().Concat(cities.RootElement.EnumerateArray()).Concat(provinces.RootElement.GetProperty("credits").EnumerateArray())
                 .Select(c => c.GetString()!).Distinct().ToList();
             if (credits.Count == 0) continue;
             text.Append("  Some of its border lines and cities are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/,\n  border lines simplified here), credited to:\n");

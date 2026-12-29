@@ -36,8 +36,8 @@ dotnet run --project src/HistoryVisualized.Web
 - .NET 11.0.0 itself sometimes stops the import with `Internal CLR error (0x80131506)`. The old map files are then still in place. Run the command again.
 - `commons` looks up the license of every Wikimedia map that OpenHistoricalMap cites. Maps that have not been looked up are refused.
 - `wikidata` looks up capitals and city populations.
-- `wikipedia` looks up the Wikipedia page of each state in OpenHistoricalMap.
-- After changing the importer, only the fifth command is needed. It can rerun a single part: add `-- borders`, `-- cities`, `-- base` or `-- relief`.
+- `wikipedia` looks up the Wikipedia page of each state in OpenHistoricalMap. The popups of the provinces link to them.
+- After changing the importer, only the fifth command is needed. It can rerun a single part: add `-- borders`, `-- cities`, `-- base`, `-- relief` or `-- provinces`. The provinces take 2 minutes and use the finished borders, so they are also made after every import of the borders.
 - OpenHistoricalMap and Wikidata change daily, so the result differs a little from the ready-made data. For a newer snapshot,
   delete `data/raw/openhistoricalmap` and run all the commands again.
 
@@ -121,6 +121,29 @@ are moved onto its exact course from Natural Earth. The popup of a moved border 
 To add a river, add a line and run the `borders` step. The import stops if a line has no source, or if its points are not on one connected river.
 Only add rivers where Cliopatria's border really is close by. Borders in North America since 1783 have their own lists, described next.
 
+## Countries and their vassals
+
+- `data/countries.csv` lists the states that are one country under several governments, so they share a color. `shown as` replaces a name on the map, and `color` sets a color by hand. With a plus in front, the colors of other countries stay as they are. Use two pluses for a land that is only in `added-shapes.csv`: then it does not count as a neighbor either.
+- `data/dependencies.csv` lists the lands under an overlord: `vassal`, `tributary`, `fief`, `mandate`, `protectorate`, `colony`, `dominion`, `occupied`, `member` (of the Holy Roman Empire until 1648) or `imperial state` (after it), with years and a source. The import stops if a line has
+  no source or fits no land on the map, and prints the years in which the land has no shape.
+- `data/added-shapes.csv` gives a land a shape in years when Cliopatria has none, and takes it from the states in `taken from`. A shape is a state in a year (`Principality of Wallachia 1771`),
+  a box of west, south, east and north (`in 20 0 38.9 22`), or a state inside a box. Parts are joined by ` + ` and ` - `. The import stops if the land already has a shape then, or if those states do not hold it.
+  With an empty `taken from`, the land gets only the part of the shape that no other land holds.
+  A `+` in front of the land adds the shape to what the land already has. `ohm:Kingdom of Hungary 1700` borrows a shape from OpenHistoricalMap, which is finer than Cliopatria. That is the only way its borders get onto the map. Its credits go along by themselves.
+  `drawn:Rome -500` takes a shape from `data/drawn-shapes.csv`. `ne:US-VA` is a state or province of today from Natural Earth, by its ISO 3166-2 code. The land `nobody` only takes land away. `outline:Holy Roman Empire` gives the part of a state inside the outline of the Empire. Lines are applied from top to bottom.
+- `data/drawn-shapes.csv` holds shapes traced by hand from an old atlas, as points of longitude and latitude, each with its source. They may reach out to sea, because the sea covers them.
+
+## Provinces and states
+
+`data/provinces.csv` lists the provinces of the layer "Provinces and states", with their years and a source. The shape is written as in `added-shapes.csv`. More is possible here:
+
+- The name `*` with a shape such as `ne:BR` stands for all provinces of today's Brazil. A province with a line of its own is left out of it.
+- `ohm:Raetia`, without a year, takes every record of that name from OpenHistoricalMap, with its own years. `*` with `ohm:` takes all provinces that it has.
+- A minus in front of a name leaves that one out of `ohm:`. The note says why.
+- `within` names the states that a province can belong to. If it is empty, the state that holds most of it counts.
+
+A province shows only while it lies inside a country and is not a land of its own on the map.
+
 ## North America by treaty
 
 Cliopatria draws the land that each power settled or controlled, so forts appear as small lozenges and unsettled land stays blank.
@@ -155,12 +178,6 @@ The same goes for Puerto Rico, Guam, the Philippines, Cuba and Hawaii around 189
 - **Left as Cliopatria draws them:** all years before 1783, the Arctic islands before 1881, Alaska before 1825, and Mexico except for its gaps.
 
 The import stops if the lines do not close, or if they enclose an area that has no name.
-
-## States that both sources know
-
-OpenHistoricalMap's detailed borders are drawn over Cliopatria's rough ones. Where the rough version of the same state sticks out in a
-strip up to 25 km wide, the strip goes to the rough neighbor beside it (`TwinFitter.cs`). Wider areas stay, because only Cliopatria may have them.
-A record is split into several where this applies to only some of its years.
 
 ## City tables
 
@@ -200,9 +217,11 @@ The code is MIT licensed. The map data keeps its own license:
 | Data | License | Use |
 |---|---|---|
 | [Cliopatria 0.2.2](https://github.com/Seshat-Global-History-Databank/cliopatria) | CC BY 4.0 (credit required) | Historical borders |
-| [OpenHistoricalMap](https://www.openhistoricalmap.org/copyright) | CC0, some lines CC BY 4.0 | Finer borders in central Europe, historical cities worldwide |
+| [OpenHistoricalMap](https://www.openhistoricalmap.org/copyright) | CC0, some lines CC BY 4.0 | Finer shapes for borders and provinces in and around central Europe, historical cities worldwide |
 | [Treaty borders](data/treaties), our own list | CC0 | Borders of the United States, Canada and their neighbors since 1783 |
 | [USGS Watershed Boundary Dataset](https://www.usgs.gov/national-hydrography/watershed-boundary-dataset) | Public domain | The Continental Divide and other watersheds that treaties named |
+| [Historical Atlas](https://maps.lib.utexas.edu/maps/historical/history_shepherd_1911.html), William R. Shepherd, 1911 | Public domain | Rome and its neighbors before 338 BCE |
+| [Atlas of the Historical Geography of the Holy Land](https://archive.org/details/atlasofhistorica00smit), G. A. Smith and J. G. Bartholomew, 1915 | Public domain | Herod's kingdom and its successors, 36 BCE to 92 CE |
 | [ETOPO 2022](https://doi.org/10.25921/fd45-gt74), NOAA | CC0 | Heights, for the watershed of Hudson Bay |
 | [European urban population](https://doi.org/10.17026/DANS-XZY-U62Q), Eltjo Buringh | CC0 | Populations of 2,261 European cities, 700 to 2000 |
 | US census, from the [Census Bureau](https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html) and [Stanford's compilation](https://github.com/cestastanford/historical-us-city-populations) | Public domain | Populations of US cities, 1790 to 2024 |
@@ -211,13 +230,13 @@ The code is MIT licensed. The map data keeps its own license:
 | [Old year-books](data/populations/yearbooks.csv), our own list | CC0 | City sizes around 1900 and 1925, each with the book it comes from |
 | [Cited city sizes](data/populations/cited.csv), our own list | CC0 | Populations of major cities outside Europe, and of ancient Rome, each with the work it comes from |
 | [Wikidata](https://www.wikidata.org/) | CC0 | Capitals, other populations and English city names |
-| [Natural Earth 5.1.2](https://www.naturalearthdata.com/) | Public domain | Relief, coasts, rivers, modern borders, state lines and cities |
+| [Natural Earth 5.1.2](https://www.naturalearthdata.com/) | Public domain | Relief, coasts, rivers, modern borders, provinces and states of today, and cities |
 
 Every imported border and city records its source, version and license. The importer refuses sources whose
 license is not on the allowed list in `Provenance.cs`, which keeps GPL, share-alike and noncommercial data out.
 OpenHistoricalMap has no single license, so each border line and city is checked by its own tags. Data tagged
 share-alike, or copied from OpenStreetMap without a license tag, is refused. So is anything traced from a
-Wikimedia Commons map that is not public domain, CC0 or CC BY 4.0 (see `data/commons-licenses.json`). One bad line refuses the whole border, and
-the Cliopatria border shows there instead. Made-up test cities are left out too. `data/ohm/refused.json` and `refused-cities.json` list what was refused and why.
+Wikimedia Commons map that is not public domain, CC0 or CC BY 4.0 (see `data/commons-licenses.json`). One bad line refuses the whole border, so
+`added-shapes.csv` cannot use it. Made-up test cities are left out too. `refused.json` in `data/borders`, `data/cities` and `data/provinces` lists what was refused and why.
 
 Videos made with this map need the credits from the "Sources and licenses" window in their description.

@@ -149,6 +149,8 @@ public static class TreatyZones
     public static Geometry And(Geometry a, Geometry b) => Common(OnGrid(a), OnGrid(b));
     /// <summary>What two shapes that are already on the grid have in common.</summary>
     public static Geometry Common(Geometry a, Geometry b) => Shapes.Areas(OverlayNG.Overlay(a, b, NetTopologySuite.Operation.Overlay.SpatialFunction.Intersection, Grid));
+    /// <summary>What is left of a shape without another, when both are already on the grid.</summary>
+    public static Geometry Without(Geometry a, Geometry b) => Shapes.Areas(OverlayNG.Overlay(a, b, NetTopologySuite.Operation.Overlay.SpatialFunction.Difference, Grid));
     public static Geometry OnGrid(Geometry g) => g.IsEmpty ? g : GeometryFixer.Fix(GeometryPrecisionReducer.ReducePointwise(g, Grid));
     public static IEnumerable<Polygon> Parts(Geometry g) => Enumerable.Range(0, g.NumGeometries).Select(g.GetGeometryN).OfType<Polygon>().Where(p => !p.IsEmpty);
 

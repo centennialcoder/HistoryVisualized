@@ -19,7 +19,14 @@ public static class Palette
         return [.. colors];
     }
 
-    public static string[] Assign(int keyCount, IReadOnlyList<Area> areas, double margin = 0.5)
+    /// <summary>The least difference between a land and its overlord, so that a band in one color shows on the other.</summary>
+    public const double Apart = 130;
+
+    /// <param name="given">Colors chosen by hand.</param>
+    /// <param name="pairs">Lands and their overlords. A land too close to its overlord's color gets another one, and nobody else changes.</param>
+    /// <param name="late">Colors chosen by hand that do not change those of the neighbors.</param>
+    public static string[] Assign(int keyCount, IReadOnlyList<Area> areas, IReadOnlyDictionary<int, string>? given = null,
+        IReadOnlyCollection<(int Land, int Overlord)>? pairs = null, double margin = 0.5, IReadOnlyDictionary<int, string>? late = null)
     {
         // For each key: its neighbors, and for how many years they were neighbors.
         var neighbors = new Dictionary<int, double>[keyCount];
@@ -42,24 +49,38 @@ public static class Palette
         }
 
         var rgb = Colors.Select(Parse).ToArray();
-        var chosen = Enumerable.Repeat(-1, keyCount).ToArray();
-        foreach (int key in Enumerable.Range(0, keyCount).OrderByDescending(k => weight[k]).ThenBy(k => k))
+        var chosen = new (int R, int G, int B)?[keyCount];
+        foreach (var (key, color) in given ?? new Dictionary<int, string>()) chosen[key] = Parse(color);
+        foreach (int key in Enumerable.Range(0, keyCount).Where(k => chosen[k] is null).OrderByDescending(k => weight[k]).ThenBy(k => k)) chosen[key] = Best(key, rgb);
+        foreach (var (key, color) in late ?? new Dictionary<int, string>()) chosen[key] = Parse(color);
+        // An overlord can be a vassal itself, as Egypt was. When it gets another color, its own lands are looked at again.
+        var overlords = (pairs ?? []).ToLookup(p => p.Land, p => p.Overlord);
+        bool Close(int land, (int R, int G, int B) color) => overlords[land].Any(o => Distance(chosen[o]!.Value, color) < Apart);
+        for (int round = 0; overlords.Select(l => l.Key).Where(land => Close(land, chosen[land]!.Value)).ToList() is { Count: > 0 } close; round++)
+            foreach (int land in close)
+            {
+                var free = rgb.Where(c => !Close(land, c)).ToArray();
+                if (given?.ContainsKey(land) == true || late?.ContainsKey(land) == true || free.Length == 0 || round == 20) throw new InvalidDataException($"The color {given?.GetValueOrDefault(land) ?? late?.GetValueOrDefault(land) ?? "of a land"} is too close to that of an overlord.");
+                chosen[land] = Best(land, free);
+            }
+        return chosen.Select(c => $"#{c!.Value.R:x2}{c.Value.G:x2}{c.Value.B:x2}").ToArray();
+
+        (int R, int G, int B) Best(int key, (int R, int G, int B)[] rgb)
         {
             // Lowest total closeness to the neighbors that already have a color.
             var cost = new double[rgb.Length];
             foreach (var (n, years) in neighbors[key])
-                if (chosen[n] >= 0)
+                if (chosen[n] is { } theirs)
                     for (int c = 0; c < rgb.Length; c++)
-                        cost[c] += Math.Sqrt(years) / (1 + Math.Pow(Distance(rgb[c], rgb[chosen[n]]) / 25, 2));
+                        cost[c] += Math.Sqrt(years) / (1 + Math.Pow(Distance(rgb[c], theirs) / 25, 2));
             int start = key * 11 % rgb.Length, best = start;
             for (int k = 1; k < rgb.Length; k++)
             {
                 int c = (start + k) % rgb.Length;
                 if (cost[c] < cost[best]) best = c;
             }
-            chosen[key] = best;
+            return rgb[best];
         }
-        return chosen.Select(c => Colors[c]).ToArray();
     }
 
     private static double Distance((int R, int G, int B) a, (int R, int G, int B) b) =>

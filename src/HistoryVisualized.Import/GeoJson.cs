@@ -69,6 +69,12 @@ public static class GeoJson
         writer.WriteString("type", geometry.GeometryType);
         writer.WritePropertyName("coordinates");
         if (geometry is Point) Position(geometry.Coordinate);
+        else if (geometry is MultiLineString lines)
+        {
+            writer.WriteStartArray();
+            foreach (var line in lines.Geometries.Cast<LineString>()) Ring(line);
+            writer.WriteEndArray();
+        }
         else
         {
             writer.WriteStartArray();

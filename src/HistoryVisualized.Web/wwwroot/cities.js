@@ -1,11 +1,13 @@
 // Works out which cities matter most in a year. Each place has dated city records, population figures and capital roles.
 
 const censuses = ['us-census', 'canada-census'];
+const recent = 1990;
 const active = (list, year) => list.filter(x => x.from <= year && year <= x.to);
 
 /**
  * Population in a year. Fills in between two figures up to 100 years apart, and holds a single figure for 25 years, or for
- * less than ten before a first one: a town missing from the census before was still small. A figure of 0 means that the town was no longer separate.
+ * less than ten before a first one: a town missing from the census before was still small.
+ * A last figure from 1990 or later holds until today, because Buringh's list ends in 2000. A figure of 0 means that the town was no longer separate.
  */
 export function estimate(figures, year) {
   const after = figures.findIndex(f => f[0] >= year);
@@ -17,7 +19,7 @@ export function estimate(figures, year) {
     const t = (year - a[0]) / (b[0] - a[0]); // cities grow by a rate, not by a fixed number
     return { people: Math.round(a[1] * (b[1] / a[1]) ** t), estimated: true, years: [a[0], b[0]], source: a[3], citation: a[4] };
   }
-  const near = [a, b].filter(f => f && Math.abs(f[0] - year) <= (f === b && !a && censuses.includes(f[3]) ? 9 : 25)).sort((x, y) => Math.abs(x[0] - year) - Math.abs(y[0] - year))[0];
+  const near = !b && a?.[0] >= recent ? a : [a, b].filter(f => f && Math.abs(f[0] - year) <= (f === b && !a && censuses.includes(f[3]) ? 9 : 25)).sort((x, y) => Math.abs(x[0] - year) - Math.abs(y[0] - year))[0];
   return near ? { people: near[1], estimated: true, years: [near[0]], source: near[3], citation: near[4] } : null;
 }
 

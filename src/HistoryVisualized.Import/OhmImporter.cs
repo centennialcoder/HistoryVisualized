@@ -4,18 +4,12 @@ using NetTopologySuite.Simplify;
 
 namespace HistoryVisualized.Import;
 
-public sealed record OhmBorder(
-    int Id, string Name, string LocalName, int From, int To, string Kind, string Color, double[] Label, double[] Box,
-    double Area, string Wikipedia, string Wikidata, int Chunk, string Record, int[] Upstream,
-    string Source, string SourceVersion, string License);
-
 /// <summary>
 /// Imports borders and cities from OpenHistoricalMap. Every line of a border must pass the license check;
-/// otherwise the whole border is refused and the coarser Cliopatria border stays visible.
+/// otherwise the whole border is refused. The borders are not a layer of the map: data/added-shapes.csv takes single shapes from them.
 /// </summary>
 public static class OhmImporter
 {
-    private const int ChunkSize = 20, Decimals = 3;
     private const double Tolerance = 0.002; // about 200 m, less than a pixel when Switzerland fills the window
     private const int LastTerritoryYear = 1805; // the Holy Roman Empire ended in 1806; later level 3-4 units are provinces
 
@@ -31,14 +25,14 @@ public static class OhmImporter
     private sealed record Way(Coordinate[] Line, Coordinate[] Full, string? License, string? Refusal, string[] Sources, string Credit);
 
     public static (List<Shape> Shapes, List<Refusal> Refused, string Version) ReadBorders(
-        string path, CommonsLicenses commons, int firstYear, int lastYear)
+        string path, CommonsLicenses commons, int firstYear, int lastYear, bool provinces = false)
     {
         using var doc = JsonDocument.Parse(File.ReadAllBytes(path));
         var elements = doc.RootElement.GetProperty("elements").EnumerateArray().ToLookup(e => e.GetProperty("type").GetString());
         var ways = elements["way"].AsParallel().Select(e => ReadWay(e, commons)).ToDictionary(w => w.Id, w => w.Way);
 
         var results = elements["relation"].AsParallel().AsOrdered()
-            .Select(r => ReadRelation(r, ways, commons, firstYear, lastYear)).ToList();
+            .Select(r => ReadRelation(r, ways, commons, firstYear, lastYear, provinces)).ToList();
         var shapes = results.Where(r => r.Shape is not null).Select(r => r.Shape!).ToList();
         return (TrimOverlaps(shapes), results.Where(r => r.Refusal is not null).Select(r => r.Refusal!).ToList(), Version(doc));
     }
@@ -72,7 +66,7 @@ public static class OhmImporter
     }
 
     private static (Shape? Shape, Refusal? Refusal) ReadRelation(
-        JsonElement e, Dictionary<long, Way> ways, CommonsLicenses commons, int firstYear, int lastYear)
+        JsonElement e, Dictionary<long, Way> ways, CommonsLicenses commons, int firstYear, int lastYear, bool provinces)
     {
         var tags = Tags(e);
         long id = e.GetProperty("id").GetInt64();
@@ -84,10 +78,11 @@ public static class OhmImporter
             (null, new Refusal($"relation/{id}", name, start ?? "", end ?? "", reason));
 
         bool country = tags["admin_level"] == "2";
-        if (!country && (AdministrativeTypes.Contains(type) || name.EndsWith(" Circle"))) return (null, null); // not a state
+        if (country && provinces) return (null, null);
+        if (!country && !provinces && (AdministrativeTypes.Contains(type) || name.EndsWith(" Circle"))) return (null, null); // not a state
         if (name == "" || !OhmDate.IsValid(start) || end is not null && !OhmDate.IsValid(end)) return Refuse("no usable name or date");
         int from = Math.Max(firstYear, OhmDate.FirstYear(start!));
-        int to = OhmDate.LastYear(end, country ? lastYear : LastTerritoryYear);
+        int to = OhmDate.LastYear(end, country || provinces ? lastYear : LastTerritoryYear);
         if (from > to) return (null, null); // outside the shown period, or did not exist on any 1 July
 
         var (license, refusal) = OhmLicense.Resolve(tags, commons);
@@ -146,53 +141,6 @@ public static class OhmImporter
     public static (string Wikipedia, string Wikidata) Links(string wikidata, IReadOnlyDictionary<string, string> pages) =>
         pages.GetValueOrDefault(wikidata, "") is var page && page == Wikidata.Person ? ("", "") : (page, wikidata);
 
-    /// <summary>Writes the border index and geometry, and returns the credits that CC BY lines require.</summary>
-    public static void WriteBorders(
-        List<Shape> shapes, List<Refusal> refused, string version, string[] colors, IReadOnlyDictionary<string, string> pages, string output)
-    {
-        var source = Sources.OpenHistoricalMap;
-        Sources.Require(source);
-        Directory.CreateDirectory(output);
-        var upstream = shapes.SelectMany(s => s.Upstream).Distinct().Order().ToList();
-        var upstreamIndex = upstream.Select((s, i) => (s, i)).ToDictionary(x => x.s, x => x.i);
-        var borders = shapes.AsParallel().AsOrdered().Select((s, i) =>
-        {
-            var label = GeoJson.LabelPoint(s.Geometry);
-            var box = s.Geometry.EnvelopeInternal;
-            var (wikipedia, wikidata) = Links(s.Wikidata, pages);
-            return new OhmBorder(i, s.Name, s.LocalName, s.From, s.To, s.Kind, colors[i],
-                [Math.Round(label.X, 3), Math.Round(label.Y, 3)],
-                [Math.Round(box.MinX, 3), Math.Round(box.MinY, 3), Math.Round(box.MaxX, 3), Math.Round(box.MaxY, 3)],
-                Math.Round(Rings.SquareKilometers(s.Geometry), 1), wikipedia, wikidata, i / ChunkSize, $"relation/{s.Relation}",
-                s.Upstream.Select(u => upstreamIndex[u]).ToArray(), source.Id, version, s.License);
-        }).ToArray();
-
-        int chunks = (shapes.Count + ChunkSize - 1) / ChunkSize;
-        Parallel.For(0, chunks, c =>
-        {
-            using var file = File.Create(Path.Combine(output, $"{c}.json"));
-            using var w = new Utf8JsonWriter(file);
-            w.WriteStartObject();
-            for (int i = c * ChunkSize; i < Math.Min(shapes.Count, (c + 1) * ChunkSize); i++)
-            {
-                w.WritePropertyName(i.ToString());
-                GeoJson.Write(w, shapes[i].Geometry, Decimals);
-            }
-            w.WriteEndObject();
-        });
-        Save(Path.Combine(output, "index.json"), new
-        {
-            ChangeYears = Timeline.ChangeYears(shapes.Select(s => (s.From, s.To))),
-            Upstream = upstream,
-            Credits = shapes.SelectMany(s => s.Credits).Distinct().Order(),
-            Borders = borders,
-        });
-        Save(Path.Combine(output, "refused.json"), refused);
-        Console.WriteLine($"openhistoricalmap borders: {shapes.Count} imported ({string.Join(", ", shapes.GroupBy(s => s.Kind).Select(g => $"{g.Count()} {g.Key}"))}; "
-            + $"{string.Join(", ", shapes.GroupBy(s => s.License).Select(g => $"{g.Count()} {g.Key}"))}), {refused.Count} refused");
-        foreach (var g in refused.GroupBy(r => r.Reason).OrderByDescending(g => g.Count())) Console.WriteLine($"  {g.Count()} refused: {g.Key}");
-    }
-
     /// <summary>
     /// OpenHistoricalMap's volunteers try things out with made-up cities, mostly on the empty ice sheet in the middle of Greenland.
     /// </summary>
@@ -238,8 +186,8 @@ public static class OhmImporter
                 upstream, credit, record, version, license!));
         }
         Directory.CreateDirectory(output);
-        Save(Path.Combine(output, "city-credits.json"), cities.Select(c => c.Credit).Where(c => c != "").Distinct().Order(StringComparer.Ordinal));
-        Save(Path.Combine(output, "refused-cities.json"), refused);
+        Save(Path.Combine(output, "credits.json"), cities.Select(c => c.Credit).Where(c => c != "").Distinct().Order(StringComparer.Ordinal));
+        Save(Path.Combine(output, "refused.json"), refused);
         Console.WriteLine($"openhistoricalmap cities: {cities.Count} imported, {refused.Count} refused");
         foreach (var g in refused.GroupBy(r => r.Reason).OrderByDescending(g => g.Count())) Console.WriteLine($"  {g.Count()} refused: {g.Key}");
         if (noRoman.Count > 0) Console.WriteLine($"  WARNING: add a Roman spelling to data/roman-names.csv for: {string.Join(", ", noRoman)}");

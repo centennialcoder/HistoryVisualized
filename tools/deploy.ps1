@@ -9,7 +9,7 @@ $root = Split-Path $PSScriptRoot
 $site = Join-Path $root 'src\HistoryVisualized.Web\wwwroot'
 
 # The map data is not in git, so a fresh clone would publish an empty globe.
-foreach ($file in 'data\borders\index.json', 'data\ohm\index.json', 'data\cities\places.json', 'data\base\ocean-10m.json', 'data\base\lake-years.json', 'data\base\river-names.json',
+foreach ($file in 'data\borders\index.json', 'data\cities\credits.json', 'data\cities\places.json', 'data\provinces\index.json', 'data\base\ocean-10m.json', 'data\base\lake-years.json', 'data\base\river-names.json',
     'data\relief\0\0\0.webp', 'data\sources.json') {
     if (-not (Test-Path (Join-Path $site $file))) { throw "Missing $file. Get the map data first (see README.md)." }
 }

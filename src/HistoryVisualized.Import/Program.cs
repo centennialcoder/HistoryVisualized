@@ -3,6 +3,7 @@ using System.Text.Json;
 using HistoryVisualized.Import;
 
 // Usage: HistoryVisualized.Import [borders] [cities] [base] [relief]   (no names = everything)
+//        HistoryVisualized.Import provinces (the layer of provinces, after borders. With no names it comes last)
 //        HistoryVisualized.Import commons   (after fetching new OpenHistoricalMap data: looks up the maps it cites)
 //        HistoryVisualized.Import wikidata  (looks up capitals and city populations; needed once, and after new data)
 //        HistoryVisualized.Import wikipedia (after fetching new OpenHistoricalMap data: looks up the pages of its states)
@@ -51,10 +52,11 @@ if (args is ["wikidata"])
     return 0;
 }
 
+const string Provinces = "provinces";
 var steps = new Dictionary<string, Action>
 {
     ["borders"] = () => BorderImporter.Run(cliopatria,
-        Path.Combine(ohm, "central-europe.json"), CommonsLicenses.Load(commonsFile), pagesFile,
+        Path.Combine(ohm, "central-europe.json"), Path.Combine(root, "data", "countries.csv"), Path.Combine(root, "data", "dependencies.csv"), Path.Combine(root, "data", "added-shapes.csv"), Path.Combine(root, "data", "drawn-shapes.csv"), CommonsLicenses.Load(commonsFile),
         Path.Combine(raw, "natural-earth", "ne_10m_ocean.geojson"), Path.Combine(raw, "natural-earth", "ne_10m_lakes.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_lakes_historic.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_admin_0_boundary_lines_land.geojson"),
@@ -64,23 +66,26 @@ var steps = new Dictionary<string, Action>
             Path.Combine(raw, "natural-earth", "ne_10m_rivers_lake_centerlines.geojson"), Path.Combine(raw, "natural-earth", "ne_10m_rivers_north_america.geojson"),
             Path.Combine(raw, "usgs", "wbd-regions.geojson"), Path.Combine(raw, "usgs", "wbd-st-john.geojson"), Path.Combine(treaties, "hudson-bay.geojson")),
         Path.Combine(treaties, "treaties.csv"), Path.Combine(treaties, "owners.csv"), Path.Combine(treaties, "states.csv"),
-        Path.Combine(data, "borders"), Path.Combine(data, "ohm")),
+        Path.Combine(data, "borders")),
     ["cities"] = () => CityImporter.Run(ohm, cliopatria, Path.Combine(raw, "buringh", "european-urban-population.tab"),
         Path.Combine(root, "data", "buringh-corrections.csv"), Path.Combine(root, "data", "populations"),
         Path.Combine(treaties, "capitals.csv"), wikidataFile, Path.Combine(raw, "natural-earth", "ne_10m_admin_0_countries.geojson"),
         Path.Combine(root, "data", "roman-names.csv"), Path.Combine(root, "data", "native-names.csv"),
-        CommonsLicenses.Load(commonsFile), Path.Combine(data, "cities"), Path.Combine(data, "ohm"), Timeline.FirstShown, Timeline.LastShown),
+        CommonsLicenses.Load(commonsFile), Path.Combine(data, "cities"), Timeline.FirstShown, Timeline.LastShown),
     ["base"] = () => BaseImporter.Run(Path.Combine(raw, "natural-earth"), Path.Combine(root, "data", "reservoirs.csv"), Path.Combine(data, "base")),
     ["relief"] = () => ReliefTiler.Run(Path.Combine(raw, "natural-earth", "NE2_HR_LC_SR_W", "NE2_HR_LC_SR_W.tif"), Path.Combine(data, "relief")),
 };
-if (args.FirstOrDefault(a => !steps.ContainsKey(a)) is { } unknown)
+if (args.FirstOrDefault(a => a != Provinces && !steps.ContainsKey(a)) is { } unknown)
 {
-    Console.Error.WriteLine($"Unknown step '{unknown}'. Choose from: {string.Join(", ", steps.Keys)}");
+    Console.Error.WriteLine($"Unknown step '{unknown}'. Choose from: {string.Join(", ", steps.Keys.Append(Provinces))}");
     return 1;
 }
 var clock = Stopwatch.StartNew();
 Directory.CreateDirectory(data);
 File.WriteAllBytes(Path.Combine(data, "sources.json"), JsonSerializer.SerializeToUtf8Bytes(Sources.All, BorderImporter.Json));
-Parallel.ForEach(args.Length > 0 ? args.Distinct() : steps.Keys, name => steps[name]());
+Parallel.ForEach(args.Length > 0 ? args.Distinct().Where(a => a != Provinces) : steps.Keys, name => steps[name]());
+if (args.Length == 0 || args.Contains(Provinces) || args.Contains("borders")) // it reads the finished borders
+    HistoryVisualized.Import.Provinces.Run(Path.Combine(root, "data", "provinces.csv"), Path.Combine(data, "borders"), Path.Combine(ohm, "central-europe.json"),
+        Path.Combine(raw, "natural-earth", "ne_10m_admin_1_states_provinces.geojson"), CommonsLicenses.Load(commonsFile), pagesFile, Path.Combine(data, "provinces"));
 Console.WriteLine($"done in {clock.Elapsed.TotalSeconds:F1} s");
 return 0;

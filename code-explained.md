@@ -40,26 +40,27 @@ CC0, public domain and CC BY 4.0. `Sources.Require` stops the import if a source
 
 ## The importer
 
-`Program.cs` is the starting point. With no arguments it runs these four steps at the same time:
+`Program.cs` is the starting point. With no arguments it runs the first four of these steps at the same time, and then the last:
 
 | Step | Code | Result in `wwwroot/data` |
 |---|---|---|
-| `borders` | `BorderImporter.cs`, `OhmImporter.cs` | `borders/`, `ohm/` |
-| `cities` | `CityImporter.cs`, `CityTables.cs` | `cities/`, and city credits in `ohm/` |
+| `borders` | `BorderImporter.cs`, `OhmImporter.cs` | `borders/` |
+| `cities` | `CityImporter.cs`, `CityTables.cs` | `cities/` |
 | `base` | `BaseImporter.cs`, `OceanCutter.cs`, `RiverLabels.cs` | `base/`: sea, lakes, rivers, modern borders and cities |
 | `relief` | `ReliefTiler.cs` | `relief/`: the shaded background, cut into image tiles |
+| `provinces` | `Provinces.cs` | `provinces/`: the borders inside a country. It reads the finished borders, so it also runs after `borders` |
 
 Four more commands are run separately:
 
 - `commons` looks up the license of each Wikimedia map that OpenHistoricalMap cites.
 - `wikidata` looks up capitals and city populations.
-- `wikipedia` looks up the Wikipedia page of each state in OHM: English, or else German, Italian or French.
+- `wikipedia` looks up the Wikipedia page of each state in OHM: English, or else German, Italian or French. The popups of the provinces link to them.
 - `pack` zips the finished map files together with their credits.
 
 ### Borders, step by step
 
-There are two border sources. **Cliopatria** covers the whole world but is rough. **OpenHistoricalMap** (OHM) is much finer, and is imported
-for central Europe only. `BorderImporter.Run` does the following:
+There is one set of borders, made from two sources. **Cliopatria** covers the whole world but is rough. **OpenHistoricalMap** (OHM) is much finer, and is
+downloaded for central Europe only. Its shapes are used only where a line of `data/added-shapes.csv` asks for one. `BorderImporter.Run` does the following:
 
 1. **Read Cliopatria.** Some records are groups, such as "(Holy Roman Empire)". If their members are on the map at the same time,
    the group becomes an *umbrella*, drawn as a dashed outline.
@@ -67,11 +68,12 @@ for central Europe only. `BorderImporter.Run` does the following:
 3. **Move borders onto rivers that used to be borders** (`RiverBorders.cs`).
 4. **Align with modern borders** (`BorderSnapper.cs`).
 5. **Extend to the coast** (`CoastFitter.cs`).
-6. **Read the OHM borders** (`OhmImporter.cs`).
-7. **Choose colors** (`Palette.cs`).
-8. **Clean up states that both sources have** (`TwinFitter.cs`).
-9. **Give North America to the states that held it by treaty** (`TreatyZones.cs`, `TreatyBorders.cs`).
-10. **Write the files.**
+6. **Read the OHM borders** (`OhmImporter.cs`), to take shapes from in step 9.
+7. **Choose colors** (`Palette.cs`), one for each country in `data/countries.csv` whatever its government.
+8. **Give North America to the states that held it by treaty** (`TreatyZones.cs`, `TreatyBorders.cs`).
+9. **Correct shapes, and fill in lands that the source leaves out in some years** (`AddedShapes.cs`), from `data/added-shapes.csv`.
+10. **Mark the lands under an overlord** (`Dependencies.cs`), from `data/dependencies.csv`.
+11. **Write the files.**
 
 Steps 3, 4, 5, 8 and 9 improve the rough outlines. They never change the downloaded files.
 
@@ -109,14 +111,6 @@ The world is handled in squares of 5 degrees, because shapes on a globe can only
 `DatedLakes.cs` does the same once more for the old shore of the Aral Sea, only for records that start before 1987.
 Later records get the dried seabed, split along Natural Earth's modern border: each part goes to the state that holds most of the shore around it.
 
-#### States in both sources: `TwinFitter`
-
-The detailed OHM border is drawn on top of the rough one, so the rough one can stick out as a strip. Strips up to 25 km wide go to the
-rough neighbor beside them. Wider areas stay, because they may be land that only Cliopatria has, such as colonies.
-
-If this applies to only some of a record's years, the record is split. That is why there are more records on the map than
-in Cliopatria.
-
 #### North America by treaty: `TreatyZones` and `TreatyBorders`
 
 `TreatyZones` draws the lines of `data/treaties/lines.csv` over North America. Together they cut the land into about 40 zones, such as
@@ -133,25 +127,62 @@ the land of their members. Colonies that Cliopatria lacks come from `states.csv`
 #### Reading OpenHistoricalMap: `OhmImporter`
 
 In OHM, a border is a set of separate lines. `Rings.cs` joins them end to end into closed outlines. If a line is missing, the
-whole border is refused, because guessing would be wrong, and the Cliopatria border shows there instead.
+whole border is refused, because guessing would be wrong.
 
 `OhmLicense.cs` checks the license of the border and of each of its lines. One line with an unsuitable license refuses the
-whole border. The reasons are saved in `ohm/refused.json`.
+whole border. The reasons are saved in `borders/refused.json`.
 
 `OhmDate.cs` turns full dates into years. The map shows each year as it stood on 1 July, so a border that changed in March
 1815 already shows its new shape in 1815.
 
 #### Colors: `Palette`
 
-Each state keeps one color for its whole history, in both sources. There are 28 colors for far more states, so colors repeat. Starting with the
-largest states, each one gets the color that differs most from states nearby at the same time.
+Each country keeps one color for its whole history. `data/countries.csv` says which states are the same country under another
+government or name, such as the French monarchy, republics and empires. Britain, France and the United States have a color chosen by hand there.
+There are 28 colors for far more states, so colors repeat. Starting with the largest states, each one gets the color that differs most from states
+nearby at the same time. The states of OHM count as neighbors too, although they are not drawn: without them, the colors of the whole map would change. A land too close to the color of its overlord then gets another one, so its band can be seen. This repeats until nothing changes, because an overlord can be a vassal itself, as Egypt was.
+
+#### Lands missing in some years: `AddedShapes`
+
+Cliopatria gives Wallachia to Russia while Russian troops were there, and shows Egypt from 1885 on only as part of British Africa. `data/added-shapes.csv` brings such lands back
+with a shape from another year. The new land is the part of that shape that the listed states hold, so its other neighbors do not change.
+A line can also borrow a shape from OpenHistoricalMap, or add land to a state that is already there. Hungary from 1547 on is made that way: its outline is
+borrowed, but only the land that Austria holds in Cliopatria at the time goes into it, so the front with the Ottomans still moves.
+
+Where neither source is right, a line takes a shape from `data/drawn-shapes.csv` instead. Early Rome is made that way, because Cliopatria's Rome lay beside the city until 338 BCE. So is Herod's kingdom.
+The popup then names the atlas.
+
+The British colonies in America and Australia are inside one large shape in Cliopatria. Their borders are those of the states of today (`ne:US-VA` for Virginia), cut to the land that Britain held in that year.
+A province from Natural Earth ends at the beach, so `AddedShapes.ReadProvinces` lets it reach out to sea like the other shapes.
+
+#### Vassals and other lands under an overlord: `Dependencies`
+
+`data/dependencies.csv` lists who was under whom, in which years, and as what. The importer cuts a land's record where its status changes.
+A vassal has its overlord's color and a dashed band in its own. A tributary or a fief of France has its own color and a band in its overlord's.
+A member of the Holy Roman Empire is drawn like a vassal until 1648. From 1649 it is an `imperial state`, with its own color and no band, inside the dashed outline.
+`Outlines.cs` makes that outline out of the members, so it follows the borders on the map. For states that are only partly inside, such as Prussia, `added-shapes.csv` has a line that starts with `outline:`.
+The class `occupied` is for a land that kept its own government under foreign troops. It looks like a vassal, but the popup says "Occupied by".
+A chunk holds two more kinds of shapes for these lands. `12-shore` is record 12 without the sea, because the sea would cover a band along the coast.
+`12-34` is the border between 12 and 34, which have the same overlord or are vassal and overlord. The page paints over it when the "Vassals and autonomous lands" layer is off.
 
 #### The files it writes
 
 - `index.json` holds everything except the shapes: name, years, color, label position, area, source and license.
-- `0.json`, `1.json` and so on (called *chunks*) hold the shapes. A chunk has 120 records for Cliopatria and 20 for OHM, in order of start year.
+- `0.json`, `1.json` and so on (called *chunks*) hold the shapes. A chunk has 120 records, in order of start year.
 
 The page loads the index once, and loads a chunk only when it needs one of its shapes.
+Index and chunks carry the same `import` stamp. The numbers of states change with every import, so if the stamps differ, the page reloads instead of
+giving a shape the name of another state.
+
+### Provinces and states: `Provinces`
+
+`data/provinces.csv` lists the provinces. For each one, `Fit` goes through the years and finds the country that holds most of it.
+It leaves out years in which the map has the province as a land of its own, or no country holds half of it.
+
+Only the inside borders are written. `Inner` takes the outline of the province and cuts off what lies within 0.2 degrees of the country's border,
+because two sources never agree exactly and the border would be drawn twice. A short straight piece then joins the line to the border.
+
+`Tiles` cuts the lands into squares of five degrees. Squares with the same content are one object, so a change in Siberia costs nothing in Poland.
 
 ### Cities, step by step
 
@@ -196,18 +227,18 @@ There is no framework and no build step. The browser runs these files as they ar
 The map is a stack of layers. The order matters, because later layers cover earlier ones:
 
 1. Relief picture
-2. Cliopatria's umbrellas and states
-3. OHM's states, then their territories
-4. The sea
-5. The relief picture again, partly see-through
-6. Lakes and rivers
-7. Modern borders and cities, if turned on
-8. River, city and state names. Where they collide, cities and states win
+2. Umbrellas and states, with the bands of lands under an overlord, and the thin lines of provinces if turned on
+3. The sea
+4. The relief picture again, partly see-through
+5. Lakes and rivers
+6. Modern borders and cities, if turned on
+7. River, city and state names. Where they collide, cities and states win
 
-Where both sources outline the same empire, `oneOutline` in `app.js` picks one: Cliopatria's while Cliopatria also colors the empire
-as one state, and otherwise OHM's. `clearSpot` moves the empire's name to where no detailed state covers it.
+The provinces are off at first, and their files are loaded when the layer is turned on for the first time.
 
-State colors are solid, so detailed borders fully hide the rough ones below. The second relief picture brings the mountains and the sea floor back on top.
+`hasOutline` in `app.js` leaves out the outlines of empires that only repeat what the colors and bands show, such as that of the Holy Roman Empire until 1648.
+
+State colors are solid. The second relief picture brings the mountains and the sea floor back on top.
 The "Color strength" slider changes how see-through that picture is. It shows no lakes, so lakes lie above it, tinted to match the sea.
 
 River names run along the rivers. MapLibre drops a name where its line bends too sharply, and real rivers wiggle almost everywhere, so
@@ -225,8 +256,7 @@ Everything goes through this one function: the slider, the buttons, playback and
 3. Stops if the borders are the same as those already on the map.
 4. Loads the chunks it does not have yet.
 5. Stops if a newer year was asked for in the meantime. Without this, a slow download could overwrite a later year.
-6. Leaves out OHM territories that are only provinces of a larger state (`withoutProvinces`).
-7. Gives the shapes to MapLibre, with one name label per state.
+6. Gives the shapes to MapLibre, with one name label per state.
 
 ### Playback: `play`
 
@@ -239,7 +269,7 @@ Each city gets a score: its population in that year, multiplied if it is a capit
 states always come first. A city's place in the ranking decides from which zoom level it shows. Large cities (`largeZoom`) show by zoom 5 whatever
 their place: those above 100,000 people since 1900, and above 20,000 before. The dot sizes in `sizeLimits` also fill the "City sizes" window.
 
-Between two population figures up to 100 years apart, `estimate` assumes steady percentage growth. A single figure counts for 25 years. The popup
+Between two population figures up to 100 years apart, `estimate` assumes steady percentage growth. A single figure counts for 25 years, and a last one from 1990 or later until today. The popup
 says when a number is an estimate.
 
 ### The address bar and `window.atlas`
@@ -266,14 +296,17 @@ Great Lakes. It is skipped if there is no map data. After changing the importer,
 | How a city name is spelled | `data/roman-names.csv` and `data/native-names.csv` |
 | Rivers that used to be borders | `data/river-borders.csv` (each line needs a citation) |
 | Borders in North America since 1783 | `data/treaties` (see the README) |
-| The Wikipedia page of a detailed state | `data/wikipedia-pages.json` (the `wikipedia` command writes it anew) |
 | Which licenses are allowed | `Allowed` in `Provenance.cs`, and `Known` in `OhmLicense.cs` |
 | The years of a reservoir | `data/reservoirs.csv` (each line needs a source; read by `Reservoirs.cs`) |
 | The name written along a river | `Better` in `RiverNames.cs` |
 | A lake that changed | `Periods` in `DatedLakes.cs` (the old outline must be in Natural Earth's historic lakes) |
-| How far borders may move | The constants at the top of `BorderSnapper.cs`, `CoastFitter.cs` and `TwinFitter.cs` |
-| The colors of states | `Palette.Build` |
-| The region with detailed borders | The OpenHistoricalMap query in `tools/fetch-data.ps1` |
+| How far borders may move | The constants at the top of `BorderSnapper.cs` and `CoastFitter.cs` |
+| The colors of states, and which states are one country | `data/countries.csv`, and `Palette.Build` for the automatic ones |
+| The shape of a land in years when the source has none | `data/added-shapes.csv` |
+| A shape traced from an old atlas | `data/drawn-shapes.csv` (each needs a source) |
+| Who was a vassal, a tributary or a colony of whom | `data/dependencies.csv` (each line needs a source) |
+| Provinces and states, and their years | `data/provinces.csv` (each line needs a source; see the README) |
+| The region where OHM has shapes to borrow | The OpenHistoricalMap query in `tools/fetch-data.ps1` |
 | How the map looks | The `layers` list in `app.js` |
 | Which cities show first | `citiesFor` in `cities.js` |
 | Everyday names in the search, such as "France" for the French Fifth Republic | `everyday` in `search.js` |
@@ -282,7 +315,7 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 
 ## Known limits
 
-- Borders on rivers that are no longer borders are as rough as Cliopatria, unless OHM covers them or the river is in `river-borders.csv`.
+- Borders on rivers that are no longer borders are as rough as Cliopatria, unless `added-shapes.csv` borrows the shape from OHM or the river is in `river-borders.csv`.
 - At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
 - Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
 - Reservoirs appear at full size in one year. Some small ones that Natural Earth does not mark as reservoirs show in every year.
@@ -293,4 +326,8 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
   worked out from heights. Along the surveyed border of Labrador it is usually about 5 km off.
 - New Brunswick has its border of 1851 with Quebec, Labrador its border of 1927 and Alaska its border of 1903 in all earlier years too. The neutral ground at the Sabine River (1806 to 1821) is not shown.
 - The Stikine Territory (1862 to 1863), the North Shore coast that belonged to Newfoundland from 1809 to 1825, and the Red River Colony are not shown.
+- US states, Canadian provinces and other provinces from Natural Earth have their borders of today in all their years. Territories before statehood are not shown.
+- Ontario and Quebec have one shape from 1867 to 1911, although they grew in 1889 and 1898. The Northwest Territories show from 1912 on.
+- The provinces of the Roman East have the shapes of the kingdoms before them, and one shape for all their years. The provinces after Diocletian's reform are missing.
+- For most countries outside Europe and North America, the provinces are those of Natural Earth's 2022 state. They start in 2022, or in the year of the last change that `provinces.csv` names.
 - After 2024 the borders are assumed, not known.

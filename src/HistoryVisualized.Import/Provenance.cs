@@ -16,13 +16,13 @@ public static class Sources
         "natural-earth", "Natural Earth", "5.1.2", "Public-Domain",
         "https://www.naturalearthdata.com/about/terms-of-use/",
         "https://www.naturalearthdata.com/",
-        "Coastlines, rivers, relief, modern borders, US state lines and cities: Natural Earth, public domain");
+        "Coastlines, rivers, relief, modern borders, provinces and states of today, and cities: Natural Earth, public domain");
 
     public static readonly DataSource OpenHistoricalMap = new(
         "openhistoricalmap", "OpenHistoricalMap", "daily snapshot", "CC0-1.0",
         "https://www.openhistoricalmap.org/copyright",
         "https://www.openhistoricalmap.org/",
-        "Detailed borders and historical cities: OpenHistoricalMap contributors, CC0 except where credited");
+        "Some of the borders, and historical cities: OpenHistoricalMap contributors, CC0 except where credited");
 
     public static readonly DataSource Buringh = new(
         "buringh", "European urban population, 700 - 2000", "1.1", "CC0-1.0",
@@ -86,9 +86,21 @@ public static class Sources
         "https://doi.org/10.25921/fd45-gt74",
         "Edge of the Hudson Bay watershed in Canada, the limit of Rupert's Land: worked out from ETOPO 2022, NOAA National Centers for Environmental Information, CC0");
 
+    public static readonly DataSource Shepherd = new(
+        "shepherd", "Historical Atlas by William R. Shepherd", "1911 edition", "Public-Domain",
+        "https://commons.wikimedia.org/wiki/Category:Historical_Atlas_by_William_R._Shepherd",
+        "https://maps.lib.utexas.edu/maps/historical/history_shepherd_1911.html",
+        "Rome and its neighbors before 338 BCE: drawn for this map after William R. Shepherd, Historical Atlas, New York 1911, p. 29, courtesy of the University of Texas Libraries, public domain");
+
+    public static readonly DataSource HolyLand = new(
+        "holy-land-atlas", "Atlas of the Historical Geography of the Holy Land", "1915 edition", "Public-Domain",
+        "https://creativecommons.org/publicdomain/mark/1.0/",
+        "https://archive.org/details/atlasofhistorica00smit",
+        "Herod's kingdom and its successors, 36 BCE to 92 CE: drawn for this map after George Adam Smith and J. G. Bartholomew, Atlas of the Historical Geography of the Holy Land, London 1915, maps 41 to 44 and 46, public domain");
+
     public static bool IsOwnList(string id) => id == UsCensus.Id || id == CanadaCensus.Id || id == Yearbooks.Id || id == UnCities.Id || id == CitedCities.Id;
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Buringh, UsCensus, CanadaCensus, Yearbooks, UnCities, CitedCities, Wikidata, NaturalEarth];
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Shepherd, HolyLand, Buringh, UsCensus, CanadaCensus, Yearbooks, UnCities, CitedCities, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident.

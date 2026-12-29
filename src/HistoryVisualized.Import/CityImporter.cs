@@ -14,11 +14,11 @@ public static class CityImporter
     private const int SmallTown = 5000; // towns that never had this many people are left out, except capitals
 
     public static void Run(string ohmFolder, string cliopatria, string buringh, string corrections, string lists, string treatyCapitals, string wikidata, string countries, string romanNames, string nativeNames, CommonsLicenses commons,
-        string output, string ohmOutput, int firstYear, int lastYear)
+        string output, int firstYear, int lastYear)
     {
         foreach (var source in new[] { Sources.OpenHistoricalMap, Sources.Buringh, Sources.UsCensus, Sources.CanadaCensus, Sources.Yearbooks, Sources.UnCities, Sources.CitedCities, Sources.Wikidata, Sources.Treaties }) Sources.Require(source);
         var facts = WikidataFacts.Load(wikidata);
-        var cities = OhmImporter.ReadCities(Path.Combine(ohmFolder, "cities.json"), commons, facts.Labels, CityTables.ReadRomanNames(File.ReadLines(romanNames)), ohmOutput, firstYear, lastYear);
+        var cities = OhmImporter.ReadCities(Path.Combine(ohmFolder, "cities.json"), commons, facts.Labels, CityTables.ReadRomanNames(File.ReadLines(romanNames)), output, firstYear, lastYear);
         var european = CityTables.ReadEuropeanCities(File.ReadLines(buringh), File.ReadLines(corrections));
         var tables = new CityTables(cities);
         IEnumerable<string> Lines(string file) => File.ReadLines(Path.Combine(lists, file));

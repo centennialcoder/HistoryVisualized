@@ -21,11 +21,12 @@ public sealed class PackTests : IDisposable
 
     private void PutAll()
     {
-        foreach (string name in new[] { "borders/index.json", "cities/places.json", "cities/others.json", "base/ocean-10m.json", "base/lake-years.json", "base/river-names.json", "relief/0/0/0.webp" })
+        foreach (string name in new[] { "cities/places.json", "cities/others.json", "base/ocean-10m.json", "base/lake-years.json", "base/river-names.json", "relief/0/0/0.webp" })
             Put(name, "{}");
         Put("sources.json", JsonSerializer.Serialize(Sources.All, BorderImporter.Json));
-        Put("ohm/index.json", """{"credits":["Mapper A"]}""");
-        Put("ohm/city-credits.json", """["Mapper A","Mapper B"]""");
+        Put("borders/index.json", """{"detailedCredits":["Mapper A","Mapper C"]}""");
+        Put("cities/credits.json", """["Mapper A","Mapper B"]""");
+        Put("provinces/index.json", """{"credits":["Mapper A","Mapper D"]}""");
     }
 
     [Fact]
@@ -39,6 +40,8 @@ public sealed class PackTests : IDisposable
         string credits = reader.ReadToEnd();
         Assert.All(Sources.All, s => { Assert.Contains(s.Attribution, credits); Assert.Contains(s.LicenseUrl, credits); });
         Assert.Contains("- Mapper B", credits);
+        Assert.Contains("- Mapper C", credits);
+        Assert.Contains("- Mapper D", credits);
         Assert.Equal(2, credits.Split("- Mapper A").Length);
     }
 
@@ -46,9 +49,9 @@ public sealed class PackTests : IDisposable
     public void RefusesHalfFinishedData()
     {
         PutAll();
-        File.Delete(Path.Combine(Data, "ohm", "index.json"));
+        File.Delete(Path.Combine(Data, "cities", "credits.json"));
         var e = Assert.Throws<InvalidOperationException>(() => DataPacker.Run(Data, Zip));
-        Assert.Contains("ohm/index.json", e.Message);
+        Assert.Contains("cities/credits.json", e.Message);
         Assert.False(File.Exists(Zip));
     }
 }

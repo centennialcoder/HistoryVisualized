@@ -48,47 +48,4 @@ public class SnapTests
         var moved = new BorderSnapper([Line((-1, 0), (2, 0))]).Snap([state]);
         Assert.Same(state, moved[0]);
     }
-
-    private static TwinFitter.State State(string name, Geometry g, int from = 100, int to = 200) => new(name, "", from, to, g);
-
-    [Fact]
-    public void AStripBesideTheDetailedBorderGoesToTheNeighbor()
-    {
-        var pieces = TwinFitter.Fit(
-            [State("A", Box(0, 3, 0, 2)), State("B", Box(0, 3, -2, 0))],
-            [State("A", Box(0, 3, 0.1, 2))]);
-        Assert.Equal(2, pieces.Count);
-        Assert.False(Has(pieces[0].Geometry, 1.5, 0.05));
-        Assert.True(Has(pieces[0].Geometry, 1.5, 0.2));
-        Assert.True(Has(pieces[1].Geometry, 1.5, 0.05));
-        Assert.True(Has(pieces[1].Geometry, 1.5, 0));
-    }
-
-    [Fact]
-    public void AWideAreaStaysWithTheRoughState()
-    {
-        var a = Box(0, 3, 0, 2);
-        var pieces = TwinFitter.Fit([State("A", a), State("B", Box(0, 3, -2, 0))], [State("A", Box(0, 3, 1, 2))]);
-        Assert.True(Has(pieces[0].Geometry, 1.5, 0.05));
-        Assert.True(Has(pieces[0].Geometry, 1.5, 0.95));
-    }
-
-    [Fact]
-    public void AStripWithoutANeighborStays()
-    {
-        var a = Box(0, 3, 0, 2);
-        Assert.Same(a, Assert.Single(TwinFitter.Fit([State("A", a)], [State("A", Box(0, 3, 0.1, 2))])).Geometry);
-    }
-
-    [Fact]
-    public void OnlyTheYearsOfTheDetailedBorderChange()
-    {
-        var pieces = TwinFitter.Fit(
-            [State("A", Box(0, 3, 0, 2)), State("B", Box(0, 3, -2, 0), 50, 170)],
-            [State("A", Box(0, 3, 0.1, 2), 150, 300)]);
-        Assert.Equal([(0, 100, 149), (0, 150, 170), (0, 171, 200), (1, 50, 149), (1, 150, 170)], pieces.Select(p => (p.Index, p.From, p.To)));
-        Assert.True(Has(pieces[0].Geometry, 1.5, 0.05));
-        Assert.False(Has(pieces[1].Geometry, 1.5, 0.05));
-        Assert.True(Has(pieces[2].Geometry, 1.5, 0.05));
-    }
 }
