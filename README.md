@@ -10,7 +10,7 @@ Run the commands in the repository folder.
 
 ### With the ready-made data
 
-Download `map-data.zip` (about 100 MB) from this repository's Releases page into the repository folder. Then:
+Download `map-data.zip` (about 165 MB) from this repository's Releases page into the repository folder. Then:
 
 ```powershell
 Expand-Archive map-data.zip src/HistoryVisualized.Web/wwwroot
