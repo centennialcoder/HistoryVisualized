@@ -260,6 +260,9 @@ public class MapTests
     [InlineData("Mantua", 10.79, 45.13, 1518, "Margraviate of Mantua"), InlineData("Mantua", 10.79, 45.13, 1530, "Duchy of Mantua"), InlineData("Mantua", 10.79, 45.13, 1700, "Duchy of Mantua"), InlineData("Mantua", 10.79, 45.13, 1730, "Austria")]
     [InlineData("Mantua", 10.79, 45.13, 1780, "Austria")]
     // Prussia, Warmia and the Duchy of Warsaw, drawn after maps of 1688 and 1809, and the Palatinate
+    [InlineData("Rutbah", 40.3, 33.0, 1920, "Mandatory Iraq"), InlineData("Samawah desert", 45, 30.3, 1920, "Mandatory Iraq"), InlineData("Arar", 41, 30.9, 1920, "Emirate of Jabal Shammar"), InlineData("Hafar al-Batin", 45.96, 28.43, 1920, "Third Saudi State")]
+    [InlineData("West of Kuwait", 47.0, 29.3, 1920, "Emirate of Kuwait"), InlineData("Rutbah", 40.3, 33.0, 1921, "Mandatory Iraq"), InlineData("Samawah desert", 45, 30.3, 1921, "Mandatory Iraq"), InlineData("Arar", 41, 30.9, 1921, "Emirate of Jabal Shammar")]
+    [InlineData("Hafar al-Batin", 45.96, 28.43, 1921, "Third Saudi State"), InlineData("West of Kuwait", 47.0, 29.3, 1921, "Emirate of Kuwait"), InlineData("Rutbah", 40.3, 33.0, 1922, "Kingdom of Iraq"), InlineData("Arar", 41, 30.9, 1922, "Third Saudi State")]
     [InlineData("Bielsko", 19.03, 49.82, 1745, "Kingdom of Bohemia"), InlineData("Bielsko", 19.03, 49.82, 1760, "Austria"), InlineData("Bielsko", 19.03, 49.82, 1780, "Austria"), InlineData("Bielsko", 19.03, 49.82, 1807, "Austrian Empire")]
     [InlineData("Bielsko", 19.03, 49.82, 1850, "Austrian Empire"), InlineData("Bielsko", 19.03, 49.82, 1867, "Austrian Empire"), InlineData("Bielsko", 19.03, 49.82, 1869, "Austria-Hungary"), InlineData("Bielsko", 19.03, 49.82, 1900, "Austria-Hungary")]
     [InlineData("Bielsko", 19.03, 49.82, 1916, "Austria-Hungary"), InlineData("Cieszyn", 18.63, 49.75, 1745, "Kingdom of Bohemia"), InlineData("Cieszyn", 18.63, 49.75, 1760, "Austria"), InlineData("Cieszyn", 18.63, 49.75, 1780, "Austria")]
