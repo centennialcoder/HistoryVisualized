@@ -187,9 +187,27 @@ public static class Provinces
         var all = lines.Where(l => l.Name[0] != '-' && IsDated(l)).SelectMany(l => dated.Where(s => (l.Name == All || Ohm + s.Name == l.Shape) && Timeline.Overlaps(s.From, s.To, l.From, l.To))
             .SelectMany(s => Without(Math.Max(s.From, l.From), Math.Min(s.To, l.To), (l.Name == All ? leftOut[s.Name] : []))
                 .Select(y => new Province(l.Name == All ? s.Name : l.Name, y.From, y.To, TreatyZones.OnGrid(s.Geometry), l.Inside, Sources.OpenHistoricalMap.Id, $"relation/{s.Relation}", s.License, l.Note, l.Name == All ? "" : l.Citation, l.Name == All ? "" : l.Url, s.Wikidata, s.Credits)))).ToList();
-        return (own, all);
+        return (own, Once(all));
 
         static string Text(JsonElement p, string name) => p.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString()! : "";
+    }
+
+    /// <summary>OpenHistoricalMap can have the same province twice for the same years. The one with the most years stays, and the others keep only the years that it does not have.</summary>
+    public static List<Province> Once(IReadOnlyList<Province> all)
+    {
+        var kept = new List<Province>();
+        foreach (var group in all.GroupBy(p => p.Name))
+        {
+            var done = new List<Province>();
+            foreach (var p in group.OrderByDescending(p => p.To - p.From))
+                done.AddRange(Without(p.From, p.To, done.Where(d => Timeline.Overlaps(d.From, d.To, p.From, p.To) && Alike(d.Geometry, p.Geometry)).Select(d => new Line(d.Name, d.From, d.To, "", [], "", "", "")).ToList())
+                    .Select(y => p with { From = y.From, To = y.To }));
+            kept.AddRange(done);
+        }
+        return kept;
+
+        static bool Alike(Geometry a, Geometry b) =>
+            a.EnvelopeInternal.Intersects(b.EnvelopeInternal) && TreatyZones.Km2(TreatyZones.And(a, b)) > 0.95 * Math.Max(TreatyZones.Km2(a), TreatyZones.Km2(b));
     }
 
     /// <summary>The years that are left after the listed ones are taken out.</summary>

@@ -86,6 +86,16 @@ public class AddedShapeTests
     }
 
     [Fact]
+    public void AShapeCanBeTracedFromAMap()
+    {
+        using var file = System.Text.Json.JsonDocument.Parse("""{"features":[{"properties":{"name":"Trier","year":1789},"geometry":{"type":"Polygon","coordinates":[[[1,0],[3,0],[3,2],[1,2],[1,0]]]}}]}""");
+        var map = AddedShapes.Apply([Piece(0, "Empire", 1, 9, Box(0, 0, 6, 2))], AddedShapes.Read([Header, "+Trier,3,4,drawn:Trier 1789,Empire,,,Note"]), g => g.Area, _ => 0, AddedShapes.ReadTraced(file, Sources.EmpireMaps.Url));
+        var land = Assert.Single(map, p => p.Name == "Trier");
+        Assert.True(land.Geometry.EqualsTopologically(Box(1, 0, 3, 2)));
+        Assert.Same(Sources.EmpireMaps, Sources.DrawnFrom(land.Drawn!));
+    }
+
+    [Fact]
     public void AShapeCanBeDrawnByHand()
     {
         var drawn = AddedShapes.ReadDrawn(["name,year,points,source,url", "Rome,-500,1 0;3 0;3 2;1 2,An atlas,https://example.org/"]);

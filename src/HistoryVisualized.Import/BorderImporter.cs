@@ -49,7 +49,7 @@ public static class BorderImporter
     public static string DisplayName(string name) =>
         name.StartsWith('(') && name.EndsWith(')') ? name[1..^1] : name;
 
-    public static void Run(string input, string ohmInput, string countryList, string dependencyList, string addedShapes, string drawnShapes, CommonsLicenses commons, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines,
+    public static void Run(string input, string ohmInput, string countryList, string dependencyList, string addedShapes, string drawnShapes, IReadOnlyList<string> tracedShapes, CommonsLicenses commons, string ocean, string lakes, string oldLakes, string modernBorders, string riverList, string riverLines,
         TreatyZones.Files treatyFiles, string treatyList, string treatyOwners, string treatyStates, string output)
     {
         var source = Sources.Cliopatria;
@@ -90,8 +90,14 @@ public static class BorderImporter
         var listedShapes = AddedShapes.Read(File.ReadLines(addedShapes)).ToLookup(Outlines.IsOutline);
         var filled = listedShapes[false].ToList();
         using var provinces = JsonDocument.Parse(File.ReadAllBytes(treatyFiles.States));
-        var extraShapes = ohm.Shapes.Select(s => new AddedShapes.Detailed(s.Name, s.From, s.To, s.Geometry, s.Relation))
-            .Concat(AddedShapes.ReadDrawn(File.ReadLines(drawnShapes))).Concat(AddedShapes.ReadProvinces(provinces, filled)).ToList();
+        var ohmProvinces = AddedShapes.MissingFrom(ohm.Shapes, filled) is { Count: > 0 } missing
+            ? OhmImporter.ReadBorders(ohmInput, commons, firstYear, lastYear, provinces: true).Shapes.Where(s => missing.Any(m => m.Name == s.Name && s.From <= m.Year && m.Year <= s.To)).ToList() : [];
+        var extraShapes = ohm.Shapes.Concat(ohmProvinces).Select(s => new AddedShapes.Detailed(s.Name, s.From, s.To, s.Geometry, s.Relation))
+            .Concat(AddedShapes.ReadDrawn(File.ReadLines(drawnShapes))).Concat(tracedShapes.SelectMany(file =>
+            {
+                using var traced = JsonDocument.Parse(File.ReadAllBytes(file));
+                return AddedShapes.ReadTraced(traced, Sources.TracedFrom(Path.GetFileNameWithoutExtension(file)).Url);
+            })).Concat(AddedShapes.ReadProvinces(provinces, filled)).ToList();
         var added = TreatyBorders.ReadStates(File.ReadLines(treatyStates));
         var inSource = raw.Select(r => DisplayName(r.Name)).Concat(added.Select(a => a.Name)).ToHashSet();
         var newLands = filled.Where(f => f.Land != AddedShapes.Nobody && !inSource.Contains(f.Land)).DistinctBy(f => f.Land).ToList(); // neither in Cliopatria in any year nor in the treaty list
@@ -101,7 +107,7 @@ public static class BorderImporter
         string Country(string name) => countries.Of(DisplayName(name));
         // The states of OpenHistoricalMap are not drawn as such, but they still count as neighbors when the colors are chosen. Without them, the colors of the whole map would change.
         // A state is the same in both sources by the list, then by Wikidata id and then by name.
-        var listed = countries.States.ToHashSet();
+        var listed = countries.States.Except(countries.OnlyRecolored).ToHashSet();
         var keys = raw.Select(r => Country(r.Name)).Distinct().Select((n, i) => (n, i)).ToDictionary(x => x.n, x => x.i);
         // Several records can have the same id, such as a state before and after it became independent.
         var byWikidata = raw.Select((r, i) => (Record: r, Id: Text(props[i], "Wikidata"))).Where(x => x.Id != "").ToLookup(x => x.Id, x => x.Record);
@@ -133,6 +139,7 @@ public static class BorderImporter
         Sources.Require(Sources.Etopo);
         Sources.Require(Sources.Shepherd);
         Sources.Require(Sources.HolyLand);
+        Sources.Require(Sources.EmpireMaps);
         var treaties = TreatyBorders.ReadTreaties(File.ReadLines(treatyList));
         var holdings = TreatyBorders.ReadOwners(File.ReadLines(treatyOwners), treaties, added);
         var members = TreatyBorders.Members(raw);
@@ -171,7 +178,7 @@ public static class BorderImporter
             if (Dependencies.Missing(line, parts.Where(p => p.Line == i).Select(p => (p.Piece.From, p.Piece.To))) is { Count: > 0 } gaps)
                 Console.WriteLine($"  {line.Land} has no shape in {string.Join(", ", gaps)}");
 
-        var borrowed = ohm.Shapes.Where(s => pieces.Any(p => p.Detailed.Contains(s.Relation))).ToList();
+        var borrowed = ohm.Shapes.Concat(ohmProvinces).DistinctBy(s => s.Relation).Where(s => pieces.Any(p => p.Detailed.Contains(s.Relation))).ToList();
         var borders = pieces.Select((p, id) =>
         {
             // A state that the source does not have in these years is described by its own record of other years, if there is one.
@@ -196,7 +203,7 @@ public static class BorderImporter
             made ? null : riversOf[i].Where(n => rivers[n].From <= p.To && rivers[n].To >= p.From).ToArray() is { Length: > 0 } list ? list : null,
             p.Treaties?.Where(t => treaties[t].Url != "").ToArray() is { Length: > 0 } some ? some : null,
             parts[id].Line is >= 0 and var line ? line : null,
-            p.Detailed.Length > 0 ? p.Detailed.Select(r => borrowed.FindIndex(s => s.Relation == r)).ToArray() : null, p.Drawn is null ? null : (p.Drawn == Sources.HolyLand.Url ? Sources.HolyLand : Sources.Shepherd).Id, p.Provinces);
+            p.Detailed.Length > 0 ? p.Detailed.Select(r => borrowed.FindIndex(s => s.Relation == r)).ToArray() : null, p.Drawn is null ? null : Sources.DrawnFrom(p.Drawn).Id, p.Provinces);
         }).ToArray();
 
         // Listed lands also get a shape that ends at the shore, for the band, and the borders they share with their overlord or its other lands.

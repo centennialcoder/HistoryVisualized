@@ -16,9 +16,12 @@ public class ImportTests
     [Theory]
     [InlineData("CC0-1.0", true)]
     [InlineData("CC-BY-4.0", true)]
+    [InlineData("CC-BY-2.5", true)]
+    [InlineData("MIT", true)]
     [InlineData("GPL-3.0", false)]
     [InlineData("CC-BY-NC-4.0", false)]
     [InlineData("CC-BY-SA-4.0", false)]
+    [InlineData("CC-BY-SA-2.5", false)]
     [InlineData("", false)]
     [InlineData(null, false)]
     public void OnlyLicensesThatAllowSellingAreAccepted(string? license, bool ok) =>

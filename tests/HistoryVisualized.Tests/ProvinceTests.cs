@@ -69,6 +69,13 @@ public class ProvinceTests
     public void RefusesABadLine(string line) => Assert.Throws<InvalidDataException>(() => Provinces.Read(["head", line]));
 
     [Fact]
+    public void AProvinceThatIsThereTwiceShowsOnce()
+    {
+        var once = Provinces.Once([Province(Box(0, 0, 7, 10), 1890, 1910), Province(Box(0, 0, 7, 10), 1800, 1900), Province(Box(0, 0, 7, 10), 1850, 1860), Province(Box(20, 0, 27, 10), 1850, 1860)]);
+        Assert.Equal([(1800, 1900), (1850, 1860), (1901, 1910)], once.Select(p => (p.From, p.To)).Order());
+    }
+
+    [Fact]
     public void LeftOutYearsAreCutOut()
     {
         var gap = Provinces.Read(["head", "-P,1850,1860,,,wrong,,"]);
@@ -87,6 +94,7 @@ public class ProvinceTests
     [InlineData("Gallia Narbonensis", -100, "Roman Republic"), InlineData("Sicilia", -100, "Roman Republic"), InlineData("Aegyptus", 100, "Roman Empire"), InlineData("Dacia", 150, "Roman Empire"), InlineData("Dacia", 300, "")]
     [InlineData("Neustria (Lombard)", 700, "Kingdom of the Lombards"), InlineData("Austria (Lombard)", 700, "Kingdom of the Lombards")]
     [InlineData("Jura", 1978, ""), InlineData("Jura", 1979, "Swiss Confederation"), InlineData("Bavaria", 1960, "Federal Republic of Germany"), InlineData("Saxony", 2000, "Federated Republic of Germany")]
+    [InlineData("Saxe-Altenburg", 1880, "German Empire"), InlineData("Province of Hesse-Nassau", 1905, "German Empire"), InlineData("Province of Hesse-Nassau", 1911, "German Empire"), InlineData("Province of Hesse-Nassau", 1915, "German Empire")]
     public void FinishedLayerHasTheProvince(string name, int year, string country)
     {
         using var index = JsonDocument.Parse(File.ReadAllBytes(Repository.File("src", "HistoryVisualized.Web", "wwwroot", "data", "provinces", "index.json")));

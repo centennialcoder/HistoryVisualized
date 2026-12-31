@@ -146,6 +146,8 @@ const map = new maplibregl.Map({
     ],
   },
 });
+// The buttons work before this, so whatever changes the map waits for it.
+const styleReady = new Promise(resolve => map.isStyleLoaded() ? resolve() : map.once('style.load', resolve));
 // MapLibre opens its box of credits at the start, which covers part of the map. The info button still opens it.
 const creditsBox = document.querySelector('.maplibregl-ctrl-attrib');
 creditsBox.classList.remove('maplibregl-compact-show');
@@ -278,7 +280,7 @@ async function shapesOf(active) {
   };
 }
 
-let year = null;
+let year = parseYear(hash.get('year') ?? '') ?? 1500;
 let shown = '';
 let request = 0;
 let popup = null;
@@ -291,6 +293,8 @@ async function showYear(newYear) {
   if (document.activeElement !== $('slider') || playing) $('slider').value = scale.toFraction(year) * 10000;
   $('slider').setAttribute('aria-valuetext', formatYear(year));
   saveView();
+  await styleReady;
+  if (mine !== request) return false;
 
   if (popup?.year !== year && popup?.hasCity) popup.remove(); // it gave the population of another year
   const active = activeIn(year);
@@ -441,7 +445,7 @@ const groups = {
 };
 const setGroup = (name, on) => {
   for (const id of groups[name]) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
-  if ((name === 'dependents' || name === 'provinces' && on) && year !== null) showYear(year);
+  if ((name === 'dependents' || name === 'provinces' && on) && request) showYear(year); // not before the first year is asked for
 };
 const setOpacity = value => {
   map.setPaintProperty('relief-over', 'raster-opacity', 1 - value);
@@ -449,8 +453,8 @@ const setOpacity = value => {
   const color = [[157, 115], [184, 172], [204, 212]].map(([sea, relief]) => Math.round(sea * value + relief * (1 - value)));
   for (const id of pair('lakes')) map.setPaintProperty(id, 'fill-color', `rgb(${color})`);
 };
-for (const box of document.querySelectorAll('[data-group]')) box.onchange = () => setGroup(box.dataset.group, box.checked);
-$('opacity').oninput = e => setOpacity(e.target.value / 100);
+for (const box of document.querySelectorAll('[data-group]')) box.onchange = () => styleReady.then(() => setGroup(box.dataset.group, box.checked));
+$('opacity').oninput = () => styleReady.then(() => setOpacity($('opacity').value / 100));
 
 const element = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props });
 const link = (text, href) => element('a', text, { href, target: '_blank', rel: 'noopener' });
@@ -783,12 +787,12 @@ function saveView() {
 map.on('moveend', saveView);
 map.on('error', e => console.error(e.error?.message ?? e));
 
-await new Promise(resolve => map.isStyleLoaded() ? resolve() : map.once('style.load', resolve));
+await styleReady;
 map.addImage('city', drawIcon(0), { pixelRatio: 2 });
 map.addImage('capital', drawIcon(5), { pixelRatio: 2 });
 for (const box of document.querySelectorAll('[data-group]')) setGroup(box.dataset.group, box.checked);
 setOpacity($('opacity').value / 100);
-await showYear(parseYear(hash.get('year') ?? '') ?? 1500);
+await showYear(year); // or the year of a button that was pressed in the meantime
 // The provinces are a large download, so they come after the map. The time limit is for slow connections and for a map that is already playing.
 Promise.race([new Promise(resolve => map.once('idle', resolve)), new Promise(resolve => setTimeout(resolve, 5000))]).then(() => {
   provincesMayLoad = true;

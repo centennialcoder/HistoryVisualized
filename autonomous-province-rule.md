@@ -203,7 +203,7 @@ Left open:
 
 - **Spain:** the front moved all the time. The land of Joseph is what the source gives to France, with a straight line in the west and at Catalonia in 1812. In 1813 the rest is French.
 - **1814:** Belgium and Lorraine are still called "Grand Duchy of Berg", which is still open. The source called Prussia "German Confederation" from 1815 to 1867. Since 2026-12-27 it is the Kingdom of Prussia until 1866 and the North German Confederation from 1867, because its constitution took effect on 1 July 1867. Hanover is a kingdom of its own from 1814: a shared king is not a vassalage.
-- **Small states** such as Isenburg, Arenberg and Leyen are only part of "Confederation of the Rhine".
+- **Small states** of the Confederation of the Rhine, such as Isenburg, Arenberg and Leyen (Hohengeroldseck), have their own shapes from 1808 to 1813, traced from maps. In 1807 they are only part of "Confederation of the Rhine".
 - **Parma** is a part of Spain in 1797-1802, and French after that.
 
 ### What step 5 did
@@ -318,7 +318,6 @@ Left open:
 - **Straight or modern borders:** Louisiana, Florida and Maranhão. The western claims of the thirteen colonies are left out.
 - **Virginia** includes West Virginia and Kentucky, **Massachusetts** includes Maine, and Plymouth is a part of Massachusetts from the start.
 - **India:** of several hundred princely states only Hyderabad and Kashmir are drawn, because the source has no others.
-- **Kandy** is inside Portuguese and Dutch Ceylon, although it was free until 1815.
 - **Small islands** that the source leaves out, such as Saint Thomas, Nauru and Samoa, are not drawn.
 - **Remainders** of the old names, such as "British Colonial Empire" for part of New York and Georgia in the War of Independence, stay where no colony fits.
 
@@ -600,6 +599,13 @@ From general knowledge, to be checked against sources before use. "Detailed" mea
 15. **Occupied lands have the occupier's color**, also in a short war, with the band in their own color. So Wallachia is Austrian gold in 1790. The popup says "Occupied by" and who held it by law.
 16. **Napoleon's client kingdoms are vassals of France. In the World Wars, Hungary is a tributary of Germany. Croatia and the eastern European states after Brest-Litovsk are its vassals.**
 17. **The larger members of the Confederation of the Rhine are tributaries of France.** They are Bavaria, Saxony, Württemberg, Baden and Hesse.
+
+## Decided with Mark on 2026-12-28
+
+18. **CC BY 2.5 is allowed**, for the maps of the Empire and of the Confederation of the Rhine by Ziegelbrenner on Wikimedia Commons.
+19. **Church lands in the Empire share one color**, pink, as is usual in atlases. Each keeps its own border and name.
+20. **The states of 1789 are shown from 1720 to 1792**, until 1762 with older owners where they are known. Those of 1648 are shown until 1719, and until 1792 for small states that the map of 1789 leaves out. Borders inside the Empire changed little in those years. Known differences: Baden was two margraviates until 1771, and Oldenburg was Danish until 1773. The Palatinate counts as Bavaria from 1778, and Ansbach and Bayreuth as Prussia in 1792.
+21. **The states of 1808 are shown from 1808 to 1810, those of 1812 from 1810 to 1813.** In 1810 the northwest still has the borders of 1808, because France took it only in December. The south has those of 1812 in the whole year 1810. Hanover, Fulda, Hanau, Bayreuth, Erfurt and Katzenelnbogen are "occupied" by France, which governed them itself.
 
 ## Mark's notes of 2026-12-26, checked against the data
 

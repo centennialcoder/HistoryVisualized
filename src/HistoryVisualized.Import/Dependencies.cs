@@ -59,8 +59,9 @@ public static class Dependencies
             if (from <= p.To) result.Add(new Part(p with { From = from }, -1));
             return result;
         }).ToList();
-        for (int i = 0; i < list.Count; i++)
-            if (!parts.Any(p => p.Line == i)) throw new InvalidDataException($"dependencies.csv: {list[i].Land} is not on the map from {list[i].From} to {list[i].To}.");
+        var used = parts.Select(p => p.Line).ToHashSet();
+        var absent = list.Where((_, i) => !used.Contains(i)).Select(l => $"dependencies.csv: {l.Land} is not on the map from {l.From} to {l.To}.").ToList();
+        if (absent.Count > 0) throw new InvalidDataException(string.Join("\n", absent));
         return parts;
     }
 

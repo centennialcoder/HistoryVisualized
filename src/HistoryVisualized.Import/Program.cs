@@ -56,7 +56,7 @@ const string Provinces = "provinces";
 var steps = new Dictionary<string, Action>
 {
     ["borders"] = () => BorderImporter.Run(cliopatria,
-        Path.Combine(ohm, "central-europe.json"), Path.Combine(root, "data", "countries.csv"), Path.Combine(root, "data", "dependencies.csv"), Path.Combine(root, "data", "added-shapes.csv"), Path.Combine(root, "data", "drawn-shapes.csv"), CommonsLicenses.Load(commonsFile),
+        Path.Combine(ohm, "central-europe.json"), Path.Combine(root, "data", "countries.csv"), Path.Combine(root, "data", "dependencies.csv"), Path.Combine(root, "data", "added-shapes.csv"), Path.Combine(root, "data", "drawn-shapes.csv"), [.. Sources.TracedYears.Select(year => Path.Combine(root, "data", "empire", year + ".geojson"))], CommonsLicenses.Load(commonsFile),
         Path.Combine(raw, "natural-earth", "ne_10m_ocean.geojson"), Path.Combine(raw, "natural-earth", "ne_10m_lakes.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_lakes_historic.geojson"),
         Path.Combine(raw, "natural-earth", "ne_10m_admin_0_boundary_lines_land.geojson"),

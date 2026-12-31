@@ -9,7 +9,7 @@ namespace HistoryVisualized.Import;
 /// <summary>
 /// Lands that the source does not have in some years, such as Wallachia while Russia occupied it. They get a shape that the source has
 /// in another year, or a part of one, and the states that hold the land in the source lose it. The shape can also come from
-/// OpenHistoricalMap ("ohm:"), be a province of today ("ne:US-VA", from Natural Earth), or be drawn by hand from an old atlas ("drawn:", in data/drawn-shapes.csv). A land with a plus in front gets
+/// OpenHistoricalMap ("ohm:"), be a province of today ("ne:US-VA", from Natural Earth), or be drawn by hand from an old atlas ("drawn:", in data/drawn-shapes.csv, or traced by a program, in data/empire). A land with a plus in front gets
 /// the shape on top of what it has. Without holders a land gets only what no other land holds. Land for "nobody" is only taken away. The list is data/added-shapes.csv.
 /// </summary>
 public static partial class AddedShapes
@@ -33,7 +33,20 @@ public static partial class AddedShapes
         return shape.IsValid ? new Detailed(Drawn + name, y, y, shape, 0, url) : throw new InvalidDataException($"drawn-shapes.csv: the outline of {name} in {y} crosses itself.");
     }).ToList();
 
-    internal const string Drawn = "drawn:", Province = "ne:";
+    /// <summary>Shapes that tools/trace-empire.cs or tools/trace-scan.cs traced from a map, in the same form as those drawn by hand.</summary>
+    public static List<Detailed> ReadTraced(JsonDocument traced, string url) => traced.RootElement.GetProperty("features").EnumerateArray().Select(f =>
+    {
+        var p = f.GetProperty("properties");
+        int year = p.GetProperty("year").GetInt32();
+        return new Detailed(Drawn + p.GetProperty("name").GetString(), year, year, GeoJson.ToGeometry(f.GetProperty("geometry")), 0, url);
+    }).ToList();
+
+    internal const string Drawn = "drawn:", Province = "ne:", Ohm = "ohm:";
+
+    /// <summary>The shapes that the list wants from OpenHistoricalMap, but that are not among its states. After 1805 they can only be provinces, such as Upper Silesia.</summary>
+    public static List<(string Name, int Year)> MissingFrom(IReadOnlyList<OhmImporter.Shape> states, IEnumerable<Line> list) =>
+        list.SelectMany(l => l.Shape).Where(t => t.State.StartsWith(Ohm)).Select(t => (Name: t.State[Ohm.Length..], t.Year)).Distinct()
+            .Where(t => !states.Any(s => s.Name == t.Name && s.From <= t.Year && t.Year <= s.To)).ToList();
 
     /// <summary>Provinces of today, such as Virginia. Each one reaches out to sea as the other shapes do, but not into its neighbors.</summary>
     /// <param name="provinces">Natural Earth's provinces, with their codes.</param>

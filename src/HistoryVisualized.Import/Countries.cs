@@ -19,6 +19,9 @@ public sealed partial class Countries
     /// <summary>Countries whose color has two pluses. Their added shapes do not count as neighbors, so nobody else's color depends on them.</summary>
     public HashSet<string> Aside { get; } = [];
 
+    /// <summary>States whose line has an equals sign before the color. They only get that color: the two sources are matched as if they were not in the list, so nobody else's color changes.</summary>
+    public HashSet<string> OnlyRecolored { get; } = [];
+
     public IEnumerable<string> States => states.Keys;
 
     public static Countries Read(IEnumerable<string> lines)
@@ -26,9 +29,13 @@ public sealed partial class Countries
         var result = new Countries();
         foreach (string line in lines.Skip(1).Where(l => l != ""))
             if (CityTables.SplitCsv(line) is not [var state, var country, var shown, var color] || state == "" || country == ""
-                || color != "" && (!Hex().IsMatch(color) || result.Colors.ContainsKey(country) || !(color[0] == '+' ? result.LateColors : result.Colors).TryAdd(country, color.TrimStart('+'))) || !result.states.TryAdd(state, (country, shown)))
+                || color != "" && (!Hex().IsMatch(color) || result.Colors.ContainsKey(country) || !(color[0] is '+' or '=' ? result.LateColors : result.Colors).TryAdd(country, color.TrimStart('=', '+'))) || !result.states.TryAdd(state, (country, shown)))
                 throw new InvalidDataException($"Bad line in countries.csv: {line}");
-            else if (color.StartsWith("++")) result.Aside.Add(country);
+            else
+            {
+                if (color.StartsWith('=')) result.OnlyRecolored.Add(state);
+                if (color.TrimStart('=').StartsWith("++")) result.Aside.Add(country);
+            }
         return result;
     }
 
@@ -37,6 +44,6 @@ public sealed partial class Countries
 
     public string Shown(string state) => states.TryGetValue(state, out var s) && s.Shown != "" ? s.Shown : state;
 
-    [GeneratedRegex("^[+]{0,2}#[0-9a-f]{6}$")]
+    [GeneratedRegex("^=?[+]{0,2}#[0-9a-f]{6}$")]
     private static partial Regex Hex();
 }

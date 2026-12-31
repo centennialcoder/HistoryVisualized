@@ -49,6 +49,29 @@ function Get-OhmQuery($Query, $Path) {
         -UserAgent 'HistoryVisualized-importer' -OutFile "$Path.part" -UseBasicParsing
     Move-Item "$Path.part" $Path
 }
+# The Holy Roman Empire around 1400, in 1648 and in 1789, and the Confederation of the Rhine in 1806, 1808 and 1812, by Ziegelbrenner (Wikimedia Commons, CC BY 2.5). tools/trace-empire.cs traces all six.
+$empire = Join-Path $raw 'hre-maps'
+New-Item -ItemType Directory -Force $empire | Out-Null
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/6/67/HRR_1789.png' (Join-Path $empire 'HRR_1789.png')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/a/a0/HRR_1400.png' (Join-Path $empire 'HRR_1400.png')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/8/83/HRR_1648.png' (Join-Path $empire 'HRR_1648.png')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/d/d6/Rheinbund_1806,_political_map.png' (Join-Path $empire 'Rheinbund_1806.png')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/3/36/Rheinbund_1808,_political_map.png' (Join-Path $empire 'Rheinbund_1808.png')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Rheinbund_1812,_political_map.png' (Join-Path $empire 'Rheinbund_1812.png')
+# Scanned pages of old atlases (Wikimedia Commons, public domain): Putzger 1803, and Droysen 1886 for the year 1000, the Hohenstaufen age and the 14th to 18th century. tools/trace-scan.cs traces them.
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Putzger_-_Deutschland_und_Italien_1803.jpg' (Join-Path $empire 'Putzger_1803.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/8/84/Germany_in_the_year_1000_%28Droysen%29.jpg' (Join-Path $empire 'Droysen_1886_year_1000.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/8/85/Professor_G._Droysens_Allgemeiner_historischer_Handatlas_1886_%28134037781%29.jpg' (Join-Path $empire 'Droysen_1886_Hohenstaufen.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/3/31/Deutschland_im_XIV._Jahrhundert.jpg' (Join-Path $empire 'Droysen_1886_14th_century.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/7/75/Deutschland_im_XV._Jahrhundert.jpg' (Join-Path $empire 'Droysen_1886_15th_century.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/1/17/Deutschland_im_XVI._Jahrhundert.jpg' (Join-Path $empire 'Droysen_1886_16th_century.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Deutschland_im_XVII._Jahrhundert.jpg' (Join-Path $empire 'Droysen_1886_17th_century.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/9/98/(Meyer)_Germany_and_German_Confederation,_1815-1866.jpg' (Join-Path $empire 'Meyer_1911_German_Confederation.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Deutschland_im_XVIII._Jahrhundert.jpg' (Join-Path $empire 'Droysen_1886_18th_century.jpg')
+# India in 1765, 1805, 1837, 1857 and about 1930, from the atlas of the Imperial Gazetteer of India (Wikimedia Commons, public domain)
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/0/00/Political_maps_of_India_in_the_years_1765_and_1805%2C_published_in_the_%27Imperial_Gazetteer_of_India%27_%28Vol._XXVI%2C_Atlas%3B_1931_revised_edition%3B_plate_no._28%29.jpg' (Join-Path $empire 'Imperial_Gazetteer_plate_28.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Political_maps_of_India_in_the_years_1837_and_1857%2C_published_in_the_%27Imperial_Gazetteer_of_India%27_%28Vol._XXVI%2C_Atlas%3B_1931_revised_edition%3B_plate_no._29%29.jpg' (Join-Path $empire 'Imperial_Gazetteer_plate_29.jpg')
+Get-DataFile 'https://upload.wikimedia.org/wikipedia/commons/7/78/Map_of_the_political_divisions_of_British_India%2C_published_in_the_%27Imperial_Gazetteer_of_India%27_%28Vol._XXVI%2C_Atlas%3B_1931_revised_edition%3B_plate_no._21%29.jpg' (Join-Path $empire 'Imperial_Gazetteer_plate_21.jpg')
 # Population of 2,262 European cities, 700-2000, by Eltjo Buringh (CC0).
 $buringh = Join-Path $raw 'buringh'
 New-Item -ItemType Directory -Force $buringh | Out-Null

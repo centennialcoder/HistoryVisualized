@@ -36,7 +36,7 @@ and it is on the map if the shown year lies between them, both included.
 with different years.
 
 **Sources.** Each kind of data must name its source and license. `Provenance.cs` lists the sources and the only licenses allowed:
-CC0, public domain and CC BY 4.0. `Sources.Require` stops the import if a source has any other license.
+CC0, public domain, CC BY 4.0, CC BY 3.0 IGO, CC BY 2.5 and MIT. `Sources.Require` stops the import if a source has any other license.
 
 ## The importer
 
@@ -68,7 +68,7 @@ downloaded for central Europe only. Its shapes are used only where a line of `da
 3. **Move borders onto rivers that used to be borders** (`RiverBorders.cs`).
 4. **Align with modern borders** (`BorderSnapper.cs`).
 5. **Extend to the coast** (`CoastFitter.cs`).
-6. **Read the OHM borders** (`OhmImporter.cs`), to take shapes from in step 9.
+6. **Read the OHM borders** (`OhmImporter.cs`), to take shapes from in step 9. Provinces are read only if the list names one.
 7. **Choose colors** (`Palette.cs`), one for each country in `data/countries.csv` whatever its government.
 8. **Give North America to the states that held it by treaty** (`TreatyZones.cs`, `TreatyBorders.cs`).
 9. **Correct shapes, and fill in lands that the source leaves out in some years** (`AddedShapes.cs`), from `data/added-shapes.csv`.
@@ -151,6 +151,13 @@ borrowed, but only the land that Austria holds in Cliopatria at the time goes in
 
 Where neither source is right, a line takes a shape from `data/drawn-shapes.csv` instead. Early Rome is made that way, because Cliopatria's Rome lay beside the city until 338 BCE. So is Herod's kingdom.
 The popup then names the atlas.
+
+The Holy Roman Empire comes from fifteen maps, traced into `data/empire`. `tools/trace-empire.cs` traced six map pictures: 1400 (used from 1390 to 1459), 1648 (1649 to 1719), 1789 (1720 to 1802), and for the Confederation of the Rhine 1806 (1806 and 1807), 1808 (1808 to 1810) and 1812 (1810 to 1813). No map for 1701 to 1762 could be used, so both reach into those years, and lines of their own change the owners. Small states that the map of 1789 leaves out have the shapes of 1648 until 1762, and mostly those of 1786 from 1763 to 1802. For each, the last lines of `data/added-shapes.csv` first give
+everything that the map covers to the small members, and then each state its own part. The order matters: the lines before them hold the older shapes.
+
+Scanned pages of old atlases have no flat colors, so `tools/trace-scan.cs` traces them in another way: each state grows from points in `data/empire/1803-states.csv` until another color fits the paper better. It made 1000 (used from 965 to 1180), 1240 (used from 1181 to 1299; the scan is so large that it is traced at half its size), 1375 (used from 1300 to 1389, until 1349 with some lands of 1240 that lasted so long), 1475 (used from 1460 to 1500), 1547 (1501 to 1617), 1630 (1618 to 1648), 1786 (small states, 1763 to 1802), 1803 (1803 to 1805), and for the German Confederation 1850 (1814 to 1870).
+Where such a scan has one color for two neighbors and no clear line, `added-shapes.csv` takes the shape from the map of 1648 or 1475. The map of 1803 leaves small states without a name; they have the shapes of 1789 and 1786.
+`Sources.TracedYears` lists the maps in use, and `Sources.TracedFrom` the atlas that the popup names.
 
 The British colonies in America and Australia are inside one large shape in Cliopatria. Their borders are those of the states of today (`ne:US-VA` for Virginia), cut to the land that Britain held in that year.
 A province from Natural Earth ends at the beach, so `AddedShapes.ReadProvinces` lets it reach out to sea like the other shapes.
@@ -316,7 +323,6 @@ Changes to the importer or its data need a new import. Changes in `wwwroot` only
 ## Known limits
 
 - Borders on rivers that are no longer borders are as rough as Cliopatria, unless `added-shapes.csv` borrows the shape from OHM or the river is in `river-borders.csv`.
-- At the tip of the Po delta in 1839, the Papal States still have a wrong piece with a straight edge. It is too wide for the strip rule.
 - Two imports of the same data can differ by tiny amounts, probably because shapes are joined in a different order each time.
 - Reservoirs appear at full size in one year. Some small ones that Natural Earth does not mark as reservoirs show in every year.
 - Old lakes change in one step, although they really shrank over years.

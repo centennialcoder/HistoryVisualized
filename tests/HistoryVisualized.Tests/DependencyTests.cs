@@ -98,6 +98,9 @@ public class DependencyTests
         Assert.Empty(Countries.Read(["", "A,X,,+#b030a8"]).Aside);
         var aside = Countries.Read(["", "A,X,,++#b030a8"]);
         Assert.Equal(("#b030a8", "X"), (aside.LateColors["X"], Assert.Single(aside.Aside)));
+        var recolored = Countries.Read(["", "A,X,,=+#b030a8", "B,Y,,=++#b030a8", "C,Z,,+#b030a8"]);
+        Assert.Equal(["A", "B"], recolored.OnlyRecolored);
+        Assert.Equal(("#b030a8", "Y"), (recolored.LateColors["X"], Assert.Single(recolored.Aside)));
         Assert.Throws<InvalidDataException>(() => Countries.Read(["", "A,X,,#111111", "B,X,,+#222222"]));
     }
 
@@ -150,6 +153,20 @@ public class DependencyTests
                 else Assert.False(chunk.RootElement.TryGetProperty(shore, out _));
             });
         });
+    }
+
+    /// <summary>Church lands in the Empire are pink, as in most atlases, and nobody else there is.</summary>
+    [MapTheory]
+    [InlineData(1400, "Prince-Bishopric of Metz"), InlineData(1670, "Prince-Bishopric of Osnabrück"), InlineData(1789, "Princely Provostry of Ellwangen")]
+    public void ChurchLandsInTheEmpireShareOneColor(int year, string alsoChurch)
+    {
+        const string Pink = "#f4a6c0";
+        var index = Index("borders").GetProperty("borders").EnumerateArray()
+            .Where(b => !b.GetProperty("umbrella").GetBoolean() && b.GetProperty("from").GetInt32() <= year && year <= b.GetProperty("to").GetInt32())
+            .Select(b => (Name: b.GetProperty("name").GetString()!, Color: b.GetProperty("color").GetString()!)).Distinct().ToList();
+        string[] church = ["Electorate of Mainz", "Electorate of Cologne", "Electorate of Trier", "Prince-Archbishopric of Salzburg", "Prince-Bishopric of Münster", alsoChurch];
+        Assert.All(church, c => Assert.Equal((c, Pink), Assert.Single(index, s => s.Name == c)));
+        Assert.All(index.Where(s => s.Color == Pink), s => Assert.Matches("ishopric|Abbey|Provostry|^Electorate of (Mainz|Cologne|Trier)$", s.Name));
     }
 
     /// <summary>England's lands in France are red with a French band. Other fiefs have their own color.</summary>
@@ -319,6 +336,7 @@ public class DependencyTests
     [InlineData(-5.8, 37.4, 1811, "Spain under Joseph Bonaparte", "vassal", "First French Empire")]
     [InlineData(-9, 39, 1808, "Kingdom of Portugal", "occupied", "First French Empire")]
     [InlineData(-9, 39, 1811, "Kingdom of Portugal", "", "")]
+    [InlineData(21, 52.1, 1807, "Duchy of Warsaw", "vassal", "First French Empire")]
     [InlineData(21, 52.1, 1808, "Duchy of Warsaw", "vassal", "First French Empire")]
     [InlineData(21, 52.1, 1813, "Duchy of Warsaw", "occupied", "Russian Empire")]
     [InlineData(20.2, 50.2, 1810, "Duchy of Warsaw", "vassal", "First French Empire")]
@@ -395,6 +413,26 @@ public class DependencyTests
     [InlineData(1, 52.6, 55, "Iceni", "vassal", "Roman Empire")]
     [InlineData(1, 52.6, 65, "Roman Empire", "", "")]
     [InlineData(9.9, 49.8, 1810, "Grand Duchy of Würzburg", "vassal", "First French Empire")]
+    [InlineData(12.24, 51.83, 1810, "Duchy of Anhalt-Dessau", "vassal", "First French Empire")]
+    [InlineData(9.8, 52.5, 1806, "Electorate of Hanover", "occupied", "Kingdom of Prussia")]
+    [InlineData(9.8, 52.5, 1807, "Electorate of Hanover", "occupied", "First French Empire")]
+    [InlineData(9.5, 51.31, 1807, "Kingdom of Westphalia", "vassal", "First French Empire")]
+    [InlineData(8.92, 50.15, 1807, "Principality of Hanau", "occupied", "First French Empire")]
+    [InlineData(9.68, 50.55, 1807, "Principality of Fulda", "occupied", "First French Empire")]
+    [InlineData(11.03, 50.98, 1807, "Principality of Erfurt", "occupied", "First French Empire")]
+    [InlineData(18.6, 54.35, 1807, "Free City of Danzig", "vassal", "First French Empire")]
+    [InlineData(11.58, 49.95, 1807, "Principality of Bayreuth", "occupied", "First French Empire")]
+    [InlineData(9.99, 53.55, 1809, "Free City of Hamburg", "occupied", "First French Empire")]
+    [InlineData(8.81, 53.08, 1810, "Free City of Bremen", "occupied", "First French Empire")]
+    [InlineData(10.69, 53.87, 1808, "Free City of Lübeck", "occupied", "First French Empire")]
+    [InlineData(13.4, 52.52, 1807, "Kingdom of Prussia", "occupied", "First French Empire")]
+    [InlineData(7.63, 51.96, 1807, "Grand Duchy of Berg", "vassal", "First French Empire")]
+    [InlineData(17.03, 51.11, 1807, "Kingdom of Prussia", "occupied", "First French Empire")]
+    [InlineData(12.24, 51.83, 1807, "Duchy of Anhalt-Dessau", "vassal", "First French Empire")]
+    [InlineData(7.45, 46.95, 1200, "House of Zähringen", "member", "Holy Roman Empire")]
+    [InlineData(7.63, 51.96, 1430, "Prince-Bishopric of Münster", "member", "Holy Roman Empire")]
+    [InlineData(9.8, 52.5, 1808, "Electorate of Hanover", "occupied", "First French Empire")]
+    [InlineData(11.41, 53.63, 1813, "Mecklenburg-Schwerin", "", "")]
     [InlineData(9.8, 52.5, 1804, "Electorate of Hanover", "occupied", "French Consulate")]
     [InlineData(25.3, 54.7, 1812, "Russian Empire", "", "")]
     [InlineData(36.3, 33.4, 1919, "Kingdom of Hejaz", "", "")]
@@ -512,8 +550,18 @@ public class DependencyTests
     [InlineData(-43.5, -22.5, 1780, "Colonial Brazil", "colony", "Kingdom of Portugal")]
     [InlineData(-43.5, -22.5, 1818, "Kingdom of Brazil", "", "")]
     [InlineData(-35.3, -7.9, 1645, "Dutch Brazil", "colony", "Dutch Republic")]
-    [InlineData(78.5, 26, 1900, "British Raj", "colony", "British Empire")]
+    [InlineData(80.33, 26.45, 1900, "British Raj", "colony", "British Empire")]
     [InlineData(78.4, 17.4, 1900, "Hyderabad State", "vassal", "British Empire")]
+    [InlineData(76.6, 12.3, 1790, "Kingdom of Mysore", "", "")]
+    [InlineData(76.6, 12.3, 1800, "Kingdom of Mysore", "vassal", "Kingdom of Great Britain")]
+    [InlineData(76.6, 12.3, 1900, "Kingdom of Mysore", "vassal", "British Empire")]
+    [InlineData(73, 26.3, 1810, "Rajput States", "", "")]
+    [InlineData(73, 26.3, 1825, "Rajput States", "vassal", "British Empire")]
+    [InlineData(73, 26.3, 1900, "Rajputana Agency", "vassal", "British Empire")]
+    [InlineData(80.95, 26.85, 1850, "Nawab of Awadh", "vassal", "British Empire")]
+    [InlineData(76.95, 8.55, 1930, "Travancore", "vassal", "British Empire")]
+    [InlineData(66.6, 29, 1860, "Khanate of Kalat", "", "")]
+    [InlineData(66.6, 29, 1900, "Khanate of Kalat", "vassal", "British Empire")]
     [InlineData(74.1, 15.4, 1950, "Portuguese India", "colony", "Estado Novo")]
     [InlineData(75.5, 15.4, 1950, "Republic of India", "", "")]
     [InlineData(121, 15, 1850, "Philippines", "colony", "Kingdom of Spain")]
@@ -553,6 +601,8 @@ public class DependencyTests
     [InlineData(13.7, 51.05, 1600, "Electorate of Saxony", "member", "Holy Roman Empire")]
     [InlineData(13.7, 51.05, 1633, "Electorate of Saxony", "member", "Holy Roman Empire")]
     [InlineData(13.7, 51.05, 1720, "Electorate of Saxony", "imperial state", "Holy Roman Empire")]
+    [InlineData(8.92, 50.13, 1730, "County of Hanau", "imperial state", "Holy Roman Empire")]
+    [InlineData(6.64, 49.76, 1740, "Electorate of Trier", "imperial state", "Holy Roman Empire")]
     [InlineData(13.7, 51.05, 1760, "Electorate of Saxony", "occupied", "Kingdom of Prussia")]
     [InlineData(13.4, 52.5, 1360, "Margraviate of Brandenburg", "member", "Holy Roman Empire")]
     [InlineData(13.4, 52.5, 1600, "Electorate of Brandenburg", "member", "Holy Roman Empire")]
@@ -592,12 +642,20 @@ public class DependencyTests
     [InlineData(7.4, 46.95, 1490, "Swiss Confederation", "member", "Holy Roman Empire")]
     [InlineData(7.4, 46.95, 1500, "Swiss Confederation", "", "")]
     [InlineData(10, 54.2, 1500, "Duchy of Holstein", "member", "Holy Roman Empire")]
-    [InlineData(10, 54.2, 1650, "Denmark-Norway", "", "")]
-    [InlineData(16.2, 54.1, 1600, "Duchy of Pomerania", "member", "Holy Roman Empire")]
-    [InlineData(16.2, 54.1, 1640, "Duchy of Pomerania", "occupied", "Swedish Empire")]
+    [InlineData(10, 54.2, 1650, "Duchy of Holstein-Gottorp", "imperial state", "Holy Roman Empire"), InlineData(10.31, 53.94, 1650, "Denmark-Norway", "", "")]
+    [InlineData(15.05, 53.34, 1600, "Duchy of Pomerania", "member", "Holy Roman Empire")]
+    [InlineData(16.2, 54.1, 1640, "Prince-Bishopric of Cammin", "occupied", "Swedish Empire")]
+    [InlineData(21.01, 52.23, 1815, "Congress Poland", "vassal", "Russian Empire")]
+    [InlineData(21.01, 52.23, 1867, "Congress Poland", "vassal", "Russian Empire")]
+    [InlineData(21.01, 52.23, 1868, "Russian Empire", "", "")]
+    [InlineData(15.05, 53.34, 1640, "Duchy of Pomerania", "occupied", "Swedish Empire")]
     [InlineData(9.5, 51.3, 1700, "Hesse-Kassel", "imperial state", "Holy Roman Empire")]
     [InlineData(9.2, 48.75, 1600, "Duchy of Württemberg", "member", "Holy Roman Empire")]
-    [InlineData(6.65, 49.75, 1600, "Holy Roman Empire", "", "")]
+    [InlineData(6.65, 49.75, 1600, "Electorate of Trier", "member", "Holy Roman Empire")]
+    [InlineData(12.56, 52.41, 975, "Northern March", "member", "Holy Roman Empire")]
+    [InlineData(12.49, 50.72, 1020, "March of Meissen", "member", "Holy Roman Empire")]
+    [InlineData(9.2, 48.75, 1370, "County of Württemberg", "member", "Holy Roman Empire")]
+    [InlineData(7.63, 51.96, 1370, "Prince-Bishopric of Münster", "member", "Holy Roman Empire")]
     [InlineData(9.7, 52.4, 940, "Duchy of Saxony", "tributary", "East Francia")]
     [InlineData(9.93, 49.79, 930, "Duchy of Franconia", "tributary", "East Francia")]
     [InlineData(9.2, 48.4, 930, "Duchy of Swabia", "tributary", "East Francia")]
@@ -644,7 +702,7 @@ public class DependencyTests
     [InlineData(3.6, 50.4, 1000, "Duchy of Lower Lotharingia", "member", "Holy Roman Empire")]
     [InlineData(4.9, 48.7, 1000, "County of Champagne", "fief", "Kingdom of France")]
     [InlineData(4.9, 48.7, 1200, "County of Champagne", "fief", "Kingdom of France")]
-    [InlineData(3.6, 50.4, 1200, "Holy Roman Empire", "", "")]
+    [InlineData(3.6, 50.4, 1200, "County of Hainaut", "member", "Holy Roman Empire")]
     [InlineData(5.5, 44.5, 988, "Kingdom of Burgundy", "", "")]
     [InlineData(11.6, 48.1, 961, "Duchy of Bavaria", "tributary", "East Francia")]
     [InlineData(11.6, 48.1, 962, "Duchy of Bavaria", "member", "Holy Roman Empire")]
@@ -736,16 +794,19 @@ public class DependencyTests
     [InlineData(15.44, 47.07, 1100, "March of Styria", "member", "Holy Roman Empire")]
     [InlineData(15.44, 47.07, 1200, "Duchy of Styria", "member", "Holy Roman Empire")]
     [InlineData(15.44, 47.07, 1256, "Kingdom of Hungary", "", "")]
-    [InlineData(11.4, 47.26, 1200, "County of Tyrol", "member", "Holy Roman Empire")]
+    [InlineData(11.4, 47.26, 1200, "Duchy of Merania", "member", "Holy Roman Empire")]
+    [InlineData(11.16, 46.67, 1200, "County of Tyrol", "member", "Holy Roman Empire")]
     [InlineData(11.4, 47.26, 1265, "County of Tyrol", "member", "Holy Roman Empire")]
     [InlineData(11.4, 47.26, 1365, "Austria", "member", "Holy Roman Empire")]
-    [InlineData(7.9, 47.3, 1265, "County of Habsburg", "member", "Holy Roman Empire")]
+    [InlineData(8.18, 47.46, 1265, "County of Habsburg", "member", "Holy Roman Empire")]
     [InlineData(16.37, 48.21, 1255, "Kingdom of Bohemia", "member", "Holy Roman Empire")]
     [InlineData(11.58, 48.14, 1150, "Duchy of Bavaria", "member", "Holy Roman Empire")]
     [InlineData(11.58, 48.14, 1200, "Duchy of Bavaria", "member", "Holy Roman Empire")]
-    [InlineData(12.88, 48.57, 1200, "Duchy of Bavaria", "member", "Holy Roman Empire")]
+    [InlineData(12.88, 48.57, 1257, "County of Ortenburg", "member", "Holy Roman Empire")]
+    [InlineData(7.158, 47.923, 1256, "Imperial Abbey of Murbach", "member", "Holy Roman Empire")]
+    [InlineData(12.88, 48.57, 1200, "County of Ortenburg", "member", "Holy Roman Empire")]
     [InlineData(11.58, 48.14, 1257, "Duchy of Bavaria", "member", "Holy Roman Empire")]
-    [InlineData(12.88, 48.57, 1257, "Duchy of Lower Bavaria", "member", "Holy Roman Empire")]
+    [InlineData(12.57, 48.88, 1257, "Duchy of Lower Bavaria", "member", "Holy Roman Empire")]
     [InlineData(14.29, 48.3, 1200, "Duchy of Austria", "member", "Holy Roman Empire")]
     [InlineData(14.51, 46.05, 1037, "Duchy of Carinthia", "member", "Holy Roman Empire")]
     [InlineData(14.42, 48.04, 1200, "Duchy of Austria", "member", "Holy Roman Empire")]
@@ -933,13 +994,13 @@ public class DependencyTests
         Assert.Equal((kind, overlord == "" ? "" : overlord), (line?.GetProperty("class").GetString() ?? "", line?.GetProperty("overlord").GetString() ?? ""));
     }
 
-    // Independent neighbors of early Rome that the source has no shape for: Ostia's coast before Ostia, the Volsci, Tusculum and Tibur.
-    [Theory]
+    // Neighbors of early Rome that the source has no shape for: Ostia's coast before Ostia, Cora, Tusculum and Tibur.
+    [MapTheory]
     [InlineData(12.29, 41.75, -740)]
     [InlineData(12.9, 41.7, -600)]
     [InlineData(12.71, 41.8, -450)]
     [InlineData(12.8, 41.96, -345)]
-    public void NobodyIsShownWhereTheSourceHasNoState(double lon, double lat, int year) => Assert.Empty(At(lon, lat, year));
+    public void LatinsAreShownAroundEarlyRome(double lon, double lat, int year) => Assert.Equal("Latins", Assert.Single(At(lon, lat, year)).GetProperty("name").GetString());
 
     private static readonly Lazy<JsonElement> Borders = new(() => Index("borders"));
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, Dictionary<int, Geometry>> chunks = new();
