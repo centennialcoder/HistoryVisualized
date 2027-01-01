@@ -141,6 +141,12 @@ public static class Sources
         "https://commons.wikimedia.org/wiki/File:Herzogtum-Warschau.png",
         "Duchy of Warsaw, and the south and east of Congress Poland until 1914: traced and simplified from the map Herzogtum Warschau 1809 by Ziegelbrenner, Wikimedia Commons, CC BY 2.5");
 
+    public static readonly DataSource GazaMap = new(
+        "gaza-2026", "Hamas territorial control in Gaza, January 2026, by Evaporation123", "Wikimedia Commons", "CC0-1.0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://commons.wikimedia.org/wiki/File:Hamas_territorial_control_in_Gaza%2C_January_2026.jpg",
+        "The line in Gaza in 2026: traced from a map by Evaporation123, Wikimedia Commons, CC0, and moved to the size of June 2026");
+
     public static readonly DataSource UnDistricts = new(
         "un-districts", "Administrative boundaries of Syria, Iraq and the State of Palestine (COD-AB), United Nations OCHA", "2026-12-31", "CC-BY-3.0-IGO",
         "https://creativecommons.org/licenses/by/3.0/igo/",
@@ -156,11 +162,11 @@ public static class Sources
     public const string ByHand = "hand";
 
     /// <summary>The atlases and maps from which shapes were drawn, by address. Null if the address is an article and not a map.</summary>
-    public static DataSource? DrawnFrom(string url) => url.Contains("wikipedia.org/") ? null : new[] { HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap, UnDistricts }.FirstOrDefault(s => s.Url == url) ?? Shepherd;
+    public static DataSource? DrawnFrom(string url) => url.Contains("wikipedia.org/") ? null : new[] { HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap, GazaMap, UnDistricts }.FirstOrDefault(s => s.Url == url) ?? Shepherd;
 
     public static bool IsOwnList(string id) => id == UsCensus.Id || id == CanadaCensus.Id || id == Yearbooks.Id || id == UnCities.Id || id == CitedCities.Id;
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Shepherd, HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap, UnDistricts, Buringh, UsCensus, CanadaCensus, Yearbooks, UnCities, CitedCities, Wikidata, NaturalEarth];
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Shepherd, HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap, GazaMap, UnDistricts, Buringh, UsCensus, CanadaCensus, Yearbooks, UnCities, CitedCities, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident. MIT asks that its copyright notice and license text go along with the data.

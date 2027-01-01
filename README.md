@@ -165,6 +165,7 @@ The same goes for Puerto Rico, Guam, the Philippines, Cuba and Hawaii around 189
 
 - **Dates:** the map shows each year as it stood on 1 July, and a treaty counts from the day it took effect, not from its signing. So Louisiana
   is American from 1804, Florida from 1821, Texas from 1846, Oregon from 1847, Alaska from 1867 and Puerto Rico from 1899.
+- **Two exceptions to the 1 July rule:** Kuwait is shown as occupied by Iraq in 1990 (August 1990 to February 1991), and Sinai as occupied by Israel in 1956 (October 1956 to March 1957), because otherwise no year would show them.
 - **Disputed or shared land** is grey and has its own name: the Yazoo strip until 1795, West Florida from 1804 to 1820, northern Maine until 1842,
   the Oregon Country from 1819 to 1846, the land between the Nueces and the Rio Grande from 1836 to 1847, the Mesilla strip until 1853,
   and the San Juan Islands until 1872.
@@ -235,6 +236,8 @@ The code is MIT licensed. The map data keeps its own license:
 | India in [1765 and 1805](https://commons.wikimedia.org/wiki/File:Political_maps_of_India_in_the_years_1765_and_1805%2C_published_in_the_%27Imperial_Gazetteer_of_India%27_%28Vol._XXVI%2C_Atlas%3B_1931_revised_edition%3B_plate_no._28%29.jpg), [1837 and 1857](https://commons.wikimedia.org/wiki/File:Political_maps_of_India_in_the_years_1837_and_1857%2C_published_in_the_%27Imperial_Gazetteer_of_India%27_%28Vol._XXVI%2C_Atlas%3B_1931_revised_edition%3B_plate_no._29%29.jpg) and [about 1930](https://commons.wikimedia.org/wiki/File:Map_of_the_political_divisions_of_British_India%2C_published_in_the_%27Imperial_Gazetteer_of_India%27_%28Vol._XXVI%2C_Atlas%3B_1931_revised_edition%3B_plate_no._21%29.jpg), Imperial Gazetteer of India, Atlas, 1931 | Public domain | States of India, 1765 to 1946 |
 | [Growth of Brandenburg-Prussia](https://commons.wikimedia.org/wiki/File:Growth_of_Brandenburg-Prussia.png), G. Droysen, 1886 | Public domain | Prussia and Warmia, 1467 to 1771 |
 | [Herzogtum Warschau 1809](https://commons.wikimedia.org/wiki/File:Herzogtum-Warschau.png), Ziegelbrenner, Wikimedia Commons | CC BY 2.5 (credit required) | Duchy of Warsaw, and the south and east of Congress Poland until 1914 |
+| [Hamas territorial control in Gaza, January 2026](https://commons.wikimedia.org/wiki/File:Hamas_territorial_control_in_Gaza%2C_January_2026.jpg), Evaporation123, Wikimedia Commons | CC0 | The line in Gaza in 2026, moved to the size of June 2026 |
+| [Administrative boundaries (COD-AB)](https://data.humdata.org/dataset/cod-ab-syr) of Syria, Iraq and the State of Palestine, United Nations OCHA | CC BY 3.0 IGO (credit required) | Front lines in Syria and Iraq, 2013 to 2026, and the Palestinian governorates |
 | [ETOPO 2022](https://doi.org/10.25921/fd45-gt74), NOAA | CC0 | Heights, for the watershed of Hudson Bay |
 | [European urban population](https://doi.org/10.17026/DANS-XZY-U62Q), Eltjo Buringh | CC0 | Populations of 2,261 European cities, 700 to 2000 |
 | US census, from the [Census Bureau](https://www.census.gov/library/working-papers/1998/demo/POP-twps0027.html) and [Stanford's compilation](https://github.com/cestastanford/historical-us-city-populations) | Public domain | Populations of US cities, 1790 to 2024 |
