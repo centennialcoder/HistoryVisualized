@@ -1,17 +1,18 @@
 #:project ../src/HistoryVisualized.Import/HistoryVisualized.Import.csproj
 #:property JsonSerializerIsReflectionEnabledByDefault=true
 #:property PublishAot=false
-// Draws who held what in the Syrian civil war and in Iraq from 2013, and the Palestinian governorates, from the district borders of the United Nations.
+// Draws who held what in the civil wars of Syria, Yemen and Sudan and in Iraq, and the Palestinian governorates, from the district borders of the United Nations.
 // Run in the repository folder: dotnet run tools/draw-districts.cs
-// The districts are the files syr_admin3, irq_admin2 and pse_admin2 of https://data.humdata.org/dataset/cod-ab-syr, cod-ab-irq and cod-ab-pse (CC BY 3.0 IGO), in data/raw/un-districts.
-// data/empire/district-holders.csv has one letter for each year: G government, O opposition, I Islamic State, K Kurdish-led, T Turkish-held, D Druze. A district goes whole to who held most of its towns,
+// The districts are the files syr_admin3, irq_admin2, yem_admin2, sdn_admin2 and pse_admin2 of https://data.humdata.org/dataset/cod-ab-syr, cod-ab-irq, cod-ab-yem, cod-ab-sdn and cod-ab-pse (CC BY 3.0 IGO), in data/raw/un-districts.
+// data/empire/district-holders.csv has one letter for each year, the last of them 2026: G government, O opposition, I Islamic State, K Kurdish-led, T Turkish-held, D Druze,
+// H Houthis, S southern separatists, A al-Qaeda, R Rapid Support Forces, N SPLM-N, M Sudan Liberation Movement of al-Nur. A district goes whole to who held most of its towns,
 // so the front lines are only roughly right.
 using System.Text.Json;
 using HistoryVisualized.Import;
 using NetTopologySuite.Coverage;
 using NetTopologySuite.Geometries;
 
-const int First = 2013;
+const int Last = 2026;
 const double Simplify = 0.01, Step = 0.02, Reach = 0.3; // degrees
 string raw = Path.Combine("data", "raw", "un-districts"), lists = Path.Combine("data", "empire");
 
@@ -44,24 +45,25 @@ Dictionary<string, Geometry> Districts(string file, string key)
 
 var holders = File.ReadLines(Path.Combine(lists, "district-holders.csv")).Skip(1).Select(CityTables.SplitCsv).Select(f => (Code: f[0], Country: f[1], Years: f[4])).ToList();
 var features = new List<(string Name, int Year, Geometry Shape)>();
-foreach (var (country, file, key) in new[] { ("Syria", "syr_admin3.geojson", "adm3_pcode"), ("Iraq", "irq_admin2.geojson", "adm2_pcode") })
+foreach (var (country, file, key) in new[] { ("Syria", "syr_admin3.geojson", "adm3_pcode"), ("Iraq", "irq_admin2.geojson", "adm2_pcode"), ("Yemen", "yem_admin2.geojson", "adm2_pcode"), ("Sudan", "sdn_admin2.geojson", "adm2_pcode") })
 {
     var districts = Districts(file, key);
     var own = holders.Where(h => h.Country == country).ToList();
     if (own.FirstOrDefault(h => !districts.ContainsKey(h.Code)) is { Code: not null } unknown) throw new InvalidDataException($"There is no district {unknown.Code}.");
-    var whole = TreatyZones.Union(districts.Values);
+    int first = Last - own[0].Years.Length + 1;
+    if (own.Any(h => h.Years.Length != own[0].Years.Length)) throw new InvalidDataException($"The districts of {country} do not all have the same years.");
     var (wide, taken) = Widened(districts, [.. own.Select(h => h.Code)], Step, Reach);
-    features.Add(($"{country} whole", First, whole));
-    features.Add(($"{country} and its borders", First, taken));
-    foreach (var (letter, name) in new[] { ('O', "opposition"), ('I', "Islamic State"), ('K', "Kurdish-led"), ('T', "Turkish-held"), ('D', "Druze") })
+    if (country == "Syria") features.AddRange([($"{country} whole", first, TreatyZones.Union(districts.Values)), ($"{country} and its borders", first, taken)]);
+    foreach (var (letter, name) in new[] { ('O', "opposition"), ('I', "Islamic State"), ('K', "Kurdish-led"), ('T', "Turkish-held"), ('D', "Druze"),
+        ('H', "Houthis"), ('S', "separatists"), ('A', "al-Qaeda"), ('R', "RSF"), ('N', "SPLM-N"), ('M', "SLM") })
     {
         string before = "";
         for (int i = 0; i < own[0].Years.Length; i++)
         {
             var held = own.Where(h => h.Years[i] == letter).Select(h => h.Code).ToList();
             string now = string.Join(',', held);
-            if (now != before && held.Count > 0) features.Add(($"{country} {name}", First + i, TreatyZones.Union(held.Select(c => wide[c]))));
-            if (now != before) Console.WriteLine($"{country} {name} from {First + i}: {held.Count} districts, {held.Sum(c => TreatyZones.Km2(districts[c])):0} km2");
+            if (now != before && held.Count > 0) features.Add(($"{country} {name}", first + i, TreatyZones.Union(held.Select(c => wide[c]))));
+            if (now != before) Console.WriteLine($"{country} {name} from {first + i}: {held.Count} districts, {held.Sum(c => TreatyZones.Km2(districts[c])):0} km2");
             before = now;
         }
     }
