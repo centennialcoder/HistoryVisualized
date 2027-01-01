@@ -86,6 +86,6 @@ File.WriteAllBytes(Path.Combine(data, "sources.json"), JsonSerializer.SerializeT
 Parallel.ForEach(args.Length > 0 ? args.Distinct().Where(a => a != Provinces) : steps.Keys, name => steps[name]());
 if (args.Length == 0 || args.Contains(Provinces) || args.Contains("borders")) // it reads the finished borders
     HistoryVisualized.Import.Provinces.Run(Path.Combine(root, "data", "provinces.csv"), Path.Combine(data, "borders"), Path.Combine(ohm, "central-europe.json"),
-        Path.Combine(raw, "natural-earth", "ne_10m_admin_1_states_provinces.geojson"), CommonsLicenses.Load(commonsFile), pagesFile, Path.Combine(data, "provinces"));
+        Path.Combine(raw, "natural-earth", "ne_10m_admin_1_states_provinces.geojson"), CommonsLicenses.Load(commonsFile), pagesFile, Path.Combine(data, "provinces"), Path.Combine(root, "data", "empire", "districts.geojson"));
 Console.WriteLine($"done in {clock.Elapsed.TotalSeconds:F1} s");
 return 0;

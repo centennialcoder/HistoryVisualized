@@ -19,6 +19,7 @@ public static class Provinces
     private const double LeastInside = 0.5; // the share of a province that must lie in the country
     private const double LeastHeld = 0.05;  // the share that anyone must hold. Low, because small islands are mostly sea
     private const double Beside = 0.2;      // degrees; a line this close to the border of the country is that border
+    private const double BesideSmall = 0.02; // the same for the Palestinian governorates, which fit the border exactly and would vanish in the narrow Gaza Strip
     private const double Tolerance = 0.004;
 
     /// <param name="Name">Or "*" for every province in the shape: "ne:BR" is all of Brazil today, "ohm:" all of OpenHistoricalMap. A shape such as "ohm:Raetia", without a year, takes all records of that name. With a minus in front, a province that is left out.</param>
@@ -76,7 +77,7 @@ public static class Provinces
             if (now.Any(l => l.Name == province.Name && common[l] > LeastInside * TreatyZones.Km2(l.Geometry))) continue;
             if (now.Any(l => common[l] > Same * held && common[l] > Same * TreatyZones.Km2(l.Geometry))) continue;
             string key = string.Join(',', holders.SelectMany(l => pieces[l]).Select(p => numbers[p]).Order());
-            if (!made.TryGetValue(key, out var line)) made[key] = line = Inner(shape, holders.SelectMany(l => pieces[l]).ToList());
+            if (!made.TryGetValue(key, out var line)) made[key] = line = Inner(shape, holders.SelectMany(l => pieces[l]).ToList(), province.Source == Sources.UnDistricts.Id ? BesideSmall : Beside);
             string country = holders.MaxBy(l => common[l])!.Name;
             if (result.Count > 0 && result[^1] is var last && Timeline.Next(last.To) == from && last.Country == country && last.Lines.EqualsExact(line)) result[^1] = last with { To = to };
             else result.Add(new Shown(province, country, from, to, line));
@@ -91,15 +92,17 @@ public static class Provinces
         }
     }
 
-    public static void Run(string list, string borders, string ohm, string naturalEarth, CommonsLicenses commons, string wikipediaPages, string output)
+    public static void Run(string list, string borders, string ohm, string naturalEarth, CommonsLicenses commons, string wikipediaPages, string output, string districts)
     {
-        foreach (var source in new[] { Sources.OpenHistoricalMap, Sources.NaturalEarth, Sources.Cliopatria }) Sources.Require(source);
+        foreach (var source in new[] { Sources.OpenHistoricalMap, Sources.NaturalEarth, Sources.Cliopatria, Sources.UnDistricts }) Sources.Require(source);
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var map = ReadMap(borders);
         using var today = JsonDocument.Parse(File.ReadAllBytes(naturalEarth));
+        using var drawnFile = JsonDocument.Parse(File.ReadAllBytes(districts));
+        var drawn = AddedShapes.ReadTraced(drawnFile, Sources.UnDistricts.Url);
         var pages = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllBytes(wikipediaPages))!;
         var (dated, refused, _) = OhmImporter.ReadBorders(ohm, commons, Timeline.FirstShown, Timeline.LastShown, provinces: true);
-        var (own, all) = Make(Read(File.ReadLines(list)), map, dated, today);
+        var (own, all) = Make(Read(File.ReadLines(list)), map, dated, today, drawn);
         Console.WriteLine($"  provinces read after {clock.Elapsed.TotalSeconds:0} s");
         var tiles = new Tiles();
         var shown = own.Select(p => (Province: p, Better: (IReadOnlyList<Province>?)null)).Concat(all.Select(p => (Province: p, Better: (IReadOnlyList<Province>?)own)))
@@ -157,7 +160,7 @@ public static class Provinces
     }
 
     /// <summary>The provinces of the list by themselves, and those that a "*" takes from OpenHistoricalMap.</summary>
-    private static (List<Province> Own, List<Province> All) Make(List<Line> lines, List<Land> map, List<OhmImporter.Shape> dated, JsonDocument today)
+    private static (List<Province> Own, List<Province> All) Make(List<Line> lines, List<Land> map, List<OhmImporter.Shape> dated, JsonDocument today, List<AddedShapes.Detailed> drawn)
     {
         var leftOut = lines.Where(l => l.Name[0] == '-').ToLookup(l => l.Name[1..]);
         if (leftOut.FirstOrDefault(l => !dated.Any(s => s.Name == l.Key)) is { } unknown) throw new InvalidDataException($"provinces.csv: OpenHistoricalMap has no {unknown.Key} to leave out.");
@@ -169,7 +172,7 @@ public static class Provinces
             : codes.Where(c => c.Code.StartsWith(l.Shape[Today.Length..] + "-") && !lines.Any(o => o.Shape == Today + c.Code)).Select(c => l with { Name = c.Name, Shape = Today + c.Code }).ToArray() is { Length: > 0 } some ? some
             : throw new InvalidDataException($"provinces.csv: there are no provinces for {l.Shape}.")).ToList();
         var shapes = single.Select(l => new AddedShapes.Line(l.Name, l.From, l.To, AddedShapes.Terms(l.Shape) ?? throw new InvalidDataException($"provinces.csv: bad shape {l.Shape}."), [], "", "", l.Note)).ToList();
-        var parts = dated.Select(s => new AddedShapes.Detailed(s.Name, s.From, s.To, s.Geometry, s.Relation)).Concat(AddedShapes.ReadProvinces(today, shapes)).ToList();
+        var parts = dated.Select(s => new AddedShapes.Detailed(s.Name, s.From, s.To, s.Geometry, s.Relation)).Concat(AddedShapes.ReadProvinces(today, shapes)).Concat(drawn).ToList();
         var pieces = map.Select(l => new TreatyBorders.Piece(-1, l.Name, l.From, l.To, l.Geometry, null, 0)).ToList();
         var byRelation = dated.ToLookup(s => s.Relation);
         var own = single.Zip(shapes).AsParallel().AsOrdered().Select(x =>
@@ -177,7 +180,7 @@ public static class Provinces
             var (l, s) = x;
             var (shape, relations) = AddedShapes.Build(s, pieces, parts);
             var from = relations.SelectMany(r => byRelation[r]).ToList();
-            var source = from.Count > 0 ? Sources.OpenHistoricalMap : l.Shape.Contains(Today) ? Sources.NaturalEarth : Sources.Cliopatria;
+            var source = from.Count > 0 ? Sources.OpenHistoricalMap : l.Shape.Contains(AddedShapes.Drawn) ? Sources.UnDistricts : l.Shape.Contains(Today) ? Sources.NaturalEarth : Sources.Cliopatria;
             return new Province(l.Name, l.From, l.To, shape, l.Inside, source.Id, from.Count > 0 ? $"relation/{from[0].Relation}" : "",
                 from.Count > 0 ? from.Select(f => f.License).Aggregate(OhmLicense.Strictest) : source.License,
                 l.Note, l.Citation, l.Url, from.Count == 1 ? from[0].Wikidata : "", [.. from.SelectMany(f => f.Credits).Distinct()]);
@@ -253,25 +256,25 @@ public static class Provinces
     }
 
     /// <summary>The outline of a province without the parts that are the border of its country, or lie outside it.</summary>
-    public static Geometry Inner(Geometry province, IReadOnlyList<Geometry> country)
+    public static Geometry Inner(Geometry province, IReadOnlyList<Geometry> country, double beside = Beside)
     {
         var window = province.EnvelopeInternal.Copy();
-        window.ExpandBy(4 * Beside);
+        window.ExpandBy(4 * beside);
         var frame = GeometryFactory.Default.ToGeometry(window);
         var land = TreatyZones.Union(country.Select(c => (Geometry)TreatyZones.And(c, frame)));
-        var outline = Simplified(province).Boundary;
+        var outline = (beside < Beside ? province : Simplified(province)).Boundary; // the governorates are simple already, and alone each would get another line than its neighbor
         // The frame cuts the country, and that cut is not a border.
         var border = OverlayNGRobust.Overlay(land.Boundary, frame.Boundary.Buffer(0.001), SpatialFunction.Difference);
         var inside = Lines(OverlayNGRobust.Overlay(outline, land, SpatialFunction.Intersection));
-        var strip = DouglasPeuckerSimplifier.Simplify(border, 0.01).Buffer(Beside, 4);
+        var strip = DouglasPeuckerSimplifier.Simplify(border, 0.01).Buffer(beside, 4);
         var kept = Lines(OverlayNGRobust.Overlay(inside, strip, SpatialFunction.Difference));
         // A short stretch between two parts that stay, where the line only comes close to the border, stays too.
         var between = Lines(OverlayNGRobust.Overlay(inside, strip, SpatialFunction.Intersection)).Geometries.Cast<LineString>()
-            .Where(l => l.Length < 2.5 * Beside && l.StartPoint.IsWithinDistance(kept, 1e-6) && l.EndPoint.IsWithinDistance(kept, 1e-6));
+            .Where(l => l.Length < 2.5 * beside && l.StartPoint.IsWithinDistance(kept, 1e-6) && l.EndPoint.IsWithinDistance(kept, 1e-6));
         var lines = Merge(kept.Geometries.Concat(between));
         // The strip also cut off the last bit up to the border.
         var last = lines.Geometries.Cast<LineString>().Where(l => !l.IsClosed).SelectMany(l => new[] { l.StartPoint, l.EndPoint })
-            .Select(p => NetTopologySuite.Operation.Distance.DistanceOp.NearestPoints(p, border)).Where(p => p is [var end, var at] && end.Distance(at) is > 0 and < 1.1 * Beside)
+            .Select(p => NetTopologySuite.Operation.Distance.DistanceOp.NearestPoints(p, border)).Where(p => p is [var end, var at] && end.Distance(at) is var far && far > 0 && far < Math.Max(1.1 * beside, beside + 0.015))
             .Select(p => (Geometry)GeometryFactory.Default.CreateLineString(p));
         return border.IsEmpty ? lines : Merge(lines.Geometries.Concat(last));
 

@@ -93,6 +93,7 @@ public class AddedShapeTests
         var land = Assert.Single(map, p => p.Name == "Trier");
         Assert.True(land.Geometry.EqualsTopologically(Box(1, 0, 3, 2)));
         Assert.Same(Sources.EmpireMaps, Sources.DrawnFrom(land.Drawn!));
+        Assert.Same(Sources.UnDistricts, Sources.DrawnFrom(Sources.TracedFrom("districts").Url));
     }
 
     [Fact]

@@ -141,20 +141,26 @@ public static class Sources
         "https://commons.wikimedia.org/wiki/File:Herzogtum-Warschau.png",
         "Duchy of Warsaw, and the south and east of Congress Poland until 1914: traced and simplified from the map Herzogtum Warschau 1809 by Ziegelbrenner, Wikimedia Commons, CC BY 2.5");
 
-    /// <summary>The maps in data/empire that are on the map.</summary>
-    public static readonly IReadOnlyList<string> TracedYears = ["1000", "1240", "1375", "1400", "1475", "1547", "1630", "1648", "1786", "1789", "1803", "1806", "1808", "1812", "1850", "1765", "1805", "1837", "1857", "1930"];
+    public static readonly DataSource UnDistricts = new(
+        "un-districts", "Administrative boundaries of Syria, Iraq and the State of Palestine (COD-AB), United Nations OCHA", "2026-12-31", "CC-BY-3.0-IGO",
+        "https://creativecommons.org/licenses/by/3.0/igo/",
+        "https://data.humdata.org/dataset/cod-ab-syr",
+        "Front lines in Syria and Iraq from 2013 to 2026, and the Palestinian governorates: made for this map from district borders by United Nations OCHA, the United Nations Cartographic Section, the Iraq Central Statistics Office and the Palestinian Ministry of Planning, CC BY 3.0 IGO, modified (simplified, joined by who held them)");
 
-    public static DataSource TracedFrom(string year) => year switch { "1000" or "1240" or "1375" or "1475" or "1547" or "1630" or "1786" => Droysen, "1803" => Putzger, "1850" => Meyer, "1765" or "1805" or "1837" or "1857" or "1930" => IndiaMaps, _ => EmpireMaps };
+    /// <summary>The maps in data/empire that are on the map.</summary>
+    public static readonly IReadOnlyList<string> TracedYears = ["1000", "1240", "1375", "1400", "1475", "1547", "1630", "1648", "1786", "1789", "1803", "1806", "1808", "1812", "1850", "1765", "1805", "1837", "1857", "1930", "districts"];
+
+    public static DataSource TracedFrom(string year) => year switch { "1000" or "1240" or "1375" or "1475" or "1547" or "1630" or "1786" => Droysen, "1803" => Putzger, "1850" => Meyer, "1765" or "1805" or "1837" or "1857" or "1930" => IndiaMaps, "districts" => UnDistricts, _ => EmpireMaps };
 
     /// <summary>Marks a shape that was drawn by hand, and not after a map.</summary>
     public const string ByHand = "hand";
 
     /// <summary>The atlases and maps from which shapes were drawn, by address. Null if the address is an article and not a map.</summary>
-    public static DataSource? DrawnFrom(string url) => url.Contains("wikipedia.org/") ? null : new[] { HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap }.FirstOrDefault(s => s.Url == url) ?? Shepherd;
+    public static DataSource? DrawnFrom(string url) => url.Contains("wikipedia.org/") ? null : new[] { HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap, UnDistricts }.FirstOrDefault(s => s.Url == url) ?? Shepherd;
 
     public static bool IsOwnList(string id) => id == UsCensus.Id || id == CanadaCensus.Id || id == Yearbooks.Id || id == UnCities.Id || id == CitedCities.Id;
 
-    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Shepherd, HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap, Buringh, UsCensus, CanadaCensus, Yearbooks, UnCities, CitedCities, Wikidata, NaturalEarth];
+    public static readonly IReadOnlyList<DataSource> All = [Cliopatria, OpenHistoricalMap, Treaties, Watersheds, Etopo, Shepherd, HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap, UnDistricts, Buringh, UsCensus, CanadaCensus, Yearbooks, UnCities, CitedCities, Wikidata, NaturalEarth];
 
     // Licenses that allow selling, donations and monetized video without relicensing this project.
     // Share-alike, GPL and noncommercial data must not get in by accident. MIT asks that its copyright notice and license text go along with the data.

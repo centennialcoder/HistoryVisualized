@@ -260,6 +260,6 @@ public static partial class AddedShapes
 
     [GeneratedRegex("( [+-] )")]
     private static partial Regex Operators();
-    [GeneratedRegex(@"^(?:(?<state>ne:[A-Z]{2}-[A-Z0-9]+)|(?<state>(?!in -?\d)\D.*?) (?<year>-?\d+))?(?:(?:^| )in (?<box>-?[\d.]+ -?[\d.]+ -?[\d.]+ -?[\d.]+))?$")]
+    [GeneratedRegex(@"^(?:(?<state>ne:[A-Z]{2}-[A-Z0-9]+~?)|(?<state>(?!in -?\d)\D.*?) (?<year>-?\d+))?(?:(?:^| )in (?<box>-?[\d.]+ -?[\d.]+ -?[\d.]+ -?[\d.]+))?$")]
     private static partial Regex Pattern();
 }
