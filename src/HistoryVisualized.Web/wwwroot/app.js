@@ -517,7 +517,8 @@ const describeBorder = b => {
   }
   for (const s of (b.detailed ?? []).map(i => index.detailed[i]))
     parts.push(element('p', 'Shape partly from OpenHistoricalMap: ', { className: 'upstream' })), parts.at(-1).append(link(s.name, `https://www.openhistoricalmap.org/${s.record}`), ` (${s.license})`);
-  if (b.drawn) {
+  if (b.drawn === 'hand') parts.push(element('p', 'Shape partly drawn by hand, so it is rough.', { className: 'upstream' }));
+  else if (b.drawn) {
     parts.push(element('p', 'Shape partly drawn after ', { className: 'upstream' }));
     parts.at(-1).append(link(sourceById.get(b.drawn).title, sourceById.get(b.drawn).url));
   }

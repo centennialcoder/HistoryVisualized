@@ -98,6 +98,8 @@ public class AddedShapeTests
     [Fact]
     public void AShapeCanBeDrawnByHand()
     {
+        Assert.Null(Sources.DrawnFrom("https://en.wikipedia.org/wiki/Banate_of_Bosnia"));
+        Assert.Same(Sources.Shepherd, Sources.DrawnFrom("https://commons.wikimedia.org/wiki/File:Italy_1494_shepherd.jpg"));
         var drawn = AddedShapes.ReadDrawn(["name,year,points,source,url", "Rome,-500,1 0;3 0;3 2;1 2,An atlas,https://example.org/"]);
         var map = AddedShapes.Apply([Piece(0, "Etruscans", 1, 9, Box(0, 0, 6, 2))], AddedShapes.Read([Header, "Rome,3,4,drawn:Rome -500,Etruscans,,,Note"]), g => g.Area, _ => 0, drawn);
         var land = Assert.Single(map, p => p.Name == "Rome");

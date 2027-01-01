@@ -272,6 +272,15 @@ public class MapTests
     [InlineData("Baghdad", 44.4, 33.3, 1919, "British Colonial Empire"), InlineData("Mosul", 43.1, 36.3, 1919, "British Colonial Empire"), InlineData("Aleppo", 37.2, 36.2, 1918, "British Colonial Empire"), InlineData("Aleppo", 37.2, 36.2, 1919, "British Colonial Empire")]
     [InlineData("Gaza", 34.45, 31.45, 1917, "British Colonial Empire"), InlineData("Beersheba", 34.8, 31.2, 1917, "British Colonial Empire"), InlineData("Jaffa", 34.8, 32.0, 1917, "Ottoman Empire"), InlineData("Jaffa", 34.8, 32.0, 1918, "Mandatory Palestine"), InlineData("Tehran", 51.4, 35.7, 1923, "Qajar Dynasty"), InlineData("Tehran", 51.4, 35.7, 1924, "Qajar Dynasty")]
     [InlineData("Tehran", 51.4, 35.7, 1925, "Qajar Dynasty"), InlineData("Tehran", 51.4, 35.7, 1926, "Pahlavi Dynasty")]
+    [InlineData("Algiers", 3.06, 36.75, 1829, "Regency of Algiers"), InlineData("Algiers", 3.06, 36.75, 1831, "French Algeria"), InlineData("Constantine", 6.61, 36.36, 1830, "Regency of Algiers"), InlineData("Constantine", 6.61, 36.36, 1835, "Beylik of Constantine")]
+    [InlineData("Constantine", 6.61, 36.36, 1838, "French Algeria"), InlineData("Mascara", 0.14, 35.4, 1835, "Emirate of Abdelkader"), InlineData("Mascara", 0.14, 35.4, 1844, "French Algeria"), InlineData("Jaghbub", 24.5, 29.75, 1860, "Senussi Order")]
+    [InlineData("Kufra", 23.3, 24.2, 1900, "Senussi Order"), InlineData("Kufra", 23.3, 24.2, 1908, "Senussi Order"), InlineData("Kufra", 23.3, 24.2, 1912, "Libya"), InlineData("Erfurt", 11.03, 50.98, 600, "Kingdom of the Franks")]
+    [InlineData("Erfurt", 11.03, 50.98, 635, "Duchy of Thuringia"), InlineData("Erfurt", 11.03, 50.98, 700, "Duchy of Thuringia"), InlineData("Erfurt", 11.03, 50.98, 722, "Kingdom of the Franks"), InlineData("Regensburg", 12.1, 49.0, 750, "Bavarians")]
+    [InlineData("Regensburg", 12.1, 49.0, 800, "Kingdom of the Franks"), InlineData("Regensburg", 12.1, 49.0, 820, "Bavaria (Carolingian kingdom)"), InlineData("Visoko", 18.18, 43.99, 1160, "Banate of Bosnia"), InlineData("Visoko", 18.18, 43.99, 1185, "Banate of Bosnia")]
+    [InlineData("Visoko", 18.18, 43.99, 1377, "Banate of Bosnia"), InlineData("Visoko", 18.18, 43.99, 1378, "Kingdom of Bosnia"), InlineData("Livno", 17.0, 43.83, 1350, "Banate of Bosnia"), InlineData("Knin", 16.2, 44.04, 1385, "Kingdom of Hungary")]
+    [InlineData("Knin", 16.2, 44.04, 1392, "Kingdom of Bosnia"), InlineData("Tbilisi", 44.8, 41.7, 1245, "Kingdom of Georgia"), InlineData("Tbilisi", 44.8, 41.7, 1300, "Kingdom of Georgia"), InlineData("Tbilisi", 44.8, 41.7, 1400, "Kingdom of Georgia")]
+    [InlineData("Kutaisi", 42.7, 42.25, 1245, "Kingdom of Georgia"), InlineData("Kutaisi", 42.7, 42.25, 1300, "Kingdom of Western Georgia"), InlineData("Kutaisi", 42.7, 42.25, 1331, "Kingdom of Georgia"), InlineData("Kutaisi", 42.7, 42.25, 1590, "Kingdom of Imereti")]
+    [InlineData("Akhaltsikhe", 43.0, 41.64, 1262, "Kingdom of Georgia"), InlineData("Akhaltsikhe", 43.0, 41.64, 1300, "Samtskhe-Saatabago"), InlineData("Zugdidi", 41.87, 42.51, 1590, "Principality of Mingrelia")]
     [InlineData("Bielsko", 19.03, 49.82, 1745, "Kingdom of Bohemia"), InlineData("Bielsko", 19.03, 49.82, 1760, "Austria"), InlineData("Bielsko", 19.03, 49.82, 1780, "Austria"), InlineData("Bielsko", 19.03, 49.82, 1807, "Austrian Empire")]
     [InlineData("Bielsko", 19.03, 49.82, 1850, "Austrian Empire"), InlineData("Bielsko", 19.03, 49.82, 1867, "Austrian Empire"), InlineData("Bielsko", 19.03, 49.82, 1869, "Austria-Hungary"), InlineData("Bielsko", 19.03, 49.82, 1900, "Austria-Hungary")]
     [InlineData("Bielsko", 19.03, 49.82, 1916, "Austria-Hungary"), InlineData("Cieszyn", 18.63, 49.75, 1745, "Kingdom of Bohemia"), InlineData("Cieszyn", 18.63, 49.75, 1760, "Austria"), InlineData("Cieszyn", 18.63, 49.75, 1780, "Austria")]
@@ -519,6 +528,16 @@ public class MapTests
     [MapTheory]
     [InlineData(1800, "British Empire"), InlineData(1866, "British Empire"), InlineData(1931, "British Empire"), InlineData(1932, "")]
     public void CanadaIsInTheOutlineOfTheBritishEmpireUntil1931(int year, string empire) => Assert.Equal(empire, Owner(-79.4, 43.7, year, umbrella: true).Trim('(', ')'));
+
+    /// <summary>A shape that was drawn by hand does not name an atlas as its source.</summary>
+    [MapTheory]
+    [InlineData("Banate of Bosnia", 1160, "hand"), InlineData("Roman Kingdom", -700, "hand"), InlineData("Latins", -700, "shepherd"), InlineData("Duchy of Milan", 1490, "shepherd")]
+    public void AShapeNamesTheMapItWasDrawnAfter(string land, int year, string drawn)
+    {
+        using var index = JsonDocument.Parse(File.ReadAllBytes(Repository.File("src", "HistoryVisualized.Web", "wwwroot", "data", "borders", "index.json")));
+        Assert.Equal([drawn], index.RootElement.GetProperty("borders").EnumerateArray().Where(b => b.GetProperty("name").GetString() == land && !b.GetProperty("umbrella").GetBoolean()
+            && b.GetProperty("from").GetInt32() <= year && year <= b.GetProperty("to").GetInt32()).Select(b => b.GetProperty("drawn").GetString()!).Distinct());
+    }
 
     [MapFact]
     public void EachColonyHasOneCapitalOnItsOwnLandInEveryYear()

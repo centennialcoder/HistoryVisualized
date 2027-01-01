@@ -146,8 +146,11 @@ public static class Sources
 
     public static DataSource TracedFrom(string year) => year switch { "1000" or "1240" or "1375" or "1475" or "1547" or "1630" or "1786" => Droysen, "1803" => Putzger, "1850" => Meyer, "1765" or "1805" or "1837" or "1857" or "1930" => IndiaMaps, _ => EmpireMaps };
 
-    /// <summary>The atlases and maps from which shapes were drawn, by address.</summary>
-    public static DataSource DrawnFrom(string url) => new[] { HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap }.FirstOrDefault(s => s.Url == url) ?? Shepherd;
+    /// <summary>Marks a shape that was drawn by hand, and not after a map.</summary>
+    public const string ByHand = "hand";
+
+    /// <summary>The atlases and maps from which shapes were drawn, by address. Null if the address is an article and not a map.</summary>
+    public static DataSource? DrawnFrom(string url) => url.Contains("wikipedia.org/") ? null : new[] { HolyLand, EmpireMaps, Droysen, Putzger, Meyer, IndiaMaps, PrussiaMap, WarsawMap }.FirstOrDefault(s => s.Url == url) ?? Shepherd;
 
     public static bool IsOwnList(string id) => id == UsCensus.Id || id == CanadaCensus.Id || id == Yearbooks.Id || id == UnCities.Id || id == CitedCities.Id;
 

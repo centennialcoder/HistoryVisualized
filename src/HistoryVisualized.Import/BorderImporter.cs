@@ -203,7 +203,7 @@ public static class BorderImporter
             made ? null : riversOf[i].Where(n => rivers[n].From <= p.To && rivers[n].To >= p.From).ToArray() is { Length: > 0 } list ? list : null,
             p.Treaties?.Where(t => treaties[t].Url != "").ToArray() is { Length: > 0 } some ? some : null,
             parts[id].Line is >= 0 and var line ? line : null,
-            p.Detailed.Length > 0 ? p.Detailed.Select(r => borrowed.FindIndex(s => s.Relation == r)).ToArray() : null, p.Drawn is null ? null : Sources.DrawnFrom(p.Drawn).Id, p.Provinces);
+            p.Detailed.Length > 0 ? p.Detailed.Select(r => borrowed.FindIndex(s => s.Relation == r)).ToArray() : null, p.Drawn is null ? null : Sources.DrawnFrom(p.Drawn)?.Id ?? Sources.ByHand, p.Provinces);
         }).ToArray();
 
         // Listed lands also get a shape that ends at the shore, for the band, and the borders they share with their overlord or its other lands.
