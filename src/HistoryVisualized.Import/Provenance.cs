@@ -148,10 +148,10 @@ public static class Sources
         "The line in Gaza in 2026: traced from a map by Evaporation123, Wikimedia Commons, CC0, and moved to the size of June 2026");
 
     public static readonly DataSource UnDistricts = new(
-        "un-districts", "Administrative boundaries of Syria, Iraq, Yemen, Sudan and the State of Palestine (COD-AB), United Nations OCHA", "2026-12-31", "CC-BY-3.0-IGO",
+        "un-districts", "Administrative boundaries of Syria, Iraq, Yemen, Sudan, Somalia, Ethiopia and the State of Palestine (COD-AB), United Nations OCHA", "2026-12-31", "CC-BY-3.0-IGO",
         "https://creativecommons.org/licenses/by/3.0/igo/",
         "https://data.humdata.org/dataset/cod-ab-syr",
-        "Front lines in Syria and Iraq from 2013, Yemen from 2011 and Sudan from 2012, and the Palestinian governorates: made for this map from district borders by United Nations OCHA, the United Nations Cartographic Section, the Iraq Central Statistics Office, the Central Statistical Organization of Yemen, the Information Management Working Group in Sudan and the Palestinian Ministry of Planning, CC BY 3.0 IGO, modified (simplified, joined by who held them)");
+        "Front lines in Syria, Iraq, Yemen, Sudan, Somalia and Ethiopia since 1991, and the Palestinian governorates: made for this map from district borders by United Nations OCHA, the United Nations Cartographic Section, the Iraq Central Statistics Office, the Central Statistical Organization of Yemen, the Information Management Working Group in Sudan, OCHA Somalia, the Central Statistics Agency of Ethiopia with the regional Bureaus of Finance and Economic Development, and the Palestinian Ministry of Planning, CC BY 3.0 IGO, modified (simplified, joined by who held them)");
 
     /// <summary>The maps in data/empire that are on the map.</summary>
     public static readonly IReadOnlyList<string> TracedYears = ["1000", "1240", "1375", "1400", "1475", "1547", "1630", "1648", "1786", "1789", "1803", "1806", "1808", "1812", "1850", "1765", "1805", "1837", "1857", "1930", "districts"];

@@ -1,11 +1,11 @@
 #:project ../src/HistoryVisualized.Import/HistoryVisualized.Import.csproj
 #:property JsonSerializerIsReflectionEnabledByDefault=true
 #:property PublishAot=false
-// Draws who held what in the civil wars of Syria, Yemen and Sudan and in Iraq, and the Palestinian governorates, from the district borders of the United Nations.
+// Draws who held what in the civil wars of Syria, Yemen, Sudan, Somalia and Ethiopia and in Iraq, and the Palestinian governorates, from the district borders of the United Nations.
 // Run in the repository folder: dotnet run tools/draw-districts.cs
-// The districts are the files syr_admin3, irq_admin2, yem_admin2, sdn_admin2 and pse_admin2 of https://data.humdata.org/dataset/cod-ab-syr, cod-ab-irq, cod-ab-yem, cod-ab-sdn and cod-ab-pse (CC BY 3.0 IGO), in data/raw/un-districts.
+// The districts are the files syr_admin3, irq_admin2, yem_admin2, sdn_admin2, som_admin2, eth_admin3 and pse_admin2 of https://data.humdata.org/dataset/cod-ab-syr, cod-ab-irq, cod-ab-yem, cod-ab-sdn, cod-ab-som, cod-ab-eth and cod-ab-pse (CC BY 3.0 IGO), in data/raw/un-districts.
 // data/empire/district-holders.csv has one letter for each year, the last of them 2026: G government, O opposition, I Islamic State, K Kurdish-led, T Turkish-held, D Druze,
-// H Houthis, S southern separatists, A al-Qaeda, R Rapid Support Forces, N SPLM-N, M Sudan Liberation Movement of al-Nur. A district goes whole to who held most of its towns,
+// H Houthis, S southern separatists, A al-Qaeda, R Rapid Support Forces, N SPLM-N, M Sudan Liberation Movement of al-Nur, L Somaliland, P Puntland, J Jubaland, B al-Shabaab, W Tigray. A district goes whole to who held most of its towns,
 // so the front lines are only roughly right.
 using System.Text.Json;
 using HistoryVisualized.Import;
@@ -45,7 +45,8 @@ Dictionary<string, Geometry> Districts(string file, string key)
 
 var holders = File.ReadLines(Path.Combine(lists, "district-holders.csv")).Skip(1).Select(CityTables.SplitCsv).Select(f => (Code: f[0], Country: f[1], Years: f[4])).ToList();
 var features = new List<(string Name, int Year, Geometry Shape)>();
-foreach (var (country, file, key) in new[] { ("Syria", "syr_admin3.geojson", "adm3_pcode"), ("Iraq", "irq_admin2.geojson", "adm2_pcode"), ("Yemen", "yem_admin2.geojson", "adm2_pcode"), ("Sudan", "sdn_admin2.geojson", "adm2_pcode") })
+foreach (var (country, file, key) in new[] { ("Syria", "syr_admin3.geojson", "adm3_pcode"), ("Iraq", "irq_admin2.geojson", "adm2_pcode"), ("Yemen", "yem_admin2.geojson", "adm2_pcode"), ("Sudan", "sdn_admin2.geojson", "adm2_pcode"),
+    ("Somalia", "som_admin2.geojson", "adm2_pcode"), ("Ethiopia", "eth_admin3.geojson", "adm3_pcode") })
 {
     var districts = Districts(file, key);
     var own = holders.Where(h => h.Country == country).ToList();
@@ -55,7 +56,8 @@ foreach (var (country, file, key) in new[] { ("Syria", "syr_admin3.geojson", "ad
     var (wide, taken) = Widened(districts, [.. own.Select(h => h.Code)], Step, Reach);
     if (country == "Syria") features.AddRange([($"{country} whole", first, TreatyZones.Union(districts.Values)), ($"{country} and its borders", first, taken)]);
     foreach (var (letter, name) in new[] { ('O', "opposition"), ('I', "Islamic State"), ('K', "Kurdish-led"), ('T', "Turkish-held"), ('D', "Druze"),
-        ('H', "Houthis"), ('S', "separatists"), ('A', "al-Qaeda"), ('R', "RSF"), ('N', "SPLM-N"), ('M', "SLM") })
+        ('H', "Houthis"), ('S', "separatists"), ('A', "al-Qaeda"), ('R', "RSF"), ('N', "SPLM-N"), ('M', "SLM"),
+        ('L', "Somaliland"), ('P', "Puntland"), ('J', "Jubaland"), ('B', "al-Shabaab"), ('W', "Tigray") })
     {
         string before = "";
         for (int i = 0; i < own[0].Years.Length; i++)

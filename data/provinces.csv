@@ -366,7 +366,7 @@ Khyber Pakhtunkhwa,2018,2026,ne:PK-KP + ne:PK-TA,,,Wikipedia: Khyber Pakhtunkhwa
 *,2022,2026,ne:SA,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
 *,2022,2026,ne:SN,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
 *,2022,2026,ne:SK,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
-*,2022,2026,ne:SO,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+*,2022,2026,ne:SO,Federal Republic of Somalia;Somaliland;Puntland;Jubaland;Al-Shabaab,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
 *,2022,2026,ne:SS,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
 *,2022,2026,ne:LK,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
 *,2022,2026,ne:SR,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
@@ -441,7 +441,7 @@ Sofia,2022,2026,ne:BG-22,,Provinces of 2022 as in the source,Natural Earth 5.1.2
 Tashkent Region,2022,2026,ne:UZ-TO,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
 Tashkent,2022,2026,ne:UZ-TK,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
 Essequibo Islands-West Demerara,2022,2026,ne:GY-ES,,Provinces of 2022 as in the source,Natural Earth 5.1.2,https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
-*,1976,2026,ne:IQ,Iraqi Republic;Coalition Provisional Authority;Republic of Iraq;Islamic State,"Halabja, separate since 2014, is still part of Sulaymaniyah here",Wikipedia: Governorates of Iraq,https://en.wikipedia.org/wiki/Governorates_of_Iraq
+*,1976,2026,ne:IQ,Iraqi Republic;Kurdistan Region;Coalition Provisional Authority;Republic of Iraq;Islamic State,"Halabja, separate since 2014, is still part of Sulaymaniyah here",Wikipedia: Governorates of Iraq,https://en.wikipedia.org/wiki/Governorates_of_Iraq
 *,1994,2026,ne:JO,,,Wikipedia: Governorates of Jordan,https://en.wikipedia.org/wiki/Governorates_of_Jordan
 *,1953,2026,ne:IL,State of Israel,,Wikipedia: Districts of Israel,https://en.wikipedia.org/wiki/Districts_of_Israel
 West Bank,1949,2026,ne:PS-WBK,Kingdom of Jordan;Arab Federation;State of Israel,"Held by Jordan until 1967 and occupied by Israel since. The Palestinian Authority has governed parts of it since 1994",Wikipedia: West Bank,https://en.wikipedia.org/wiki/West_Bank
